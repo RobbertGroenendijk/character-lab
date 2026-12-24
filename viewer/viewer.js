@@ -6,6 +6,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 const $ = (id) => document.getElementById(id);
 const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 const CHARACTERS = 'characters/';
+const VERSION = new URL(import.meta.url).search; // ?v=..., added by tools/build_site.py
 
 function say(text) {
   $('message').textContent = text || '';
@@ -322,7 +323,7 @@ function pick(name) {
   const row = cast.find((r) => r.Name === name) ?? cast[0];
   if (!row) return say('The catalog is empty. Add a character to characters/catalog.json.');
   [...$('cast').children].forEach((b) => b.setAttribute('aria-pressed', b.dataset.name === row.Name));
-  return show(row, CHARACTERS + row.Fbx);
+  return show(row, CHARACTERS + row.Fbx + VERSION);
 }
 
 $('file').onchange = async (e) => {
@@ -363,7 +364,7 @@ renderer.setAnimationLoop(() => {
 });
 
 try {
-  const res = await fetch(CHARACTERS + 'catalog.json');
+  const res = await fetch(CHARACTERS + 'catalog.json' + VERSION);
   if (!res.ok) throw new Error(res.status);
   cast = await res.json();
   if (cast.length > 1) {

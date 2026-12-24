@@ -1,0 +1,13 @@
+* text=auto
+# Scenes and models are binary. GitHub refuses files over 100 MB; move a type to Git LFS before it gets there.
+*.blend  binary
+*.hip    binary
+*.hiplc  binary
+*.hipnc  binary
+*.hda    binary
+*.hdalc  binary
+*.ztl    binary
+*.fbx    binary
+*.png    binary
+*.jpg    binary
+viewer/vendor/** linguist-vendored

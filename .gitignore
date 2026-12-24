@@ -1,0 +1,12 @@
+_site/
+__pycache__/
+.DS_Store
+*.log
+.env*
+# Blender and Houdini backups, caches
+*.blend[0-9]*
+backup/
+*.hip*_bak*
+*.npz
+*.bgeo.sc
+.idea/

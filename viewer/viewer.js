@@ -1,0 +1,377 @@
+import * as THREE from 'three';
+import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const $ = (id) => document.getElementById(id);
+const CHARACTERS = 'characters/';
+
+// ---------------------------------------------------------------- stage
+const renderer = new THREE.WebGLRenderer({ canvas: $('stage'), antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.VSMShadowMap;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#F0A9BC');
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.55;
+
+const camera = new THREE.PerspectiveCamera(28, 1, 0.01, 200);
+const orbit = new OrbitControls(camera, renderer.domElement);
+orbit.enableDamping = true;
+orbit.maxPolarAngle = Math.PI * 0.52;
+
+const key = new THREE.DirectionalLight('#fff4e6', 2.4);
+key.castShadow = true;
+key.shadow.mapSize.set(1024, 1024);
+key.shadow.radius = 7;
+key.shadow.bias = -0.0005;
+key.shadow.normalBias = 0.02;
+const floor = new THREE.Mesh(new THREE.CircleGeometry(1, 48), new THREE.ShadowMaterial({ opacity: 0.28 }));
+floor.rotation.x = -Math.PI / 2;
+floor.receiveShadow = true;
+scene.add(key, key.target, floor);
+
+// ---------------------------------------------------------------- state
+let model = null;      // { group, meshes, bones, clips, mixer, action, size, overlay }
+let view = 'shaded';
+let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+let request = 0;
+const clock = new THREE.Clock();
+const loader = new FBXLoader();
+
+function say(text) {
+  $('message').textContent = text || '';
+  $('message').hidden = !text;
+}
+
+// ---------------------------------------------------------------- loading
+async function show(row, url) {
+  const id = ++request;
+  say('Loading ' + row.Title);
+  let group;
+  try {
+    group = await loader.loadAsync(url);
+  } catch (e) {
+    console.error(e);
+    if (id === request) {
+      if (!model) $('title').textContent = 'Not loaded';
+      say(`${row.Title} could not be opened. Export it again as a binary FBX.`);
+    }
+    return false;
+  }
+  if (id !== request) return false;
+
+  const meshes = [];
+  group.traverse((o) => { if (o.isSkinnedMesh) meshes.push(o); });
+  if (!meshes.length) {
+    say(`${row.Title} has no skinned mesh. Export the mesh and its skeleton together.`);
+    return false;
+  }
+
+  clear();
+  // Show every file at real size in metres, whatever unit it was exported in.
+  group.scale.multiplyScalar((group.userData.unitScaleFactor ?? 1) / 100);
+  const bones = [...new Set(meshes.flatMap((m) => m.skeleton.bones))];
+  for (const mesh of meshes) {
+    mesh.castShadow = mesh.receiveShadow = true;
+    mesh.frustumCulled = false;
+    mesh.userData.shaded = each(mesh.material, standard);
+    mesh.userData.colors = mesh.geometry.getAttribute('color') ?? null;
+    mesh.material = mesh.userData.shaded;
+  }
+  scene.add(group);
+
+  const clips = group.animations.filter((c) => c.duration > 0.01);
+  model = { group, meshes, bones, clips, mixer: new THREE.AnimationMixer(group), action: null, overlay: overlayFor(bones) };
+  scene.add(model.overlay.group);
+  group.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(group);
+  frame(box);
+
+  document.documentElement.style.setProperty('--paper', row.StageColor);
+  document.documentElement.style.setProperty('--ink', row.InkColor);
+  document.querySelector('meta[name=theme-color]').content = row.StageColor;
+  scene.background.set(row.StageColor);
+
+  let tris = 0;
+  for (const { geometry: g } of meshes) tris += (g.index ? g.index.count : g.attributes.position.count) / 3;
+  $('title').textContent = row.Title;
+  $('facts').textContent = `${box.getSize(new THREE.Vector3()).y.toFixed(2)} m tall, ` +
+    `${Math.round(tris).toLocaleString('en')} triangles, ${bones.length} bones`;
+  document.title = `${row.Title} in the character viewer`;
+
+  fillBones();
+  fillClips(row.DefaultClip);
+  setView(view);
+  say('');
+  return true;
+}
+
+const each = (m, fn) => (Array.isArray(m) ? m.map(fn) : fn(m));
+
+function standard(m) {
+  return new THREE.MeshStandardMaterial({
+    name: m.name, color: m.color, map: m.map, normalMap: m.normalMap, vertexColors: m.vertexColors,
+    emissive: m.emissive, emissiveIntensity: m.emissiveIntensity, emissiveMap: m.emissiveMap,
+    transparent: m.transparent, opacity: m.opacity, side: m.side,
+    roughness: m.shininess ? THREE.MathUtils.clamp(1 - Math.sqrt(m.shininess) / 10, 0.05, 1) : 0.8,
+  });
+}
+
+function clear() {
+  if (!model) return;
+  model.mixer.stopAllAction();
+  scene.remove(model.group, model.overlay.group);
+  const drop = (m) => { for (const v of Object.values(m)) if (v?.isTexture) v.dispose(); m.dispose(); };
+  for (const mesh of model.meshes) { mesh.geometry.dispose(); mesh.skeleton.dispose(); each(mesh.userData.shaded, drop); }
+  model.overlay.group.traverse((o) => { o.geometry?.dispose(); o.material?.dispose(); });
+  model = null;
+}
+
+function frame(box) {
+  const size = box.getSize(new THREE.Vector3());
+  const mid = box.getCenter(new THREE.Vector3());
+  const r = Math.max(size.x, size.y, size.z);
+  model.size = r;
+  model.mid = mid;
+  floor.position.set(mid.x, box.min.y, mid.z);
+  floor.scale.setScalar(r * 4);
+  key.position.set(mid.x + r * 1.1, mid.y + r * 2, mid.z + r * 1.5);
+  key.target.position.copy(mid);
+  Object.assign(key.shadow.camera, { left: -r, right: r, top: r, bottom: -r, near: r * 0.1, far: r * 6 });
+  key.shadow.camera.updateProjectionMatrix();
+  const half = THREE.MathUtils.degToRad(camera.fov / 2);
+  // Leave room for the title and controls; on narrow screens fit the width too.
+  const d = Math.max((size.y * 0.5) / Math.tan(half) * (innerWidth < 900 ? 2 : 1.75), (size.x * 0.5) / (Math.tan(half) * camera.aspect) * 1.25);
+  camera.position.set(mid.x + d * 0.38, mid.y + d * 0.14, mid.z + d * 0.92);
+  camera.near = d / 100; camera.far = d * 20;
+  camera.updateProjectionMatrix();
+  orbit.target.copy(mid);
+  orbit.minDistance = d * 0.15; orbit.maxDistance = d * 3;
+  orbit.update();
+}
+
+// ---------------------------------------------------------------- skeleton overlay
+const disc = (() => {
+  const c = document.createElement('canvas');
+  c.width = c.height = 64;
+  const g = c.getContext('2d');
+  g.fillStyle = '#fff';
+  g.arc(32, 32, 31, 0, Math.PI * 2);
+  g.fill();
+  return new THREE.CanvasTexture(c);
+})();
+function overlayFor(bones) {
+  const pairs = bones.filter((b) => bones.includes(b.parent)).map((b) => [b.parent, b]);
+  const attr = (n) => new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
+  const flat = { depthTest: false, transparent: true };
+  const round = { ...flat, map: disc, alphaTest: 0.3, sizeAttenuation: false };
+  const lines = new THREE.LineSegments(attr(pairs.length * 2), new THREE.LineBasicMaterial(flat));
+  const dots = new THREE.Points(attr(bones.length), new THREE.PointsMaterial({ ...round, size: 10 * renderer.getPixelRatio() }));
+  const picked = new THREE.Points(attr(1), new THREE.PointsMaterial({ ...round, size: 20 * renderer.getPixelRatio() }));
+  const group = new THREE.Group();
+  group.add(lines, dots, picked);
+  for (const o of group.children) { o.renderOrder = 10; o.frustumCulled = false; }
+  return { group, lines, dots, picked, pairs };
+}
+
+const p = new THREE.Vector3();
+function updateOverlay() {
+  const { group, lines, dots, picked, pairs } = model.overlay;
+  if (!group.visible) return;
+  const put = (o, i, bone) => { p.setFromMatrixPosition(bone.matrixWorld); o.geometry.attributes.position.setXYZ(i, p.x, p.y, p.z); };
+  pairs.forEach(([a, b], i) => { put(lines, i * 2, a); put(lines, i * 2 + 1, b); });
+  model.bones.forEach((b, i) => put(dots, i, b));
+  const bone = model.bones[$('bone').value];
+  picked.visible = !!bone;
+  if (bone) put(picked, 0, bone);
+  for (const o of group.children) o.geometry.attributes.position.needsUpdate = true;
+}
+
+// ---------------------------------------------------------------- views
+const wire = new THREE.MeshBasicMaterial({ wireframe: true });
+const ghost = new THREE.MeshStandardMaterial({ color: '#ffffff', transparent: true, opacity: 0.35, depthWrite: false, roughness: 1 });
+const heat = new THREE.MeshBasicMaterial({ vertexColors: true });
+
+function setView(next) {
+  view = next;
+  for (const b of $('views').children) b.setAttribute('aria-pressed', b.dataset.view === view);
+  if (!model) return;
+  const ink = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim();
+  wire.color.set(ink);
+  for (const o of model.overlay.group.children) o.material.color.set(ink);
+  const { lines, dots, group } = model.overlay;
+  group.visible = view === 'bones' || view === 'weights';
+  lines.visible = view === 'bones';
+  dots.material.opacity = view === 'weights' ? 0.75 : 1;
+  $('boneRow').hidden = !group.visible;
+  for (const mesh of model.meshes) {
+    const g = mesh.geometry;
+    if (view === 'weights') g.setAttribute('color', weightColors(mesh));
+    else if (mesh.userData.colors) g.setAttribute('color', mesh.userData.colors);
+    else g.deleteAttribute('color');
+    const m = { wire, bones: ghost, weights: heat }[view];
+    // A mesh with several materials needs one entry per material slot.
+    mesh.material = !m ? mesh.userData.shaded : Array.isArray(mesh.userData.shaded) ? mesh.userData.shaded.map(() => m) : m;
+    mesh.castShadow = view !== 'wire';
+  }
+}
+
+// One bone picked: cold to hot by its weight. None picked: every bone gets its own
+// colour, blended by weight, so hard edges and stray vertices stand out.
+const RAMP = ['#27348b', '#1f9fb4', '#7ccf5a', '#ffd23f', '#e5322d'].map((c) => new THREE.Color(c));
+function weightColors(mesh) {
+  const { skinIndex, skinWeight, position } = mesh.geometry.attributes;
+  const chosen = model.bones[$('bone').value];
+  const at = mesh.skeleton.bones.indexOf(chosen);
+  const own = mesh.skeleton.bones.map((_, i) => new THREE.Color().setHSL((i * 0.618) % 1, 0.7, i % 2 ? 0.45 : 0.65));
+  const out = new Float32Array(position.count * 3);
+  const c = new THREE.Color();
+  for (let v = 0; v < position.count; v++) {
+    if (chosen) {
+      let w = 0;
+      for (let k = 0; k < 4; k++) if (skinIndex.getComponent(v, k) === at) w += skinWeight.getComponent(v, k);
+      const x = THREE.MathUtils.clamp(w, 0, 1) * (RAMP.length - 1), i = Math.min(Math.floor(x), RAMP.length - 2);
+      c.copy(RAMP[i]).lerp(RAMP[i + 1], x - i);
+    } else {
+      c.setRGB(0, 0, 0);
+      for (let k = 0; k < 4; k++) {
+        const o = own[skinIndex.getComponent(v, k)], w = skinWeight.getComponent(v, k);
+        if (o) { c.r += o.r * w; c.g += o.g * w; c.b += o.b * w; }
+      }
+    }
+    c.toArray(out, v * 3);
+  }
+  return new THREE.BufferAttribute(out, 3);
+}
+
+function fillBones() {
+  $('bone').replaceChildren(new Option('All bones', ''), ...model.bones.map((b, i) => new Option(b.name, i)));
+}
+
+// Tap a joint to pick it.
+let down = null;
+renderer.domElement.addEventListener('pointerdown', (e) => { down = e.isPrimary ? [e.clientX, e.clientY] : null; });
+renderer.domElement.addEventListener('pointerup', (e) => {
+  if (!model?.overlay.group.visible || !down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;
+  let best = '', near = 26;
+  model.bones.forEach((b, i) => {
+    p.setFromMatrixPosition(b.matrixWorld).project(camera);
+    const d = Math.hypot((p.x + 1) / 2 * innerWidth - e.clientX, (1 - p.y) / 2 * innerHeight - e.clientY);
+    if (d < near) { near = d; best = String(i); }
+  });
+  $('bone').value = best;
+  setView(view);
+});
+
+// ---------------------------------------------------------------- animation
+const clipName = (c) => c.name.split('|').pop();
+
+function fillClips(preferred) {
+  $('motion').hidden = !model.clips.length;
+  $('clips').replaceChildren(...model.clips.map((clip) => {
+    const b = document.createElement('button');
+    b.textContent = clipName(clip);
+    b.onclick = () => { setPlaying(true); playClip(clip); };
+    return b;
+  }));
+  const first = model.clips.find((c) => clipName(c) === preferred) ?? model.clips[0];
+  if (first) playClip(first, 0);
+}
+
+function playClip(clip, fade = 0.25) {
+  const next = model.mixer.clipAction(clip);
+  if (next !== model.action) {
+    next.reset().play();
+    if (model.action && fade) next.crossFadeFrom(model.action, fade); else model.action?.stop();
+    model.action = next;
+  }
+  $('time').value = model.action.time / clip.duration;
+  model.clips.forEach((c, i) => $('clips').children[i].setAttribute('aria-pressed', c === clip));
+}
+
+function setPlaying(on) {
+  playing = on;
+  $('play').textContent = on ? 'Pause' : 'Play';
+}
+
+$('play').onclick = () => setPlaying(!playing);
+$('time').oninput = (e) => {
+  if (!model?.action) return;
+  setPlaying(false);
+  // Finish any crossfade so scrubbing shows only the chosen clip.
+  for (const c of model.clips) { const a = model.mixer.clipAction(c); if (a !== model.action) a.stop(); }
+  model.action.stopFading().setEffectiveWeight(1);
+  model.action.time = e.target.value * model.action.getClip().duration * 0.9999;
+  model.mixer.update(0);
+};
+$('bone').onchange = () => setView(view);
+$('views').onclick = (e) => { if (e.target.dataset.view) setView(e.target.dataset.view); };
+
+// ---------------------------------------------------------------- characters
+let cast = [];
+function pick(name) {
+  const row = cast.find((r) => r.Name === name) ?? cast[0];
+  if (!row) return say('The catalog is empty. Add a character to characters/catalog.json.');
+  [...$('cast').children].forEach((b) => b.setAttribute('aria-pressed', b.dataset.name === row.Name));
+  return show(row, CHARACTERS + row.Fbx);
+}
+
+$('file').onchange = async (e) => {
+  const file = e.target.files[0];
+  e.target.value = '';
+  if (!file) return;
+  const url = URL.createObjectURL(file);
+  const title = file.name.replace(/\.fbx$/i, '').replace(/^SK_/, '');
+  const ok = await show({ Title: title, StageColor: '#C3CBD6', InkColor: '#1D2A44' }, url);
+  URL.revokeObjectURL(url);
+  if (ok) for (const b of $('cast').children) b.setAttribute('aria-pressed', false);
+};
+addEventListener('hashchange', () => pick(decodeURIComponent(location.hash.slice(1))));
+
+// ---------------------------------------------------------------- loop
+function resize() {
+  renderer.setSize(innerWidth, innerHeight, false);
+  // On phones, lift the character clear of the controls.
+  const lift = innerWidth < 900 ? Math.round(innerHeight * 0.05) : 0;
+  camera.setViewOffset(innerWidth, innerHeight, 0, lift, innerWidth, innerHeight);
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize);
+resize();
+setPlaying(playing);
+
+renderer.setAnimationLoop(() => {
+  const dt = Math.min(clock.getDelta(), 0.1);
+  orbit.update();
+  if (model) {
+    if (playing) model.mixer.update(dt * Number($('speed').value));
+    if (model.action && playing) $('time').value = model.action.time / model.action.getClip().duration;
+    model.group.updateMatrixWorld(true);
+    updateOverlay();
+  }
+  renderer.render(scene, camera);
+});
+
+try {
+  const res = await fetch(CHARACTERS + 'catalog.json');
+  if (!res.ok) throw new Error(res.status);
+  cast = await res.json();
+  if (cast.length > 1) {
+    $('cast').replaceChildren(...cast.map((r) => {
+      const b = document.createElement('button');
+      b.textContent = r.Title;
+      b.dataset.name = r.Name;
+      b.onclick = () => { if (location.hash.slice(1) === r.Name) pick(r.Name); else location.hash = r.Name; };
+      return b;
+    }));
+  }
+  await pick(decodeURIComponent(location.hash.slice(1)));
+} catch (e) {
+  console.error(e);
+  $('title').textContent = 'Not loaded';
+  say('The character list could not be loaded. Run tools/build_site.py and open the page it serves.');
+}

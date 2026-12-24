@@ -4,6 +4,7 @@ Work in metres, Y up, +Z forward, with the character's left at +X. A Mech collec
 Every armour piece becomes its own mesh, bound to one bone, so it can be moved, swapped or removed on its own.
 Inside a piece the sheets are loose parts too: flat polygons that lap over each other and only read as round together.
 """
+import re
 import zlib
 import numpy as np
 from scipy.interpolate import PchipInterpolator
@@ -17,6 +18,7 @@ MATERIALS = {
     'Armor_Dark': dict(color=(.075, .082, .098), shininess=26, specular=.4),
     'Mark_Black': dict(color=(.010, .010, .012), shininess=8, specular=.1),
     'Accent_Red': dict(color=(.62, .035, .015), shininess=20, specular=.2),
+    'Armor_Shade': dict(color=(.49, .50, .525), shininess=24, specular=.3),
     'Armor_Grey': dict(color=(.33, .34, .355), shininess=36, specular=.35),
     'Steel_Dark': dict(color=(.035, .038, .043), shininess=45, specular=.5),
     # cables
@@ -93,6 +95,10 @@ class Shape:
             self.N.extend([T[i] * s] * sides)
             self.UV.extend([(0, 0)] * sides)
             self.M.append(mat)
+
+
+def is_right(name):
+    return re.search(r'_R(_|$)', name) is not None
 
 
 def basis(x, hint=(0, 1, 0)):
@@ -551,6 +557,63 @@ class Mech:
                     self.rod(a + (b - a) * .3, b, .02, bone)
         return surf
 
+    def layers(self, name, bone, grid, outward, plates=(2, 2), outline=None, lap=.16, lift=.040, thick=.024, slots=0, rows=5, planes=3,
+               strut=None, folds=(), mat='Armor_White', **kw):
+        """Cover a surface with several separate shells that sit over each other, each its own mesh.
+
+        plates is (along, across). Along the part every plate rises towards its end and lies over the start of the
+        next; across it, every second strip sits one layer higher, and the
+        strips underneath are a shade darker. lap is the overlap, lift the height of one layer.
+        Returns the Surfaces, row by row."""
+        whole = Surface(grid, outward, outline or [(0, 0, 1), (1, 0, 1)])
+        rng = np.random.default_rng(zlib.crc32(name.replace('_R', '_L').encode()) + 5)
+        nu, nv = plates
+        split = lambda n: np.r_[0, np.cumsum(w := rng.permutation(np.linspace(.8, 1.25, n)))] / w.sum()
+        U, V, out = split(nu), split(nv), []
+        corner = lambda: rng.uniform(.10, .26)
+        for i in range(nu):
+            for j in range(nv):
+                u0, u1 = U[i], min(1, U[i + 1] + (lap / nu if i < nu - 1 else 0))
+                v0, v1 = max(0, V[j] - (lap / nv / 2 if j else 0)), min(1, V[j + 1] + (lap / nv / 2 if j < nv - 1 else 0))
+                high = j % 2 if nv < 3 else 1 - abs(j - (nv - 1) / 2) / ((nv - 1) / 2)  # with three or more, the middle is on top
+                G, O = [], []
+                for a in np.linspace(0, 1, 7):
+                    u = u0 + (u1 - u0) * a
+                    lo, hi = whole.span(u)
+                    P = [whole(u, lo + (hi - lo) * (v0 + (v1 - v0) * b)) for b in np.linspace(0, 1, 9)]
+                    G.append([p + n * lift * (high + (a if nu > 1 else 0)) for p, n in P])
+                    O.append([n for _, n in P])
+                # each plate gets its own cut corners
+                a, b, c, d, e = corner(), corner(), corner(), corner(), rng.uniform(.10, .2)
+                shape = [(0, a, 1 - b), (e, 0, 1), (rng.uniform(.62, .84), 0, 1), (1, c, 1 - d)]
+                k = i * nv + j
+                out.append(self.shell('%s_%d' % (name, k + 1), bone, G, O, outline=shape, mat='Armor_Shade' if mat == 'Armor_White' and nv > 1 and high < .5 else mat, thick=thick, rows=rows, planes=planes, round_=.008,
+                                      slots=slots // (nu * nv) + (k < slots % (nu * nv)), strut=strut if k in (0, nu * nv - 1) else None, **kw))
+        return out
+
+    def repose(self, world):
+        """Move the finished model into a new rest pose: one 4x4 world matrix per bone."""
+        self.scatter()
+        old = []
+        for b in self.bones:
+            q = np.eye(4)
+            q[:3, :3], q[:3, 3] = b['rot'], b['at']
+            old.append(q)
+        M = np.array([w @ np.linalg.inv(q) for w, q in zip(world, old)])
+        for S in {id(x): x for x in self.shapes().values()}.values():
+            V = np.c_[np.array(S.V), np.ones(len(S.V))]
+            first = np.array([w[0][0] for w in S.W])
+            second = np.array([w[-1][0] for w in S.W])
+            share = np.array([w[-1][1] if len(w) > 1 else 0.0 for w in S.W])[:, None, None]
+            T = M[first] * (1 - share) + M[second] * share
+            S.V = list(np.einsum('nij,nj->ni', T, V)[:, :3])
+            corner = np.concatenate([np.asarray(f) for f in S.F])
+            N = np.einsum('nij,nj->ni', T[corner][:, :3, :3], np.array(S.N))
+            S.N = list(N / np.maximum(np.linalg.norm(N, axis=1), 1e-12)[:, None])
+        for b, w, m in zip(self.bones, world, M):
+            b['to'] = m[:3, :3] @ b['to'] + m[:3, 3]
+            b['at'], b['rot'] = w[:3, 3].copy(), w[:3, :3].copy()
+
     def scatter(self):
         """Sprinkle the slits, clear of gaps, edges, fixed details and each other."""
         for surf, slots, rng in self.pending:
@@ -735,7 +798,7 @@ class Mech:
         for i in range(n):
             t = norm(T[i])
             f = norm(norm(face[i]) - t * norm(face[i]).dot(t))
-            side = np.cross(t, f) * (-1 if '_R' in name else 1)
+            side = np.cross(t, f) * (-1 if is_right(name) else 1)
             wd = width[i] * self.grow
             row = np.linspace(-1, 1, 13)
             G.append([P[i] + side * x * wd - f * wd * fold * abs(x) ** 1.9 for x in row])

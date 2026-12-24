@@ -1,22 +1,22 @@
-/* The page is one sheet of studio backdrop paper. Each character sets its own
-   paper and ink colour in characters/catalog.json. */
-:root { --paper: #F0A9BC; --ink: #43102F; --gap: 16px; }
+/* Neutral greys only, so nothing on the page tints how a model reads.
+   viewer.js takes the 3D background and overlay colours from here too. */
+:root { color-scheme: dark; --paper: #2E2E2E; --ink: #E4E4E4; --gap: 16px; }
 * { box-sizing: border-box; margin: 0; }
 [hidden] { display: none !important; }
 html, body { height: 100%; overflow: hidden; }
 body {
   background: var(--paper); color: var(--ink);
-  font: 500 16px/1.35 ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", system-ui, sans-serif;
+  font: 500 16px/1.35 system-ui, sans-serif;
 }
 #stage { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; }
 header, #cast, #message, #controls { position: fixed; left: 0; right: 0; padding-inline: max(var(--gap), env(safe-area-inset-left)); pointer-events: none; }
 header { top: max(var(--gap), env(safe-area-inset-top)); display: flex; justify-content: space-between; align-items: flex-start; gap: var(--gap); }
-h1 { font-size: clamp(52px, 11vw, 112px); line-height: 1; margin-top: -.12em; font-weight: 800; letter-spacing: -.045em; overflow-wrap: anywhere; }
-#facts { margin-top: clamp(4px, 1.2vw, 14px); font-size: 14px; max-width: 30ch; }
+h1 { font-size: 28px; line-height: 1.15; font-weight: 650; letter-spacing: -.01em; overflow-wrap: anywhere; }
+#facts { margin-top: 4px; font-size: 14px; max-width: 30ch; }
 
 button, select, .open {
   font: inherit; color: inherit; background: none; border: 0; cursor: pointer; pointer-events: auto;
-  min-height: 44px; padding: 0 14px; border-radius: 22px; white-space: nowrap;
+  min-height: 44px; padding: 0 14px; border-radius: 6px; white-space: nowrap;
 }
 .open { flex: none; display: inline-flex; align-items: center; box-shadow: inset 0 0 0 2px var(--ink); }
 .open input { position: absolute; opacity: 0; width: 1px; height: 1px; }

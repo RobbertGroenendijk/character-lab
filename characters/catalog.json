@@ -3,8 +3,6 @@
     "Name": "Clay",
     "Title": "Clay",
     "Fbx": "clay/export/SK_Clay.fbx",
-    "DefaultClip": "Idle",
-    "StageColor": "#F0A9BC",
-    "InkColor": "#43102F"
+    "DefaultClip": "Idle"
   }
 ]

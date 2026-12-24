@@ -4,6 +4,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const $ = (id) => document.getElementById(id);
+const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 const CHARACTERS = 'characters/';
 
 function say(text) {
@@ -26,7 +27,7 @@ renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.VSMShadowMap;
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color('#F0A9BC');
+scene.background = new THREE.Color(css('--paper'));
 scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.55;
 
@@ -35,13 +36,13 @@ const orbit = new OrbitControls(camera, renderer.domElement);
 orbit.enableDamping = true;
 orbit.maxPolarAngle = Math.PI * 0.52;
 
-const key = new THREE.DirectionalLight('#fff4e6', 2.4);
+const key = new THREE.DirectionalLight('#ffffff', 2.4);
 key.castShadow = true;
 key.shadow.mapSize.set(1024, 1024);
 key.shadow.radius = 7;
 key.shadow.bias = -0.0005;
 key.shadow.normalBias = 0.02;
-const floor = new THREE.Mesh(new THREE.CircleGeometry(1, 48), new THREE.ShadowMaterial({ opacity: 0.28 }));
+const floor = new THREE.Mesh(new THREE.CircleGeometry(1, 48), new THREE.ShadowMaterial({ opacity: 0.45 }));
 floor.rotation.x = -Math.PI / 2;
 floor.receiveShadow = true;
 scene.add(key, key.target, floor);
@@ -97,11 +98,6 @@ async function show(row, url) {
   group.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(group);
   frame(box);
-
-  document.documentElement.style.setProperty('--paper', row.StageColor);
-  document.documentElement.style.setProperty('--ink', row.InkColor);
-  document.querySelector('meta[name=theme-color]').content = row.StageColor;
-  scene.background.set(row.StageColor);
 
   let tris = 0;
   for (const { geometry: g } of meshes) tris += (g.index ? g.index.count : g.attributes.position.count) / 3;
@@ -199,7 +195,7 @@ function updateOverlay() {
 }
 
 // ---------------------------------------------------------------- views
-const wire = new THREE.MeshBasicMaterial({ wireframe: true });
+const wire = new THREE.MeshBasicMaterial({ wireframe: true, transparent: true, opacity: 0.3 });
 const ghost = new THREE.MeshStandardMaterial({ color: '#ffffff', transparent: true, opacity: 0.35, depthWrite: false, roughness: 1 });
 const heat = new THREE.MeshBasicMaterial({ vertexColors: true });
 
@@ -207,9 +203,11 @@ function setView(next) {
   view = next;
   for (const b of $('views').children) b.setAttribute('aria-pressed', b.dataset.view === view);
   if (!model) return;
-  const ink = getComputedStyle(document.documentElement).getPropertyValue('--ink').trim();
+  const ink = css('--ink');
   wire.color.set(ink);
-  for (const o of model.overlay.group.children) o.material.color.set(ink);
+  // The all-bones weight view is pale, so its joints are drawn dark.
+  const joints = view === 'weights' && !$('bone').value ? css('--paper') : ink;
+  for (const o of model.overlay.group.children) o.material.color.set(joints);
   const { lines, dots, group } = model.overlay;
   group.visible = view === 'bones' || view === 'weights';
   lines.visible = view === 'bones';
@@ -333,7 +331,7 @@ $('file').onchange = async (e) => {
   if (!file) return;
   const url = URL.createObjectURL(file);
   const title = file.name.replace(/\.fbx$/i, '').replace(/^SK_/, '');
-  const ok = await show({ Title: title, StageColor: '#C3CBD6', InkColor: '#1D2A44' }, url);
+  const ok = await show({ Title: title }, url);
   URL.revokeObjectURL(url);
   if (ok) for (const b of $('cast').children) b.setAttribute('aria-pressed', false);
 };

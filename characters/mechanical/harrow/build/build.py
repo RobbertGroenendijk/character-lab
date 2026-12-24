@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Harrow: a hunched, gun-armed beast. Cable insides, separate folded white armour, one idle.
+"""Harrow: a hunched, gun-armed beast. Cable insides, white armour of flat, overlapping sheets, one idle.
 
     python3 characters/mechanical/harrow/build/build.py     # needs numpy and scipy
 
@@ -172,170 +172,147 @@ mir = lambda pts, s: [vec(p[0] * s, p[1], p[2]) for p in pts]
 @both
 def leg(s, S):
     hip, knee, ankle, ball = J('thigh_' + S), J('calf_' + S), J('foot_' + S), m.to('foot_' + S)
-    # thigh: big overlapping shells, open underneath and at the joints
-    t = On(hip, knee, (s * .55, .85, -.1), s)
-    b = 'thigh_' + S
     mid = hip * .5 + knee * .5
-    m.leaf('Thigh_Main_' + S, b, t.p((-.26, .26, -.02), (.04, .39, -.02), (.42, .45, 0), (.78, .38, .01), (1.10, .22, .02)), t.n(0, 1, .1),
-           [.12, .29, .345, .28, .08], fold=.64, bolts=3, layer=(.12, .8, .5), strut=mid)
-    m.leaf('Thigh_Front_' + S, b, t.p((-.02, .10, .33), (.32, .11, .425), (.70, .09, .38), (1.02, .02, .24)), t.n(0, .12, 1),
-           [.07, .15, .14, 0], fold=.5, bolts=1, strut=mid)
-    m.leaf('Thigh_Rear_' + S, b, t.p((-.12, .06, -.30), (.25, .06, -.41), (.62, .04, -.37), (.95, .02, -.22)), t.n(0, .1, -1),
-           [.08, .16, .15, .04], fold=.5, bolts=1, strut=mid)
-    m.leaf('Thigh_Under_' + S, b, t.p((.18, -.27, .05), (.5, -.30, .05), (.85, -.20, .03)), t.n(0, -1, .1), [.05, .13, .03], fold=.4, mat='Armor_Grey')
-    # knee: cap and spike
-    k = On(knee, knee + (knee - hip), (0, 1, 0), s)
-    m.leaf('Knee_Cap_' + S, 'calf_' + S, [knee + v for v in (vec(-.02 * s, .22, .02), vec(.10 * s, .16, .16), vec(.12 * s, -.02, .20), vec(.09 * s, -.20, .12))],
-           (s * .45, .15, 1), [.05, .13, .13, 0], fold=.55, bolts=1, layer=(.2, .75, .5))
-    # shin: long guards on a leg that slants back
+    # thigh: one large faceted volume, open underneath
+    t = On(hip, knee, (s * .55, .85, -.1), s)
+    m.wrap('Thigh_Outer_' + S, 'thigh_' + S, t, [-.22, .08, .52, .92], [(.28, .30), (.42, .41), (.385, .37), (.24, .25)], -34, 112, 16,
+           ridge=[(38, .16, 60)], tip=(38, .26), notch=(10, .14), strut=mid)
+    m.wrap('Thigh_Rear_' + S, 'thigh_' + S, t, [-.10, .20, .60, .90], [(.27, .30), (.35, .37), (.32, .33), (.23, .24)], -140, -62, 16,
+           ridge=[(-98, .14, 45)], tip=(-98, .22), notch=(-90, .12), strut=mid)
+    m.leaf('Thigh_Under_' + S, 'thigh_' + S, t.p((.14, -.30, .04), (.5, -.34, .05), (.88, -.23, .03)), t.n(0, -1, .1), [.10, .16, .08], fold=.4)
+    m.leaf('Knee_Cap_' + S, 'calf_' + S, [knee + v for v in (vec(-.03 * s, .27, .00), vec(.10 * s, .17, .19), vec(.13 * s, -.04, .23), vec(.09 * s, -.30, .13))],
+           (s * .45, .15, 1), [.10, .155, .15, 0], fold=.6)
+    # shin: a tapering tube, open at the back where the pistons run
     c = On(knee, ankle, (0, .3, 1), s)
-    b = 'calf_' + S
-    m.leaf('Shin_Front_' + S, b, c.p((.10, .17, 0), (.38, .20, 0), (.72, .175, 0), (1.02, .13, 0)), c.n(0, 1, 0), [.06, .125, .11, .05], fold=.7, bolts=1, strut=knee * .55 + ankle * .45)
-    out = 1 if np.dot(c.s, (s, 0, 0)) > 0 else -1
-    m.leaf('Shin_Outer_' + S, b, c.p((.02, 0, .19 * out), (.34, -.02, .235 * out), (.72, -.02, .19 * out), (1.0, 0, .13 * out)), c.n(0, -.1, out), [.05, .13, .11, 0], fold=.45, bolts=1, layer=(.15, .8, .5))
-    m.leaf('Shin_Inner_' + S, b, c.p((.15, 0, -.18 * out), (.5, -.02, -.19 * out), (.88, 0, -.13 * out)), c.n(0, 0, -out), [.05, .10, .03], fold=.4, mat='Armor_Grey')
-    m.blade('Shin_Fin_' + S, b, c.p((.25, -.13, 0), (.42, -.22, 0), (.36, -.34, 0), (.12, -.52, 0)), c.n(1, 0, 0), [.10, .09, .05], [.028, .026, .016])
-    # foot
-    f = On(ankle, ball, (0, .5, 1), s)
-    b = 'foot_' + S
-    m.leaf('Foot_Top_' + S, b, f.p((-.10, .13, 0), (.30, .165, 0), (.72, .155, 0), (1.12, .13, 0)), f.n(0, 1, 0), [.04, .12, .13, .05], fold=.6, bolts=1, layer=(.2, .85, .45))
+    m.wrap('Shin_Front_' + S, 'calf_' + S, c, [.14, .40, .74, .98], [.185, .225, .185, .135], -72, 72, -10, ridge=[(0, .22, 60)], tip=(0, .14), notch=(0, .20), strut=knee * .55 + ankle * .45)
     for q, side in ((1, 'A'), (-1, 'B')):
-        m.leaf('Foot_Side%s_%s' % (side, S), b, f.p((.02, 0, .13 * q), (.42, -.01, .17 * q), (.9, 0, .14 * q)), f.n(0, 0, q), [.03, .085, .03], fold=.4)
-    m.blade('Heel_Spur_' + S, b, f.p((.0, -.10, 0), (.16, -.19, 0), (.10, -.34, 0)), f.n(1, 0, 0), [.07, .05], [.03, .02])
+        m.wrap('Shin_Side%s_%s' % (side, S), 'calf_' + S, c, [.24, .46, .78], [.18, .215, .16], 98 * q, 152 * q, 0, ridge=[(122 * q, .16, 30)], tip=(122 * q, .20), notch=(122 * q, .10))
+    m.spike('Shin_Fin_' + S, 'calf_' + S, c.p((.42, -.14, 0), (.02, -.56, 0)), c.n(1, 0, 0), [.13], [.03])
+    f = On(ankle, ball, (0, .5, 1), s)
+    m.wrap('Foot_' + S, 'foot_' + S, f, [-.02, .45, 1.06], [.13, .165, .135], -92, 92, 0, ridge=[(0, .22, 70)], notch=(0, .22), tip=(0, .12))
+    m.spike('Heel_Spur_' + S, 'foot_' + S, f.p((.06, -.10, 0), (.06, -.37, 0)), f.n(1, 0, 0), [.08], [.03])
     for toe in ('toe_in', 'toe_mid', 'toe_out', 'toe_back'):
         a, e = '%s_01_%s' % (toe, S), '%s_02_%s' % (toe, S)
-        q = On(J(a), m.to(a), (0, 1, 0))
-        m.leaf('%s_Plate_%s' % (toe, S), a, q.p((-.10, .075, 0), (.4, .098, 0), (1.0, .07, 0)), q.n(0, 1, 0), [.035, .072, .035], fold=.55, cols=5, thick=.015, bevel=.006)
+        q = On(J(a), m.to(a), (0, 1, 0), s)
+        m.wrap('%s_Plate_%s' % (toe, S), a, q, [-.12, 1.05], [.062, .075], -80, 80, 0, ridge=[(0, .25, 80)], notch=(0, .12), bend=40, smallest=.03, thick=.006)
         q = On(J(e), m.to(e), (0, 1, 0))
         m.blade('%s_Claw_%s' % (toe, S), e, q.p((.05, .035, 0), (.38, .06, 0), (.75, .035, 0), (1.08, 0, 0)), q.n(0, 1, 0), [.05, .058, .032], [.05, .048, .024])
 
 
 # ---------------------------------------------------------------- planted arm
 a = On(sh, el, (1, .25, 0))
-m.leaf('Shoulder_Main_L', 'clavicle_L', [vec(.50, 2.80, .30), vec(.82, 2.90, .42), vec(1.12, 2.76, .50), vec(1.28, 2.44, .52), vec(1.30, 2.10, .48)],
-       [(-.2, 1, .1), (.1, 1, .1), (.7, .75, .1), (1, .2, .1), (1, 0, .1)], [.10, .27, .32, .26, 0], fold=.5, bolts=3, layer=(.18, .78, .5), strut=sh)
-m.leaf('Shoulder_Front_L', 'clavicle_L', [vec(.62, 2.62, .80), vec(.86, 2.50, .90), vec(1.02, 2.20, .84), vec(1.06, 1.94, .70)], (.3, .1, 1), [.07, .16, .14, 0], fold=.5, bolts=1, strut=sh)
-m.leaf('Shoulder_Rear_L', 'clavicle_L', [vec(.62, 2.66, .10), vec(.88, 2.54, .02), vec(1.06, 2.22, .06), vec(1.12, 1.98, .14)], (.3, .1, -1), [.07, .15, .13, 0], fold=.5)
-m.blade('Shoulder_Spike_L', 'clavicle_L', [vec(.92, 2.84, .30), vec(1.02, 3.02, .20), vec(1.16, 3.20, .02), vec(1.24, 3.50, -.26)], (0, .3, 1), [.10, .12, .08], [.04, .045, .03])
-m.leaf('UpperArm_Outer_L', 'upperarm_L', a.p((.34, .23, 0), (.58, .265, 0), (.82, .23, 0), (1.02, .17, 0)), a.n(0, 1, 0), [.08, .17, .14, 0], fold=.65, bolts=1, strut=sh * .4 + el * .6)
-m.leaf('UpperArm_Front_L', 'upperarm_L', a.p((.38, .02, .22), (.62, .02, .25), (.92, 0, .17)), a.n(0, 0, 1), [.07, .125, .03], fold=.5, mat='Armor_Grey')
-m.leaf('UpperArm_Rear_L', 'upperarm_L', a.p((.36, 0, -.21), (.60, 0, -.24), (.90, 0, -.17)), a.n(0, 0, -1), [.06, .12, .03], fold=.5)
-m.leaf('Elbow_Cap_L', 'lowerarm_L', [el + v for v in (vec(.06, .22, -.10), vec(.12, .08, -.20), vec(.10, -.10, -.20), vec(.05, -.26, -.10))], (.45, .1, -1), [.05, .12, .11, 0], fold=.55, bolts=1)
-m.blade('Elbow_Spike_L', 'lowerarm_L', [el + v for v in (vec(.06, -.02, -.18), vec(.08, .04, -.32), vec(.10, .16, -.46), vec(.12, .40, -.62))], (0, 1, .4), [.08, .085, .05], [.035, .035, .022])
+m.leaf('Shoulder_L', 'clavicle_L', [vec(.46, 2.74, .36), vec(.80, 2.95, .43), vec(1.16, 2.80, .47), vec(1.36, 2.42, .48), vec(1.37, 1.98, .44)],
+       [(-.2, 1, 0), (.1, 1, 0), (.7, .75, 0), (1, .2, 0), (1, 0, 0)], [.20, .36, .42, .36, .12], fold=.62, strut=sh)
+m.spike('Shoulder_Spike_L', 'clavicle_L', [vec(.98, 2.86, .28), vec(1.26, 3.50, -.34)], (0, .3, 1), [.15], [.05])
+m.wrap('UpperArm_Outer_L', 'upperarm_L', a, [.34, .60, .90], [.215, .255, .18], -48, 74, 14, ridge=[(12, .20, 55)], tip=(12, .24), strut=sh * .4 + el * .6)
+m.wrap('UpperArm_Rear_L', 'upperarm_L', a, [.40, .62, .86], [.20, .23, .17], -132, -74, 8, ridge=[(-100, .14, 34)], tip=(-100, .16), notch=(-100, .10))
+m.leaf('Elbow_Cap_L', 'lowerarm_L', [el + v for v in (vec(.05, .26, -.10), vec(.13, .08, -.23), vec(.11, -.12, -.23), vec(.05, -.34, -.10))], (.45, .1, -1), [.08, .15, .14, 0], fold=.6)
+m.spike('Elbow_Spike_L', 'lowerarm_L', [el + v for v in (vec(.08, .0, -.22), vec(.13, .42, -.68))], (0, 1, .4), [.10], [.035])
 f = On(el, wr, (1, 0, .1))
-m.leaf('Forearm_Outer_L', 'lowerarm_L', f.p((.06, .20, 0), (.30, .275, 0), (.60, .27, 0), (.88, .20, 0), (1.06, .13, 0)), f.n(0, 1, 0), [.06, .17, .165, .12, 0], fold=.65, bolts=3, layer=(.12, .78, .5), strut=el * .5 + wr * .5)
-m.leaf('Forearm_Front_L', 'lowerarm_L', f.p((.12, .02, .20), (.42, .03, .245), (.75, .02, .20), (1.0, 0, .13)), f.n(0, 0, 1), [.05, .13, .11, .04], fold=.55, bolts=1)
-m.leaf('Forearm_Rear_L', 'lowerarm_L', f.p((.12, .02, -.19), (.42, .03, -.24), (.75, .02, -.19), (1.0, 0, -.12)), f.n(0, 0, -1), [.05, .13, .11, .04], fold=.55)
-m.leaf('Forearm_Inner_L', 'lowerarm_L', f.p((.22, -.19, 0), (.5, -.215, 0), (.82, -.16, 0)), f.n(0, -1, 0), [.05, .11, .04], fold=.5, mat='Armor_Grey')
-m.blade('Forearm_Blade_A_L', 'lowerarm_L', f.p((.66, .24, -.04), (.46, .33, -.05), (.18, .37, -.07), (-.18, .43, -.10)), f.n(0, 1, 0), [.09, .10, .065], [.035, .036, .024])
-m.blade('Forearm_Blade_B_L', 'lowerarm_L', f.p((.74, .17, -.14), (.56, .22, -.21), (.32, .23, -.27), (.04, .25, -.34)), f.n(0, .5, -.8), [.07, .08, .05], [.03, .03, .02])
-h = On(wr, PALM, (.1, .6, .8))
-m.leaf('Hand_Back_L', 'hand_L', [vec(1.47, .56, .74), vec(1.50, .47, .92), vec(1.51, .35, 1.05), vec(1.52, .27, 1.12)], (.05, .75, .65), [.05, .13, .145, .06], fold=.5, bolts=1, layer=(.15, .8, .45))
-m.leaf('Hand_Side_L', 'hand_L', [vec(1.62, .44, .76), vec(1.65, .32, .90), vec(1.62, .22, 1.02)], (1, .2, 0), [.03, .08, .03], fold=.4)
+m.wrap('Forearm_Outer_L', 'lowerarm_L', f, [.10, .30, .66, .96], [.205, .275, .225, .145], -38, 62, 12, ridge=[(8, .20, 48)], tip=(8, .14), notch=(8, .16), strut=el * .5 + wr * .5)
+m.wrap('Forearm_Front_L', 'lowerarm_L', f, [.14, .36, .70, .94], [.19, .245, .20, .135], 84, 156, 10, ridge=[(118, .18, 38)], tip=(118, .12), notch=(118, .10))
+m.wrap('Forearm_Rear_L', 'lowerarm_L', f, [.16, .36, .70, .94], [.19, .24, .20, .135], -140, -62, 10, ridge=[(-100, .18, 38)], tip=(-100, .12), notch=(-100, .10))
+m.spike('Forearm_Blade_A_L', 'lowerarm_L', f.p((.60, .27, -.06), (-.20, .46, -.12)), f.n(0, 1, 0), [.12], [.04])
+m.spike('Forearm_Blade_B_L', 'lowerarm_L', f.p((.72, .19, -.17), (.06, .27, -.38)), f.n(0, .5, -.8), [.095], [.035])
+m.leaf('Hand_L', 'hand_L', [vec(1.46, .60, .72), vec(1.50, .49, .94), vec(1.52, .27, 1.14)], (.05, .75, .65), [.10, .165, .11], fold=.55)
 for g in FINGERS:
     for i in (1, 2):
         b = '%s_%02d_L' % (g, i)
         q = On(J(b), m.to(b), (0, 1, 0))
-        m.leaf('%s_Plate_%d_L' % (g, i), b, q.p((-.05, .07, 0), (.45, .09, 0), (1.0, .06, 0)), q.n(0, 1, 0), [.03, .06, .03], fold=.55, thick=.014, bevel=.005)
+        m.wrap('%s_Plate_%d_L' % (g, i), b, q, [-.06, 1.03], [.054, .066], -78, 78, 0, ridge=[(0, .25, 78)], notch=(0, .12), bend=40, smallest=.03, thick=.006)
     b = g + '_03_L'
     q = On(J(b), m.to(b), (0, 1, 0))
     m.blade(g + '_Claw_L', b, q.p((.02, .025, 0), (.32, .05, 0), (.70, .032, 0), (1.05, 0, 0)), q.n(0, 1, 0), [.042, .05, .03], [.042, .04, .02])
 
 # ---------------------------------------------------------------- gun arm
-m.leaf('Shoulder_Main_R', 'clavicle_R', [vec(-.52, 2.96, .24), vec(-.82, 3.10, .42), vec(-1.12, 3.04, .66), vec(-1.32, 2.82, .84), vec(-1.40, 2.56, .92)],
-       [(.2, 1, 0), (0, 1, .1), (-.4, 1, .3), (-.8, .5, .5), (-.8, .2, .6)], [.10, .26, .30, .24, 0], fold=.5, bolts=3, layer=(.18, .78, .5), strut=shr)
-m.leaf('Shoulder_Front_R', 'clavicle_R', [vec(-.58, 2.72, .84), vec(-.84, 2.64, .96), vec(-1.04, 2.42, .98), vec(-1.10, 2.18, .90)], (-.15, 0, 1), [.07, .16, .13, 0], fold=.5, bolts=1, strut=shr)
-m.leaf('Shoulder_Rear_R', 'clavicle_R', [vec(-.62, 2.84, .10), vec(-.94, 2.80, .16), vec(-1.22, 2.60, .32), vec(-1.32, 2.36, .46)], (-.5, 0, -.9), [.07, .17, .14, 0], fold=.5)
-for i, (z, h2) in enumerate(((.20, 3.46), (.42, 3.36))):
-    m.blade('Shoulder_Spike_%d_R' % (i + 1), 'clavicle_R', [vec(-.80 - i * .16, 3.02, z + .10), vec(-.84 - i * .18, 3.16, z), vec(-.86 - i * .2, h2 - .14, z - .24), vec(-.84 - i * .2, h2, z - .60)], (0, .8, .6), [.08, .085, .055], [.032, .034, .022])
-u = On(shr, elr, (0, 1, 0))
-m.leaf('UpperArm_Outer_R', 'upperarm_R', u.p((.38, .22, 0), (.68, .24, 0), (1.0, .17, 0)), u.n(0, 1, 0), [.07, .14, .05], fold=.6, bolts=1)
-m.leaf('UpperArm_Under_R', 'upperarm_R', u.p((.30, -.20, 0), (.62, -.24, 0), (.98, -.16, 0)), u.n(0, -1, 0), [.07, .14, .03], fold=.55)
-e = On(elr, gun, (-.4, 1, .2))
-m.leaf('Elbow_Cap_R', 'lowerarm_R', [elr + v for v in (vec(.10, .20, -.10), vec(-.06, .22, .02), vec(-.17, .12, .12), vec(-.22, -.04, .20))], (-.7, .7, -.1), [.05, .13, .12, 0], fold=.55, bolts=1)
-m.leaf('Forearm_Top_R', 'lowerarm_R', e.p((.24, .22, 0), (.58, .25, 0), (1.0, .21, 0)), e.n(0, 1, 0), [.06, .15, .07], fold=.6)
-m.leaf('Forearm_Under_R', 'lowerarm_R', e.p((.24, -.20, 0), (.58, -.23, 0), (1.0, -.19, 0)), e.n(0, -1, 0), [.06, .14, .06], fold=.6, mat='Armor_Grey')
-g = On(gun, muz, (0, 1, 0))
+m.leaf('Shoulder_R', 'clavicle_R', [vec(-.48, 2.90, .30), vec(-.80, 3.13, .42), vec(-1.14, 3.08, .64), vec(-1.40, 2.82, .84), vec(-1.50, 2.46, .94)],
+       [(.2, 1, 0), (0, 1, .1), (-.4, 1, .2), (-.8, .5, .3), (-.8, .2, .4)], [.20, .35, .40, .33, .12], fold=.62, strut=shr)
+for i, (z, h2) in enumerate(((.20, 3.50), (.44, 3.40))):
+    m.spike('Shoulder_Spike_%d_R' % (i + 1), 'clavicle_R', [vec(-.80 - i * .18, 3.04, z + .08), vec(-.86 - i * .22, h2, z - .62)], (0, .8, .6), [.11], [.04])
+u = On(shr, elr, (0, 1, 0), -1)
+m.wrap('UpperArm_Front_R', 'upperarm_R', u, [.44, .68, .94], [.215, .245, .18], -128, -34, 10, ridge=[(-80, .18, 45)], tip=(-80, .16), notch=(-80, .14))
+m.wrap('UpperArm_Rear_R', 'upperarm_R', u, [.44, .68, .94], [.215, .245, .18], 34, 118, 10, ridge=[(76, .18, 42)], tip=(76, .16), notch=(76, .14))
+m.leaf('Elbow_Cap_R', 'lowerarm_R', [elr + v for v in (vec(.12, .23, -.12), vec(-.07, .25, .02), vec(-.20, .13, .13), vec(-.27, -.08, .22))], (-.7, .7, -.1), [.08, .15, .14, 0], fold=.6)
+e = On(elr, gun, (-.4, 1, .2), -1)
+m.wrap('Forearm_Top_R', 'lowerarm_R', e, [.30, .60, .94], [.225, .255, .205], -64, 64, -10, ridge=[(0, .20, 60)], notch=(0, .20), tip=(0, .12), strut=elr * .4 + gun * .6)
+m.wrap('Forearm_Under_R', 'lowerarm_R', e, [.30, .60, .94], [.215, .245, .20], 104, 236, 10, ridge=[(170, .18, 55)], notch=(170, .16), tip=(170, .10))
+g = On(gun, muz, (0, 1, 0), -1)
 half = gun * .5 + muz * .5
-for nm, ang, wd, ov in (('Top', 0, .20, (.15, .8, .5)), ('Outer', 82, .17, (.2, .8, .5)), ('Inner', -82, .17, None), ('Under', 180, .18, None)):
-    c, s_ = np.cos(np.radians(ang)), np.sin(np.radians(ang))
-    at = lambda x, r: (x, r * c, r * s_)
-    m.leaf('Gun_%s_R' % nm, 'weapon_R', g.p(at(-.02, .22), at(.18, .275), at(.55, .285), at(.86, .255), at(1.04, .20)), g.n(0, c, s_),
-           [.07, wd * .92, wd, wd * .85, .06], fold=.42, bolts=3, layer=ov, strut=half, mat='Armor_White' if nm != 'Under' else 'Armor_Grey')
-for i, (o, sd, l) in enumerate(((.34, -.12, 1.42), (.36, .12, 1.30))):
-    m.blade('Gun_Blade_%d_R' % (i + 1), 'weapon_R', g.p((-.22, o - .02, sd), (.12, o + .07, sd), (.62, o + .055, sd), (l, o - .02, sd)), g.n(0, 1, 0), [.05, .09, .075], [.03, .042, .034])
-m.blade('Gun_Blade_3_R', 'weapon_R', g.p((.10, -.30, 0), (.38, -.37, 0), (.78, -.34, 0), (1.16, -.27, 0)), g.n(0, -1, 0), [.05, .085, .06], [.03, .036, .026])
+m.wrap('Gun_Upper_R', 'weapon_R', g, [.02, .26, .72, .98], [.24, .315, .295, .215], -52, 52, 0, ridge=[(-30, .10, 26), (30, .10, 26)], tip=(0, .12), notch=(0, .12), strut=half)
+for q, side in ((1, 'A'), (-1, 'B')):
+    m.wrap('Gun_Side%s_R' % side, 'weapon_R', g, [.02, .28, .72, .98], [.235, .305, .285, .205], 66 * q, 132 * q, 8 * q, ridge=[(96 * q, .18, 36)], tip=(96 * q, .16), notch=(96 * q, .10), strut=half)
+m.wrap('Gun_Under_R', 'weapon_R', g, [.12, .36, .72, .92], [.21, .27, .25, .20], 148, 212, 0, ridge=[(180, .16, 34)], tip=(180, .12), notch=(180, .10))
+for i, (o, sd, l) in enumerate(((.36, -.13, 1.46), (.38, .13, 1.30))):
+    m.spike('Gun_Blade_%d_R' % (i + 1), 'weapon_R', g.p((-.12, o - .02, sd), (l, o + .02, sd)), g.n(0, 1, 0), [.12], [.045])
+m.spike('Gun_Blade_3_R', 'weapon_R', g.p((.16, -.32, 0), (1.20, -.30, 0)), g.n(0, -1, 0), [.11], [.04])
 for i in range(4):
-    q = g.p((.30 + i * .13, .315 - .012 * i, 0))[0]
-    box(m.armor['Gun_Top_R_Top'], q + g.o * .035, np.array([g.x, g.o, np.cross(g.x, g.o)]), (.045, .03, .16), 'Glow' if i == 1 else 'Steel_Dark', [(m.index['weapon_R'], 1.0)])
+    q = g.p((.26 + i * .11, .335, 0))[0]
+    box(m.armor['Gun_Upper_R'], q + g.o * .04, np.array([g.x, g.o, np.cross(g.x, g.o)]), (.045, .03, .13), 'Glow' if i == 1 else 'Steel_Dark', [(m.index['weapon_R'], 1.0)])
 
-# ---------------------------------------------------------------- torso
-m.leaf('Back_Ridge_1', 'chest', [vec(0, 2.52, 1.02), vec(0, 2.72, .74), vec(0, 2.76, .42), vec(0, 2.68, .16)], (0, 1, .25), [0, .17, .21, .08], fold=.45, bolts=1, layer=(.25, .85, .45))
-m.leaf('Back_Ridge_2', 'spine_02', [vec(0, 2.66, .30), vec(0, 2.62, .08), vec(0, 2.46, -.18), vec(0, 2.32, -.30)], (0, 1, -.4), [.07, .20, .17, .05], fold=.45, bolts=1, layer=(.2, .8, .45))
-m.leaf('Back_Ridge_3', 'spine_01', [vec(0, 2.38, -.12), vec(0, 2.28, -.32), vec(0, 2.12, -.54), vec(0, 2.02, -.62)], (0, 1, -.6), [.06, .19, .16, .05], fold=.5, bolts=1)
-m.leaf('Back_Ridge_4', 'pelvis', [vec(0, 2.10, -.52), vec(0, 2.03, -.70), vec(0, 1.90, -.90), vec(0, 1.84, -1.04)], (0, 1, -.4), [.06, .20, .17, 0], fold=.55, bolts=1, layer=(.2, .8, .45))
-m.leaf('Belly_1', 'chest', [vec(0, 2.04, .98), vec(0, 1.80, .80), vec(0, 1.66, .52)], (0, -.6, 1), [.10, .19, .05], fold=.4, bolts=1)
-m.leaf('Belly_2', 'spine_02', [vec(0, 1.74, .46), vec(0, 1.60, .22), vec(0, 1.52, -.04)], (0, -1, .5), [.06, .17, .04], fold=.4, mat='Armor_Grey')
-m.leaf('Pelvis_Spear', 'pelvis', [vec(0, 1.48, -.24), vec(0, 1.32, -.18), vec(0, 1.10, -.22), vec(0, .82, -.32)], (0, -.1, 1), [.06, .13, .09, 0], fold=.5, bolts=1, layer=(.1, .7, .5), tip=True)
+# ---------------------------------------------------------------- torso: a back shell of large lapped sheets
+m.leaf('Back_1', 'chest', [vec(0, 2.50, 1.10), vec(0, 2.74, .74), vec(0, 2.78, .36), vec(0, 2.66, .06)], [(0, 1, .5), (0, 1, .2), (0, 1, 0), (0, 1, -.3)], [.06, .34, .42, .36], fold=.5, strut=(0, 2.35, .45))
+m.leaf('Back_2', 'spine_02', [vec(0, 2.62, .14), vec(0, 2.50, -.12), vec(0, 2.30, -.36)], (0, 1, -.5), [.36, .38, .28], fold=.55)
+m.leaf('Back_3', 'spine_01', [vec(0, 2.32, -.28), vec(0, 2.18, -.50), vec(0, 2.02, -.68)], (0, 1, -.7), [.26, .32, .26], fold=.55)
+m.leaf('Back_4', 'pelvis', [vec(0, 2.08, -.58), vec(0, 2.00, -.80), vec(0, 1.82, -1.12)], (0, 1, -.4), [.26, .27, .05], fold=.6)
+m.leaf('Belly_1', 'chest', [vec(0, 2.04, 1.00), vec(0, 1.78, .82), vec(0, 1.62, .48)], (0, -.6, 1), [.14, .25, .12], fold=.45)
+m.leaf('Belly_2', 'spine_02', [vec(0, 1.72, .50), vec(0, 1.57, .22), vec(0, 1.50, -.08)], (0, -1, .5), [.12, .22, .10], fold=.45)
+m.leaf('Pelvis_Spear', 'pelvis', [vec(0, 1.50, -.22), vec(0, 1.28, -.16), vec(0, .80, -.32)], (0, -.1, 1), [.10, .17, 0], fold=.55)
 
 
 @both
 def body(s, S):
-    # collar petals: tall shields that frame the head
-    m.leaf('Collar_Inner_' + S, 'chest', mir([(.40, 1.52, .98), (.50, 1.78, 1.02), (.57, 2.12, .95), (.58, 2.54, .76), (.54, 2.88, .46), (.50, 3.16, .14)], s),
-           [vec(.45 * s, -.2, .9), vec(.5 * s, 0, .9), vec(.6 * s, .1, .8), vec(.65 * s, .35, .7), vec(.6 * s, .6, .5), vec(.6 * s, .6, .4)],
-           [0, .10, .155, .165, .12, 0], fold=.5, bolts=3, layer=(.14, .72, .45), strut=(.12 * s, 2.15, .62), tip=True)
-    m.leaf('Collar_Outer_' + S, 'chest', mir([(.56, 1.58, .62), (.68, 1.88, .62), (.75, 2.18, .54), (.73, 2.48, .36), (.66, 2.70, .12)], s),
-           (.9 * s, .05, .35), [0, .13, .17, .12, 0], fold=.45, bolts=1, strut=(.2 * s, 2.1, .45), tip=True)
-    m.leaf('Rib_1_' + S, 'spine_02', mir([(.34, 2.44, .12), (.48, 2.16, .16), (.44, 1.84, .24), (.26, 1.62, .32)], s), (1 * s, 0, 0), [.05, .12, .11, .03], fold=.4, bolts=1)
-    m.leaf('Rib_2_' + S, 'spine_01', mir([(.30, 2.26, -.18), (.42, 2.02, -.14), (.38, 1.78, -.06), (.22, 1.60, .02)], s), (1 * s, 0, -.1), [.05, .115, .10, .03], fold=.4, mat='Armor_Grey')
-    m.leaf('Hip_Guard_' + S, 'pelvis', mir([(.18, 2.00, -.66), (.36, 1.96, -.66), (.52, 1.80, -.72), (.60, 1.56, -.82)], s), [vec(.3 * s, 1, -.2), vec(.6 * s, 1, -.2), vec(1 * s, .6, -.3), vec(1 * s, .1, -.4)],
-           [.05, .16, .17, 0], fold=.45, bolts=1, layer=(.2, .8, .45), tip=True)
-    m.leaf('Hip_Front_' + S, 'pelvis', mir([(.12, 1.62, -.16), (.24, 1.46, -.12), (.26, 1.24, -.18)], s), (.3 * s, -.2, 1), [.05, .09, 0], fold=.4)
+    # collar: tall sheets that frame the head
+    m.leaf('Collar_Inner_' + S, 'chest', mir([(.40, 1.44, .98), (.53, 1.84, 1.02), (.60, 2.40, .84), (.52, 3.18, .10)], s),
+           [vec(.45 * s, -.2, .9), vec(.5 * s, 0, .9), vec(.62 * s, .25, .75), vec(.6 * s, .6, .4)], [0, .17, .22, 0], fold=.5, strut=(.12 * s, 2.15, .62))
+    m.leaf('Collar_Outer_' + S, 'chest', mir([(.58, 1.50, .60), (.74, 1.98, .60), (.78, 2.44, .38), (.68, 2.80, .02)], s),
+           (.9 * s, .05, .35), [0, .20, .17, 0], fold=.5, strut=(.2 * s, 2.1, .45))
+    m.leaf('Rib_1_' + S, 'spine_02', mir([(.42, 2.48, .10), (.54, 2.14, .14), (.44, 1.72, .24)], s), (1 * s, 0, 0), [.15, .19, .10], fold=.35)
+    m.leaf('Rib_2_' + S, 'spine_01', mir([(.36, 2.24, -.26), (.46, 1.98, -.20), (.36, 1.66, -.06)], s), (1 * s, 0, -.1), [.13, .17, .08], fold=.35)
+    m.leaf('Hip_Guard_' + S, 'pelvis', mir([(.20, 2.04, -.68), (.42, 1.98, -.70), (.62, 1.78, -.76), (.72, 1.40, -.90)], s), [vec(.3 * s, 1, -.2), vec(.6 * s, 1, -.2), vec(1 * s, .6, -.3), vec(1 * s, .1, -.4)],
+           [.10, .22, .21, 0], fold=.5)
+    m.leaf('Hip_Front_' + S, 'pelvis', mir([(.14, 1.66, -.14), (.27, 1.46, -.09), (.28, 1.16, -.18)], s), (.3 * s, -.2, 1), [.08, .12, 0], fold=.4)
     for i, (p, q) in enumerate(BLADES):
         b = 'blade_%02d_%s' % (i + 1, S)
         p, q = vec(p[0] * s, *p[1:]), vec(q[0] * s, *q[1:])
-        d, bow = q - p, vec(.10 * s, .10, .06) * (1 - i * .15)
-        k = 1 - i * .16
-        m.blade('Back_Blade_%d_%s' % (i + 1, S), b, [p - d * .06, p + d * .22 + bow * .7, p + d * .5 + bow, p + d * .78 + bow * .6, q], (0, -.35, 1), [.07 * k, .15 * k, .15 * k, .09 * k], [.035, .055 * k, .05 * k, .03 * k])
+        d, k = q - p, 1 - i * .16
+        m.spike('Back_Blade_%d_%s' % (i + 1, S), b, [p - d * .02, q + d * .06], (0, -.35, 1), [.20 * k], [.06 * k])
         m.hub(p, np.cross(d, (0, 0, 1)), .06, b, .13)
         a = m.bones[m.bones[m.index[b]]['parent']]
         for z in (-.06, .06):  # brackets down to the spine
             m.rod((a['at'] + a['to']) / 2 + vec(.10 * s, .06, z), p + vec(0, 0, z * .5), .022, a['name'])
 
 
-# ---------------------------------------------------------------- tail
+# ---------------------------------------------------------------- tail: one lapped roof per segment
 for i in range(10):
     b, k = 'tail_%02d' % (i + 1), 1 - i * .065
     t = On(TAIL[i], TAIL[i + 1], (0, 1, 0) if i < 6 else (TAIL[i] - vec(TAIL[6][0] - .25, 1.9, TAIL[6][2] + .1)))
-    m.leaf('Tail_Top_%02d' % (i + 1), b, t.p((-.12, .16 * k, 0), (.30, .215 * k, 0), (.72, .20 * k, 0), (1.06, .225 * k, 0)), t.n(0, 1, 0), [.05 * k, .115 * k, .10 * k, 0], fold=.6, bolts=1 if i < 6 else 0, thick=.018, bevel=.007)
-    for q, side in ((1, 'A'), (-1, 'B')):
-        m.leaf('Tail_Side%s_%02d' % (side, i + 1), b, t.p((.02, -.03, .15 * k * q), (.45, -.04, .185 * k * q), (.95, -.02, .15 * k * q)), t.n(0, -.35, q), [.03 * k, .08 * k, .02 * k], fold=.45, thick=.015, bevel=.006,
-               mat='Armor_White' if i % 2 else 'Armor_Grey')
+    m.wrap('Tail_%02d' % (i + 1), b, t, [-.10, 1.12], [.15 * k, .195 * k], -98, 98, 0, ridge=[(0, .30, 75)], tip=(0, .28), bend=30, thick=.007)
 t = On(TAIL[9], TAIL[10], (0, 0, 1))
-m.blade('Tail_Blade', 'tail_10', t.p((.55, 0, 0), (1.1, .02, 0), (1.7, .01, 0), (2.9, -.03, 0)), t.n(0, 1, 0), [.05, .10, .075], [.035, .038, .026])
+m.spike('Tail_Blade', 'tail_10', t.p((.45, 0, 0), (3.0, -.02, 0)), t.n(0, 1, 0), [.12], [.045])
 
-# ---------------------------------------------------------------- head: a low, wedge-shaped skull
+# ---------------------------------------------------------------- head: a low wedge
 k = On(J('head'), m.to('head'), (0, 1, .4))
 k.o, k.s = k.o * 1.28, k.s * 1.28
 P = lambda *pts: k.p(*pts)
 m.grow = 1.28
-m.leaf('Head_Crest', 'head', P((-.42, .27, 0), (-.12, .255, 0), (.22, .215, 0), (.62, .12, 0), (1.10, -.03, 0)), k.n(0, 1, 0), [0, .085, .10, .075, 0], fold=.5, layer=(.2, .75, .4), rough=.02, skew=0, tip=True)
-m.leaf('Jaw_Chin', 'jaw', [vec(0, 1.62, 1.30), vec(0, 1.48, 1.48), vec(0, 1.44, 1.66), vec(0, 1.47, 1.78)], (0, -1, .4), [.05, .085, .06, 0], fold=.5, rough=.02, skew=0, tip=True)
+calm = dict(bend=26, longest=.30, smallest=.03, split=.3, lap=.8, loose=.35, thick=.006)
+m.leaf('Head_Crest', 'head', P((-.46, .29, 0), (-.05, .26, 0), (.40, .19, 0), (1.12, -.03, 0)), k.n(0, 1, 0), [0, .10, .10, 0], fold=.5, **calm)
+m.leaf('Jaw_Chin', 'jaw', [vec(0, 1.62, 1.28), vec(0, 1.45, 1.52), vec(0, 1.46, 1.80)], (0, -1, .4), [.06, .085, 0], fold=.5, **calm)
 for s, S in ((1, 'L'), (-1, 'R')):
     q = s * (1 if k.s[0] > 0 else -1)
-    m.leaf('Head_Brow_' + S, 'head', P((-.55, .30, .27 * q), (-.18, .21, .215 * q), (.18, .15, .175 * q), (.55, .065, .105 * q), (.95, -.03, .035 * q)), k.n(0, .75, .7 * q), [0, .075, .082, .06, 0], fold=.35, rough=.02, skew=0, tip=True)
-    m.leaf('Head_Cheek_' + S, 'head', P((-.22, .02, .235 * q), (.10, -.03, .215 * q), (.45, -.06, .145 * q), (.92, -.09, .05 * q)), k.n(0, -.15, 1 * q), [.03, .095, .07, 0], fold=.35, rough=.02, skew=0, bolts=1, tip=True)
-    m.blade('Head_Horn_' + S, 'head', P((-.10, .20, .20 * q), (-.42, .31, .27 * q), (-.80, .38, .31 * q), (-1.30, .36, .30 * q)), k.n(0, 1, 0), [.05, .062, .042], [.028, .03, .02])
-    m.leaf('Head_Fang_' + S, 'head', P((.55, -.13, .10 * q), (.70, -.20, .085 * q), (.80, -.33, .06 * q)), k.n(.3, 0, 1 * q), [.03, .028, 0], fold=.3, cols=3, thick=.014, bevel=.005, rough=0, skew=0, mat='Armor_Grey', tip=True)
-    m.leaf('Jaw_Side_' + S, 'jaw', [vec(.13 * s, 1.74, 1.28), vec(.125 * s, 1.60, 1.42), vec(.07 * s, 1.52, 1.62), vec(.02 * s, 1.50, 1.76)], (1 * s, -.25, .2), [.04, .055, .04, 0], fold=.35, rough=.02, skew=0, tip=True)
+    m.leaf('Head_Brow_' + S, 'head', P((-.68, .37, .28 * q), (-.08, .25, .20 * q), (.42, .145, .125 * q), (1.0, -.02, .035 * q)), k.n(0, .75, .7 * q), [0, .085, .078, 0], fold=.35, **calm)
+    m.leaf('Head_Cheek_' + S, 'head', P((-.24, -.05, .225 * q), (.18, -.105, .20 * q), (.95, -.10, .05 * q)), k.n(0, -.25, 1 * q), [.05, .095, 0], fold=.35, **calm)
+    m.spike('Head_Horn_' + S, 'head', P((-.14, .21, .21 * q), (-1.34, .40, .31 * q)), k.n(0, 1, 0), [.065], [.026])
+    m.leaf('Head_Fang_' + S, 'head', P((.52, -.12, .10 * q), (.68, -.20, .085 * q), (.80, -.34, .06 * q)), k.n(.3, 0, 1 * q), [.03, .03, 0], fold=.3, **calm)
+    m.leaf('Jaw_Side_' + S, 'jaw', [vec(.13 * s, 1.74, 1.28), vec(.12 * s, 1.57, 1.46), vec(.02 * s, 1.49, 1.78)], (1 * s, -.25, .2), [.045, .06, 0], fold=.35, **calm)
     w = [(m.index['head'], 1.0)]
-    eye = P((.16, .055, .185 * q), (.50, .005, .125 * q))
-    ax = basis(eye[1] - eye[0], k.n(0, .75, .7 * q))
-    box(m.parts, (eye[0] + eye[1]) / 2, ax, (np.linalg.norm(eye[1] - eye[0]), .034, .05), 'Glow', w, .25)
+    eye = P((.10, .070, .225 * q), (.52, .012, .150 * q))
+    ax = basis(eye[1] - eye[0], k.n(0, .45, .9 * q))
+    box(m.parts, (eye[0] + eye[1]) / 2, ax, (np.linalg.norm(eye[1] - eye[0]), .042, .05), 'Glow', w, .25)
     box(m.parts, (eye[0] + eye[1]) / 2, ax, (np.linalg.norm(eye[1] - eye[0]) * 1.15, .06, .035), 'Steel_Dark', w, .2)
     for e in eye:  # stalks that carry the eyes
         m.rod(e - k.s * .125 * q - k.o * .05, e, .013, 'head')
+
 
 m.grow = 1.0
 

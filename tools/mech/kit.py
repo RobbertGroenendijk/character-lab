@@ -1,17 +1,19 @@
-"""Building blocks for the mechanical characters: cable bundles, small parts and folded armour plates.
+"""Building blocks for the mechanical characters: cable bundles, small parts and armour of flat, overlapping sheets.
 
 Work in metres, Y up, +Z forward, with the character's left at +X. A Mech collects everything and exports it.
-Every armour plate becomes its own mesh, bound to one bone, so it can be moved, swapped or removed on its own.
+Every armour piece becomes its own mesh, bound to one bone, so it can be moved, swapped or removed on its own.
+Inside a piece the sheets are loose parts too: flat polygons that lap over each other and only read as round together.
 """
 import zlib
 import numpy as np
+from scipy.interpolate import PchipInterpolator
 
 norm = lambda v: np.asarray(v, float) / max(np.linalg.norm(v), 1e-12)
 vec = lambda *a: np.array(a, float)
 
 MATERIALS = {
     # armour
-    'Armor_White': dict(color=(.64, .65, .66), shininess=36, specular=.35),
+    'Armor_White': dict(color=(.68, .69, .70), shininess=36, specular=.35),
     'Armor_Grey': dict(color=(.33, .34, .355), shininess=36, specular=.35),
     'Steel_Dark': dict(color=(.035, .038, .043), shininess=45, specular=.5),
     # cables
@@ -124,37 +126,22 @@ def box(shape, at, axes, size, mat, w, bevel=.18):
     shape.flat(V, F, mat, w)
 
 
-def solid(V, F, thick, bevel):
-    """Turn a one-sided sheet into a folded metal plate: outer face, cut edge, side wall and back."""
-    V = np.asarray(V, float)
-    n = np.zeros_like(V)
-    for f in F:
-        c = np.cross(V[f[1]] - V[f[0]], V[f[2]] - V[f[0]])
-        n[list(f)] += c
-    n /= np.maximum(np.linalg.norm(n, axis=1), 1e-12)[:, None]
-    count = {}
-    for f in F:
-        for a, b in zip(f, f[1:] + f[:1]):
-            count[(a, b)] = 1
-    rim = [(a, b) for a, b in count if (b, a) not in count]
-    # Pull the outer face in from its rim, to leave room for the cut edge.
-    pull = np.zeros_like(V)
-    for a, b in rim:
-        e = norm(V[b] - V[a])
-        inward = np.cross((n[a] + n[b]) / 2, e)
-        pull[a] += norm(inward)
-        pull[b] += norm(inward)
-    on = sorted({a for e in rim for a in e})
-    k = len(V)
-    top = V.copy()
-    for i in on:
-        top[i] = V[i] + norm(pull[i]) * bevel
-    side = {v: 2 * k + j for j, v in enumerate(on)}
-    W = np.vstack([top, V - n * thick, V[on] - n[on] * bevel * .7])
-    G = [list(f) for f in F] + [[i + k for i in f[::-1]] for f in F]
-    for a, b in rim:
-        G += [[b, a, side[a], side[b]], [side[b], side[a], a + k, b + k]]
-    return W, G
+def sheet(shape, corners, outward, w, thick, mat='Armor_White', back='Armor_Grey', edge=.003):
+    """One flat sheet of metal: a polygon pressed onto its best plane, with a fine cut edge that catches light."""
+    C = np.asarray(corners, float)
+    k = len(C)
+    mid = C.mean(0)
+    n = norm(sum(np.cross(C[i] - mid, C[(i + 1) % k] - mid) for i in range(k)))
+    if np.dot(n, outward) < 0:
+        C, n = C[::-1], -n
+    C = C - np.outer((C - mid) @ n, n)
+    e = min(edge, np.linalg.norm(C - mid, axis=1).min() * .2)
+    top = C + np.array([norm(mid - c) for c in C]) * e
+    V = np.vstack([top, C - n * e, C - n * thick])
+    ring = range(k)
+    shape.flat(V, [list(ring)] + [[i, k + i, k + (i + 1) % k, (i + 1) % k] for i in ring] +
+               [[k + i, 2 * k + i, 2 * k + (i + 1) % k, k + (i + 1) % k] for i in ring], mat, w)
+    shape.flat(V, [[2 * k + i for i in ring][::-1]], back, w)
 
 
 class Mech:
@@ -313,104 +300,169 @@ class Mech:
             prism(self.parts, a, ax, l * .07, r * 1.25, r * 1.25, 8, self.colour(), w, l * .57)
 
     # ---------------------------------------------------------------- outside: separate armour plates
-    def plate(self, name, bone, V, F, mat, thick, bevel, facing):
-        """Store one sheet as its own mesh. `facing` is the outward direction."""
-        V = np.asarray(V, float)
-        area = sum(np.cross(V[f[1]] - V[f[0]], V[f[2]] - V[f[0]]) for f in F)
-        if np.dot(area, facing) < 0:
-            F = [f[::-1] for f in F]
+    def skin(self, name, bone, grid, outward, strut=None, thick=.008, bend=20, longest=.42, smallest=.04, flat=12,
+             split=.62, lap=1.0, loose=.5, mat='Armor_White'):
+        """Cover a smooth surface with flat sheets that lap over each other like scales.
+
+        grid (rows, columns, 3) are points the surface passes through; outward has the same shape. The sheets adapt
+        to the surface: where it curves, a new one starts after every `bend` degrees, down to `smallest` metres;
+        where it is flat, neighbours merge into one, as long as they stay within `flat` degrees and `longest` metres.
+        split is the chance that a sheet is cut into two triangles, loose shifts the corners so edges run at odd
+        angles, and lap scales the overlap."""
+        G, O = np.asarray(grid, float), np.asarray(outward, float)
+        rng = np.random.default_rng(zlib.crc32(name.replace('_R', '_L').encode()))  # left and right match
+        FINE = 49
+
+        def dense(X):
+            for axis in (0, 1):
+                n = X.shape[axis]
+                X = PchipInterpolator(np.arange(n), X, axis=axis)(np.linspace(0, n - 1, FINE))
+            return X
+        D, Q = dense(G), dense(O)
+        N = np.cross(np.gradient(D, axis=0), np.gradient(D, axis=1))
+        N *= np.sign((N * Q).sum(-1, keepdims=True) + 1e-12)
+        size = np.linalg.norm(N, axis=-1, keepdims=True)
+        Q = Q / np.maximum(np.linalg.norm(Q, axis=-1, keepdims=True), 1e-9)
+        N = np.where(size > 1e-7, N / np.maximum(size, 1e-12), Q)
+
+        def lines(axis):
+            """Where to cut: evenly spaced in turning angle where it curves, in length where it is flat."""
+            P, M = np.moveaxis(D, axis, 0), np.moveaxis(N, axis, 0)
+            far = np.linalg.norm(np.diff(P, axis=0), axis=-1)
+            use = far.sum(0) > .35 * far.sum(0).max()
+            turn = np.degrees(np.arccos(np.clip((M[1:] * M[:-1]).sum(-1), -1, 1)))[:, use].mean(1)
+            far = far[:, use].mean(1)
+            cost = np.maximum(np.minimum(turn / bend, far / smallest), far / longest)
+            total = np.r_[0, np.cumsum(cost)]
+            n = max(1, int(np.ceil(total[-1] - .15)))
+            return np.interp(np.linspace(0, total[-1], n + 1), total, np.arange(FINE))
+        U, V = lines(0), lines(1)
+        rows, cols = len(U) - 1, len(V) - 1
+        A, B = np.meshgrid(U, V, indexing='ij')
+        slide = loose * rng.uniform(-1, 1, (rows + 1, cols + 1, 2)) * .5
+        if rows > 1:
+            A[1:-1] += slide[1:-1, :, 0] * np.minimum(np.diff(U)[:-1], np.diff(U)[1:])[:, None]
+        if cols > 1:
+            B[:, 1:-1] += slide[:, 1:-1, 1] * np.minimum(np.diff(V)[:-1], np.diff(V)[1:])[None]
+
+        def look(X, a, b):
+            i, j = min(int(a), FINE - 2), min(int(b), FINE - 2)
+            f, g = a - i, b - j
+            return (X[i, j] * (1 - f) + X[i + 1, j] * f) * (1 - g) + (X[i, j + 1] * (1 - f) + X[i + 1, j + 1] * f) * g
+        P = np.array([[look(D, A[i, j], B[i, j]) for j in range(cols + 1)] for i in range(rows + 1)])
+        M = np.array([[norm(look(N, A[i, j], B[i, j])) for j in range(cols + 1)] for i in range(rows + 1)])
+        w = [(self.index[bone], 1.0)]
         assert name not in self.armor, name
         S = self.armor[name] = Shape()
-        W, G = solid(V, F, thick, bevel)
-        S.flat(W, G, mat, [(self.index[bone], 1.0)])
-        return S, V, F
+        done = np.zeros((rows, cols), bool)
 
-    def leaf(self, name, bone, points, facing, width, right=None, fold=.45, cols=5, mat='Armor_White', thick=.022, bevel=.009,
-             bolts=0, layer=None, rough=.17, strut=None, power=1.08, tip=False, skew=.16):
-        """A folded plate along a spine of points. width (and right) give its half width at every point; 0 makes a tip.
-        fold is how far the sides bend back. layer=(from, to, scale) adds a second, smaller plate on top.
-        tip=True keeps pointed ends; otherwise they are cut off straight. skew makes the outline irregular."""
-        # Left and right plates get the same irregularities, mirrored.
-        side_r = '_R' in name
-        rng, P = np.random.default_rng(zlib.crc32(name.replace('_R', '_L').encode())), np.asarray(points, float)
-        n = len(P)
+        def fits(i, j, i1, j1):
+            if i1 > rows or j1 > cols or done[i:i1, j:j1].any():
+                return False
+            m = M[i:i1 + 1, j:j1 + 1].reshape(-1, 3)
+            p = P[i:i1 + 1, j:j1 + 1]
+            return (m @ norm(m.mean(0))).min() > np.cos(np.radians(flat)) and \
+                max(np.linalg.norm(p[-1, 0] - p[0, 0]), np.linalg.norm(p[0, -1] - p[0, 0])) < longest * 1.3
+        lean = rng.random() < .5  # diagonals mostly run the same way within a part
+        for i in range(rows):
+            for j in range(cols):
+                roll = rng.random(3)
+                if done[i, j]:
+                    continue
+                i1, j1 = i + 1, j + 1
+                grew = True
+                while grew:
+                    grew = False
+                    if fits(i, j, i1 + 1, j1):
+                        i1, grew = i1 + 1, True
+                    elif fits(i, j, i1, j1 + 1):
+                        j1, grew = j1 + 1, True
+                done[i:i1, j:j1] = True
+                idx = [(i, j), (i, j1), (i1, j1), (i1, j)]
+                pieces = [idx]
+                if roll[0] < split:
+                    pieces = [[idx[0], idx[1], idx[2]], [idx[0], idx[2], idx[3]]] if (roll[1] < .8) == lean else [[idx[0], idx[1], idx[3]], [idx[1], idx[2], idx[3]]]
+                for c, piece in enumerate(pieces):
+                    C, out = np.array([P[q] for q in piece]), norm(np.mean([M[q] for q in piece], axis=0))
+                    keep = [q for q in range(len(C)) if np.linalg.norm(C[q] - C[q - 1]) > .004]
+                    if len(keep) < 3:
+                        continue
+                    piece, C = [piece[q] for q in keep], C[keep]
+                    mid = C.mean(0)
+                    reach = np.linalg.norm(C - mid, axis=1)
+                    small = np.sqrt(reach.mean() * reach.min())
+                    push = np.clip(.11 * small, .002, .016) * lap
+                    rise = np.clip(.09 * small, .0025, .013) * lap
+                    # like scales: the far end of a sheet lies over the start of the next one
+                    high = np.array([rise * (.1 + .9 * (q[0] - i) / (i1 - i)) for q in piece])
+                    level = rise * (.6 * (j % 2) + .5 * c)
+                    C = C + np.array([norm(p - mid) for p in C]) * push + np.outer(high + level, out)
+                    sheet(S, C, out, w, thick, mat)
+        if strut is not None:
+            a = np.asarray(strut, float)
+            for q in (.35, .65):  # brackets from the inside to the back of the sheets
+                b = D[int(q * FINE), int((1 - q) * FINE)]
+                if .08 < np.linalg.norm(b - a) < .7:
+                    self.rod(a + (b - a) * .3, a + (b - a) * .9, .017, bone)
+        return S
+
+    def wrap(self, name, bone, on, xs, rs, start, stop, twist=0, ridge=(), tip=None, notch=None, **kw):
+        """Sheets around a limb. xs run along the bone (0 to 1), rs are radii in metres (or (out, side) pairs),
+        and start to stop are degrees around it, where 0 is out and 90 is sideways. twist turns row after row.
+        ridge lists hard folds as (angle, height, reach in degrees), with height relative to the radius.
+        tip and notch, as (angle, amount), pull the far and the near end out to a point along the bone."""
+        G, O = [], []
+        for i, (x, r) in enumerate(zip(xs, rs)):
+            ro, rs_ = r if isinstance(r, tuple) else (r, r)
+            t = np.radians(np.linspace(start, stop, 25) + twist * (i - (len(xs) - 1) / 2))
+            deg = np.linspace(start, stop, 25)
+            grow = 1 + sum(h * np.maximum(0, 1 - np.abs(deg - a0) / wide) for a0, h, wide in ridge) if ridge else np.ones(25)
+            xx = np.full(25, float(x))
+            for end, point, sign in ((len(xs) - 1, tip, 1), (0, notch, -1)):
+                if point and i == end:
+                    xx += sign * point[1] * np.maximum(0, 1 - np.abs(deg - point[0]) / (.6 * abs(stop - start)))
+            G.append([on.p((v, ro * g * np.cos(a), rs_ * g * np.sin(a)))[0] for v, g, a in zip(xx, grow, t)])
+            O.append([on.n(0, np.cos(a), np.sin(a)) for a in t])
+        return self.skin(name, bone, G, O, **kw)
+
+    def leaf(self, name, bone, points, facing, width, fold=.45, **kw):
+        """Sheets over a strip along a spine of points; width is the half width at each point, 0 makes a tip.
+        fold is how far the sides bend back."""
+        P, n = np.asarray(points, float), len(points)
         facing = np.asarray(facing, float)
-        face = np.array([norm(f) for f in (facing if facing.ndim == 2 else np.repeat(facing[None], n, 0))])
-        left, right = np.array(width, float), np.array(right if right is not None else width, float)
-        left *= self.grow
-        right *= self.grow
-        if not tip:
-            for w in (left, right):
-                w[0], w[-1] = max(w[0], .30 * w.max()), max(w[-1], .30 * w.max())
-        for i in range(n):
-            left[i] *= 1 + rng.uniform(-skew, skew)
-            right[i] *= 1 + rng.uniform(-skew, skew)
-        if side_r:
-            left, right = right, left
+        face = facing if facing.ndim == 2 else np.repeat(facing[None], n, 0)
         T = np.gradient(P, axis=0)
-        rows, V = [], []
-        u = np.linspace(-1, 1, cols)
-        frames = []
+        G, O = [], []
         for i in range(n):
             t = norm(T[i])
-            f = norm(face[i] - t * face[i].dot(t))
-            side = np.cross(t, f)
-            frames.append((t, f, side))
-            if left[i] + right[i] < 1e-6:
-                rows.append([len(V)])
-                V.append(P[i])
-                continue
-            row = []
-            jig = rng.uniform(-1, 1, (cols, 2))
-            for c, x in enumerate(u):
-                w = right[i] if x > 0 else left[i]
-                q = P[i] + side * x * w - f * w * fold * abs(x) ** power
-                if abs(x) < .99:
-                    j = jig[cols - 1 - c if side_r else c]
-                    q = q + f * j[0] * rough * w + t * j[1] * rough * 1.6 * w
-                row.append(len(V))
-                V.append(q)
-            rows.append(row)
-        F = []
-        for i, (a, b) in enumerate(zip(rows, rows[1:])):
-            if len(a) == 1 and len(b) == 1:
-                continue
-            if len(a) == 1:
-                F += [[a[0], b[j + 1], b[j]] for j in range(cols - 1)]
-            elif len(b) == 1:
-                F += [[a[j], a[j + 1], b[0]] for j in range(cols - 1)]
-            else:
-                for j in range(cols - 1):
-                    q = (a[j], a[j + 1], b[j + 1], b[j])
-                    F += [[q[0], q[1], q[2]], [q[0], q[2], q[3]]] if (i + j) % 2 else [[q[0], q[1], q[3]], [q[1], q[2], q[3]]]
-        out = face.mean(0)
-        S, V, F = self.plate(name, bone, V, F, mat, thick, bevel, out)
+            f = norm(norm(face[i]) - t * norm(face[i]).dot(t))
+            side = np.cross(t, f) * (-1 if '_R' in name else 1)
+            wd = width[i] * self.grow
+            row = np.linspace(-1, 1, 13)
+            G.append([P[i] + side * x * wd - f * wd * fold * abs(x) ** 1.9 for x in row])
+            O.append([norm(f + side * x * fold * 1.6) for x in row])
+        return self.skin(name, bone, G, O, **kw)
+
+    def spike(self, name, bone, points, width_dir, width, thick):
+        """A tall point folded from a few long triangles that lap over each other, from the first point to the last."""
+        b, tip = np.asarray(points[0], float), np.asarray(points[-1], float)
+        wide, deep = max(width) * 1.15 * self.grow, max(thick) * 1.7 * self.grow
+        d = tip - b
+        e = norm(np.asarray(width_dir, float) - norm(d) * np.dot(width_dir, norm(d)))
+        n = np.cross(norm(d), e)
+        if n[0] * (1 if b[0] >= 0 else -1) < 0:  # the ridge faces away from the body
+            n = -n
         w = [(self.index[bone], 1.0)]
-        wide = [i for i in range(n) if min(left[i], right[i]) > .05]
-        for i in (wide[:1] + wide[-1:])[:bolts and 2]:
-            t, f, side = frames[i]
-            for s, wd in ((-1, left[i]), (1, right[i])):
-                for push in ([.5] if bolts < 3 else [.5, 0]):
-                    tt = T[i] * (.22 if i == wide[0] else -.22)
-                    q = P[i] + side * s * wd * push + tt - f * (wd * fold * push ** power - .004)
-                    prism(S, q, basis(f), .016, .013, .011, 6, 'Part_Steel', w)
-        if strut is not None:  # the bracket that holds the plate on, part of the inside
-            i = wide[len(wide) // 2]
-            a, b = np.asarray(strut, float), P[i] - frames[i][1] * thick
-            if np.linalg.norm(b - a) > .05:
-                self.rod(a, b, .02, bone)
-        if layer:
-            i0, i1, scale = layer
-            m = max(3, n)
-            g = np.linspace(i0 * (n - 1), i1 * (n - 1), m)
-            at = lambda arr: np.stack([np.interp(g, np.arange(n), np.atleast_2d(arr.T)[c]) for c in range(np.atleast_2d(arr.T).shape[0])], 1)
-            fc = at(face)
-            wl, wr = at(left[:, None])[:, 0] * scale, at(right[:, None])[:, 0] * scale
-            wl, wr = wl / self.grow, wr / self.grow
-            taper = np.ones(m)
-            taper[0], taper[-1] = .55, .45
-            self.leaf(name + '_Top', bone, at(P) + fc * (.026 + .02 * max(left.max(), right.max())), fc, wl * taper, wr * taper, fold, 3, mat,
-                      .016, .007, rough=0, power=power, skew=0)
+        assert name not in self.armor, name
+        S = self.armor[name] = Shape()
+        t = min(.008, wide * .10)
+        A, B = b + d * .22 + e * wide, b + d * .10 - e * wide * .85
+        ridge = b + d * .13 + n * deep
+        sheet(S, [A, ridge - e * wide * .1, tip], n + e * .6, w, t)
+        sheet(S, [ridge + e * wide * .16 + n * t * 1.4, B, b + d * .93 - e * wide * .05], n - e * .6, w, t)
+        sheet(S, [A - n * deep * .3, B - n * deep * .3, b + d * .86], -n, w, t)
+        sheet(S, [b + d * .02 + e * wide * .75 + n * deep * .55, b - d * .04 - e * wide * .5 + n * deep * .6, B + d * .16 + n * deep * .9,
+                  b + d * .52 + e * wide * .28 + n * (deep * .75 + t * 2)], n, w, t)
 
     def blade(self, name, bone, points, width_dir, width, thick, mat='Armor_White'):
         """A solid folded spike with a sharp ridge on both faces. The last point is the tip."""

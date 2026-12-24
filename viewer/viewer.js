@@ -25,12 +25,12 @@ try {
 }
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.VSMShadowMap;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(css('--paper'));
 scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
-scene.environmentIntensity = 0.55;
+scene.environmentIntensity = 0.45;
 
 const camera = new THREE.PerspectiveCamera(28, 1, 0.01, 200);
 const orbit = new OrbitControls(camera, renderer.domElement);
@@ -39,10 +39,9 @@ orbit.maxPolarAngle = Math.PI * 0.52;
 
 const key = new THREE.DirectionalLight('#ffffff', 2.4);
 key.castShadow = true;
-key.shadow.mapSize.set(1024, 1024);
-key.shadow.radius = 7;
+key.shadow.mapSize.set(2048, 2048);
 key.shadow.bias = -0.0005;
-key.shadow.normalBias = 0.02;
+key.shadow.normalBias = 0.03;
 const floor = new THREE.Mesh(new THREE.CircleGeometry(1, 48), new THREE.ShadowMaterial({ opacity: 0.45, depthWrite: false }));
 floor.rotation.x = -Math.PI / 2;
 floor.receiveShadow = true;

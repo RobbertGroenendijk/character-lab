@@ -10,6 +10,8 @@ body {
   font: 500 16px/1.35 system-ui, sans-serif;
 }
 #stage { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; }
+.tools { display: flex; flex-direction: column; gap: 8px; }
+#armor { box-shadow: inset 0 0 0 2px var(--ink); }
 #leads, #labels { position: fixed; inset: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; }
 #leads path { stroke: var(--ink); stroke-opacity: .7; fill: none; }
 #labels button {

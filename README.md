@@ -58,6 +58,25 @@ The viewer's character menu shows the same folders. To move a character, move it
 
 It also warns about missing UVs, leftover scale and weights that do not add up to 1.
 
+### Characters generated in code
+
+`characters/mechanical/` holds a family of mechanical characters: cable insides, separate white armour.
+Each is built by its own script and needs only Python with numpy and scipy:
+
+```bash
+python3 characters/mechanical/harrow/build/build.py
+```
+
+- `tools/mech/kit.py` has the building blocks: cable bundles, small parts, folded plates, blades
+- `tools/fbx_writer.py` writes the FBX (centimetres, Y up, +Z forward)
+
+Every armour plate is its own mesh, named `Armor_...`, bound to one bone. The insides are `Inner_Cables` and
+`Inner_Parts`. The viewer shows an **Armour** button for characters built this way.
+
+**In Houdini:** use the FBX Character Import SOP and keep Convert Units on. It gives the mesh, the rest skeleton and
+the animated skeleton; feed those to a Joint Deform SOP to see it move. **In Unreal:** these files are already in
+centimetres, so leave Convert Scene Unit off.
+
 ## Publish
 
 In the GitHub repo, set **Settings > Pages > Source** to **GitHub Actions**. Every push to `main` then checks the
@@ -67,7 +86,7 @@ GitHub refuses files over 100 MB. If a source scene gets close, move that file t
 
 ## Unreal
 
-Import `SK_<Name>.fbx` as a skeletal mesh with a new skeleton, and turn on **Convert Scene Unit**: files from Blender
+Import `SK_<Name>.fbx` as a skeletal mesh with a new skeleton, and turn on **Convert Scene Unit** for files from Blender, which
 are in metres and Unreal works in centimetres.
 
 `catalog.json` is an array of flat rows with a `Name` key, the shape Unreal's DataTable JSON import expects. For the Unreal version

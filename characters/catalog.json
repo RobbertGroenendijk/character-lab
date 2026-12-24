@@ -4,5 +4,11 @@
     "Title": "Clay",
     "Fbx": "clay/export/SK_Clay.fbx",
     "DefaultClip": "Idle"
+  },
+  {
+    "Name": "Harrow",
+    "Title": "Harrow",
+    "Fbx": "mechanical/harrow/export/SK_Harrow.fbx",
+    "DefaultClip": "Idle"
   }
 ]

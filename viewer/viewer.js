@@ -114,7 +114,14 @@ async function show(row, url) {
   clear();
   // Show every file at real size in metres, whatever unit it was exported in.
   group.scale.multiplyScalar((group.userData.unitScaleFactor ?? 1) / 100);
-  const bones = [...new Set(meshes.flatMap((m) => m.skeleton.bones))];
+  // FBXLoader makes a copy of a bone for every mesh that uses it, nested inside the first. Keep one of each.
+  const outer = (b) => { while (b.parent?.isBone && b.parent.ID === b.ID) b = b.parent; return b; };
+  for (const { skeleton } of meshes) skeleton.bones = skeleton.bones.map(outer);
+  const bones = [];
+  group.traverse((o) => { if (o.isBone && outer(o) === o) bones.push(o); });
+  const copies = [];
+  group.traverse((o) => { if (o.isBone && outer(o) !== o) copies.push(o); });
+  for (const o of copies) o.removeFromParent();
   for (const mesh of meshes) {
     mesh.castShadow = mesh.receiveShadow = true;
     mesh.frustumCulled = false;
@@ -141,7 +148,10 @@ async function show(row, url) {
   document.title = `${row.Title} in the character viewer`;
 
   fillLabels();
+  $('armor').hidden = !meshes.some(isArmor);
+  setArmor(true);
   fillClips(row.DefaultClip);
+  ghost.opacity = meshes.length > 20 ? 0.07 : 0.35; // many separate plates overlap
   setView(view);
   say('');
   return true;
@@ -192,7 +202,8 @@ function frame(box) {
   key.shadow.camera.updateProjectionMatrix();
   const half = THREE.MathUtils.degToRad(camera.fov / 2);
   // Leave room for the title and controls; on narrow screens fit the width too.
-  const d = Math.max((size.y * 0.5) / Math.tan(half) * (innerWidth < 900 ? 2 : 1.75), (size.x * 0.5) / (Math.tan(half) * camera.aspect) * 1.25);
+  const wide = size.x * 0.92 + size.z * 0.38; // as seen from the starting angle
+  const d = Math.max((size.y * 0.5) / Math.tan(half) * (innerWidth < 900 ? 2 : 1.75), (wide * 0.5) / (Math.tan(half) * camera.aspect) * 1.12 + size.z * 0.3);
   camera.position.set(mid.x + d * 0.38, mid.y + d * 0.14, mid.z + d * 0.92);
   camera.near = d / 100; camera.far = d * 20;
   camera.updateProjectionMatrix();
@@ -351,6 +362,14 @@ const wire = new THREE.MeshBasicMaterial({ wireframe: true, transparent: true, o
 const ghost = new THREE.MeshStandardMaterial({ color: '#ffffff', transparent: true, opacity: 0.35, depthWrite: false, roughness: 1 });
 const heat = new THREE.MeshBasicMaterial({ vertexColors: true });
 
+// Characters with separate armour (meshes named Armor_...) get a button to take it off.
+const isArmor = (mesh) => mesh.name.startsWith('Armor_');
+function setArmor(on) {
+  $('armor').setAttribute('aria-pressed', on);
+  for (const mesh of model?.meshes ?? []) if (isArmor(mesh)) mesh.visible = on;
+}
+$('armor').onclick = () => setArmor($('armor').getAttribute('aria-pressed') !== 'true');
+
 function setView(next) {
   view = next;
   for (const b of $('views').children) b.setAttribute('aria-pressed', b.dataset.view === view);
@@ -384,7 +403,7 @@ function weightColors(mesh) {
   const { skinIndex, skinWeight, position } = mesh.geometry.attributes;
   const chosen = selected;
   const at = mesh.skeleton.bones.indexOf(chosen);
-  const own = mesh.skeleton.bones.map((_, i) => new THREE.Color().setHSL((i * 0.618) % 1, 0.7, i % 2 ? 0.45 : 0.65));
+  const own = mesh.skeleton.bones.map((b) => model.bones.indexOf(b)).map((i) => new THREE.Color().setHSL((i * 0.618) % 1, 0.7, i % 2 ? 0.45 : 0.65));
   const out = new Float32Array(position.count * 3);
   const c = new THREE.Color();
   for (let v = 0; v < position.count; v++) {

@@ -218,6 +218,15 @@ for i, b in enumerate(m.bones):
     world.append(q)
 m.repose(world)
 
+# flat soles: whatever dips under the floor is pressed up, so toe plates and foot cables rest on it
+for S in {id(x): x for x in m.shapes().values()}.values():
+    V = np.array(S.V)
+    if V[:, 1].min() < 0:
+        low = V[:, 1].min()
+        k = V[:, 1] < .06
+        V[k, 1] = .002 + (V[k, 1] - low) * (.06 - .002) / (.06 - low)
+        S.V = list(V)
+
 
 # ================================================================ idle
 def move(p):

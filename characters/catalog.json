@@ -10,5 +10,11 @@
     "Title": "Harrow",
     "Fbx": "mechanical/harrow/export/SK_Harrow.fbx",
     "DefaultClip": "Idle"
+  },
+  {
+    "Name": "Auroch",
+    "Title": "Auroch",
+    "Fbx": "mechanical/auroch/export/SK_Auroch.fbx",
+    "DefaultClip": "Idle"
   }
 ]

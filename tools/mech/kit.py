@@ -38,6 +38,7 @@ MATERIALS = {
     'Part_Red': dict(color=(.50, .02, .02), shininess=25, specular=.3),
     'Part_Blue': dict(color=(.02, .13, .50), shininess=25, specular=.3),
     'Part_Teal': dict(color=(.01, .30, .28), shininess=25, specular=.3),
+    'Glow_Blue': dict(color=(.02, .12, .40), shininess=20, specular=.2, emissive=(.05, .42, 1.0)),
     'Glow': dict(color=(.02, .25, .10), shininess=10, specular=.1, emissive=(.06, 1.0, .32)),
 }
 
@@ -190,6 +191,21 @@ def sheet(shape, corners, outward, w, thick, mat='Armor_White', back='Armor_Grey
     shape.flat(V, [[2 * k + i for i in ring][::-1]], back, w)
 
 
+class On:
+    """Places along a bone: x runs from 0 to 1 along it, o is outward and s sideways, both in metres."""
+
+    def __init__(self, a, b, out, side=1):
+        self.a, self.d = np.asarray(a, float), np.subtract(b, a)
+        ax = basis(self.d, out)
+        self.x, self.o, self.s = ax[0], ax[1], ax[2] * side
+
+    def p(self, *pts):
+        return [self.a + self.d * x + self.o * o + self.s * s for x, o, s in pts]
+
+    def n(self, x, o, s):
+        return self.x * x + self.o * o + self.s * s
+
+
 class Surface:
     """A smooth surface through a grid of points, with places given as (u, v)."""
 
@@ -337,6 +353,7 @@ class Mech:
         self.bones, self.index = [], {}
         self.cables, self.parts, self.armor = Shape(), Shape(), {}
         self.extra = {}
+        self.accent, self.dots = 'Accent_Orange', 0  # colour of the bars in vents; small round holes per shell
         self.pending = []  # shells that still get their random slits, once all fixed details are on
         self.grow = 1.0  # scales the width of plates and blades made from here on
 
@@ -756,11 +773,19 @@ class Mech:
                     if surf.clear(u, v, .05) and all(np.linalg.norm(p - q) > d + .05 for q, d in surf.taken):
                         ang, l = rng.choice([25, 25, -65, 90]) + rng.uniform(-6, 6), rng.uniform(.035, .08)
                         if rng.random() < .55:
-                            if not surf.vent(u, v, l * 1.15, .024, ang, 'Accent_Orange' if rng.random() < .5 else 'Steel_Dark', limit=.004):
+                            if not surf.vent(u, v, l * 1.15, .024, ang, self.accent if rng.random() < .5 else 'Steel_Dark', limit=.004):
                                 surf.taken.pop()
                                 continue  # too curved here, try another place
                         else:
                             surf.slit(u, v, l, .011, ang)
+                        break
+            for _ in range(int(self.dots * min(1.5, surf.width(.5) / .25) + .5)):
+                for _ in range(12):
+                    u, v, d = rng.uniform(.06, .94), rng.uniform(.06, .94), rng.uniform(.0045, .0085)
+                    p = surf.point(u, v)
+                    if surf.clear(u, v, .025) and all(np.linalg.norm(p - q) > x + .025 for q, x in surf.taken):
+                        surf.draw(u, v, [[(d * np.cos(a), d * np.sin(a)) for a in np.arange(6) * np.pi / 3]])
+                        surf.taken.append((p, d))
                         break
         self.pending = []
 
@@ -893,13 +918,13 @@ class Mech:
                 S.flat([q + e * y0 - x * .008, q + e * y0 + x * .008, q + e * y1 + x * .008, q + e * y1 - x * .008],
                        [[0, 1, 2, 3] if side * np.dot(np.cross(x, -e), z) > 0 else [3, 2, 1, 0]], 'Accent_Orange', w)
 
-    def hose(self, a, bone_a, b, bone_b, sag, r, out=(0, 0, 0), mat='Cable_Black'):
-        """A heavy hose that hangs between two bones."""
-        t = np.linspace(0, 1, 13 if LOW else 26)
+    def hose(self, a, bone_a, b, bone_b, sag, r, out=(0, 0, 0), mat='Cable_Black', ribs=0):
+        """A heavy hose that hangs between two bones. ribs is the number of rings on a corrugated one."""
+        t = np.linspace(0, 1, 2 * ribs + 1 if ribs else 13 if LOW else 26)
         k = (4 * t * (1 - t))[:, None]
         P = np.outer(1 - t, a) + np.outer(t, b) + k * (vec(0, -sag, 0) + np.asarray(out, float))
         i, j, x = self.index[bone_a], self.index[bone_b], t * t * (3 - 2 * t)
-        self.cables.tube(P, r, mat, [[(i, 1.0)] if q < .02 or i == j else [(j, 1.0)] if q > .98 else [(i, 1 - q), (j, q)] for q in x], 6 if LOW else 8)
+        self.cables.tube(P, r * np.where(np.arange(len(t)) % 2, 1.14, .84) if ribs else r, mat, [[(i, 1.0)] if q < .02 or i == j else [(j, 1.0)] if q > .98 else [(i, 1 - q), (j, q)] for q in x], 6 if LOW else 8)
         for p, c, bone in ((P[0], P[1], i), (P[-1], P[-2], j)):
             ax = basis(c - p)
             prism(self.parts, p, ax, r * 2.6, r * 1.5, r * 1.35, 12, 'Steel_Dark', [(bone, 1.0)])

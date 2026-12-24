@@ -65,12 +65,14 @@ Each is built by its own script and needs only Python with numpy and scipy:
 
 ```bash
 python3 characters/mechanical/harrow/build/build.py
+python3 characters/mechanical/auroch/build/build.py
 ```
 
 The normal build is light enough for games (Harrow: under 100,000 triangles). Add `--high` for the same model at full
 detail, written next to it as `SK_<Name>_High.fbx` and kept out of Git.
 
 - `tools/mech/kit.py` has the building blocks: cable bundles, small parts, hoses, curved shells, flat sheets, fins
+- `tools/mech/motion.py` bakes a looping animation and keeps the feet planted
 - `tools/fbx_writer.py` writes the FBX (centimetres, Y up, +Z forward)
 
 Every armour piece is its own mesh, named `Armor_...`, bound to one bone. The kit has two kinds: `shell` makes thick curved

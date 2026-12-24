@@ -13,7 +13,10 @@ vec = lambda *a: np.array(a, float)
 
 MATERIALS = {
     # armour
-    'Armor_White': dict(color=(.68, .69, .70), shininess=36, specular=.35),
+    'Armor_White': dict(color=(.67, .68, .70), shininess=24, specular=.3),
+    'Armor_Dark': dict(color=(.075, .082, .098), shininess=26, specular=.4),
+    'Mark_Black': dict(color=(.010, .010, .012), shininess=8, specular=.1),
+    'Accent_Red': dict(color=(.62, .035, .015), shininess=20, specular=.2),
     'Armor_Grey': dict(color=(.33, .34, .355), shininess=36, specular=.35),
     'Steel_Dark': dict(color=(.035, .038, .043), shininess=45, specular=.5),
     # cables
@@ -144,12 +147,101 @@ def sheet(shape, corners, outward, w, thick, mat='Armor_White', back='Armor_Grey
     shape.flat(V, [[2 * k + i for i in ring][::-1]], back, w)
 
 
+class Surface:
+    """A smooth surface through a grid of points, with places given as (u, v)."""
+
+    def __init__(self, grid, outward, outline):
+        self.G, self.outline = np.asarray(grid, float), outline
+        self.breaks, self.taken = None, []
+        self.nu, self.nv = self.G.shape[:2]
+        self.along = PchipInterpolator(np.arange(self.nu), self.G, axis=0) if self.nu > 1 else None
+        self.facing = norm(np.asarray(outward, float).reshape(-1, 3).mean(0))
+        mid = np.asarray(outward, float)[self.nu // 2, self.nv // 2]
+        p, u, v = self.point(.5, .5), self.point(.52, .5) - self.point(.48, .5), self.point(.5, .52) - self.point(.5, .48)
+        self.sign = 1 if np.dot(np.cross(u, v), mid) > 0 else -1
+
+    def row(self, u, vs):
+        line = self.along(np.clip(u, 0, 1) * (self.nu - 1))
+        curve = PchipInterpolator(np.arange(self.nv), line, axis=0)
+        if self.breaks is None:
+            return curve(np.clip(vs, 0, 1) * (self.nv - 1))
+        P = curve(self.breaks * (self.nv - 1))
+        return np.stack([np.interp(vs, self.breaks, P[:, k]) for k in range(3)], 1)
+
+    def point(self, u, v):
+        return self.row(u, np.array([v]))[0]
+
+    def span(self, u):
+        o = np.array(self.outline, float)
+        return np.interp(u, o[:, 0], o[:, 1]), np.interp(u, o[:, 0], o[:, 2])
+
+    def width(self, u):
+        return max(np.linalg.norm(np.diff(self.row(u, np.linspace(0, 1, 9)), axis=0), axis=1).sum(), .02)
+
+    def tangents(self, u, v):
+        h = .01
+        a = (self.point(u + h, v) - self.point(u - h, v)) / (min(u + h, 1) - max(u - h, 0))
+        b = (self.point(u, v + h) - self.point(u, v - h)) / (min(v + h, 1) - max(v - h, 0))
+        return a, b
+
+    def __call__(self, u, v):
+        a, b = self.tangents(u, v)
+        return self.point(u, v), norm(np.cross(a, b)) * self.sign
+
+    def clear(self, u, v, room):
+        """True when (u, v) is at least `room` metres from the outline and from every gap."""
+        lo, hi = self.span(u)
+        w, a = self.width(u), np.linalg.norm(self.tangents(u, v)[0])
+        return lo + room / w < v < hi - room / w and all(abs(np.interp(u, c[:, 0], c[:, 1]) - v) * w > room for c in self.cuts) \
+            and all(abs(c - u) * a > room for c in self.across)
+
+    def draw(self, u, v, shapes, mat='Mark_Black', turn=0.0):
+        """Paint flat shapes at (u, v). Their points are in metres: x along the part, y across it."""
+        a, b = self.tangents(u, v)
+        la, lb, c, s = np.linalg.norm(a), np.linalg.norm(b), np.cos(np.radians(turn)), np.sin(np.radians(turn))
+        for P in shapes:
+            V = []
+            for x, y in P:
+                x, y = x * c - y * s, (x * s + y * c) * self.sign
+                p, n = self(u + x / la, v + y / lb)
+                V.append(p + n * .0035)
+            self.shape.flat(V, [list(range(len(V)))], mat, self.w)
+            f = self.shape.F[-1]
+            if np.dot(self.shape.N[-1], self(u, v)[1]) < 0:
+                f.reverse()
+                for k in range(1, len(f) + 1):
+                    self.shape.N[-k] = -self.shape.N[-k]
+
+    def slit(self, u, v, length, width, turn, mat='Mark_Black', shift=0.0):
+        l, h, y = length / 2, width / 2, shift
+        self.taken.append((self.point(u, v), l))
+        n = max(1, int(np.ceil(length / .018)))
+        xs = np.linspace(-l, l, n + 1)
+        lean = lambda x, side: x + (h if side else -h) * .9
+        self.draw(u, v, [[(lean(p, 0), y - h), (lean(q, 0), y - h), (lean(q, 1), y + h), (lean(p, 1), y + h)] for p, q in zip(xs, xs[1:])], mat, turn)
+
+    def digits(self, u, v, text, height, turn=0.0, mat='Mark_Black'):
+        """Stencil digits."""
+        bars = {'a': (0, 1, 0), 'b': (1, .5, 1), 'c': (1, 0, 1), 'd': (0, 0, 0), 'e': (0, 0, 1), 'f': (0, .5, 1), 'g': (0, .5, 0)}
+        lit = {'0': 'abcdef', '1': 'bc', '2': 'abged', '3': 'abgcd', '4': 'fgbc', '5': 'afgcd', '6': 'afgedc', '7': 'abc', '8': 'abcdefg', '9': 'abcdfg'}
+        self.taken.append((self.point(u, v), height * .9))
+        w, t = height * .5, height * .15
+        for k, ch in enumerate(text):
+            for seg in lit[ch]:
+                x, y, tall = bars[seg]
+                x0, y0 = x * w + k * height * .78 - len(text) * height * .36, (y - .5) * height
+                P = [(x0 - t / 2, y0 + t * .15), (x0 + t / 2, y0 + t * .15), (x0 + t / 2, y0 + height * .5 - t * .15), (x0 - t / 2, y0 + height * .5 - t * .15)] if tall else \
+                    [(x0 + t * .65, y0 - t / 2), (x0 + w - t * .65, y0 - t / 2), (x0 + w - t * .65, y0 + t / 2), (x0 + t * .65, y0 + t / 2)]
+                self.draw(u, v, [P], mat, turn)
+
+
 class Mech:
     def __init__(self, name, seed=1):
         self.name, self.rng = name, np.random.default_rng(seed)
         self.bones, self.index = [], {}
         self.cables, self.parts, self.armor = Shape(), Shape(), {}
         self.extra = {}
+        self.pending = []  # shells that still get their random slits, once all fixed details are on
         self.grow = 1.0  # scales the width of plates and blades made from here on
 
     # ---------------------------------------------------------------- skeleton
@@ -223,7 +315,7 @@ class Mech:
                 rad = r * np.where(np.arange(m) % 2, 1.25, .92)
                 self.cables.tube(QQ, rad, mat, [W[int(round(v))] for v in g], 6)
             else:
-                self.cables.tube(Q[i0:i1], r, mat, W[i0:i1], 6 if r > .02 else 5)
+                self.cables.tube(Q[i0:i1], r, mat, W[i0:i1], 6 if r > .024 else 5)
             lines.append((Q, r, i0, i1, rr))
         for _ in range(parts):
             Q, r, i0, i1, rr = lines[int(rng.integers(len(lines)))]
@@ -235,8 +327,8 @@ class Mech:
             self.part(Q[i], norm(Q[i + 1] - Q[i - 1]), out, r, W[i], rng.uniform(*size))
 
     def colour(self):
-        return self.rng.choice(['Part_Steel', 'Part_Brass', 'Part_Orange', 'Part_Yellow', 'Part_Red', 'Part_Blue', 'Part_Teal', 'Cable_Light'],
-                               p=[.30, .15, .13, .10, .08, .08, .08, .08])
+        return self.rng.choice(['Part_Steel', 'Steel_Dark', 'Cable_Light', 'Part_Brass', 'Part_Red', 'Part_Orange', 'Part_Yellow', 'Part_Blue', 'Part_Teal'],
+                               p=[.27, .22, .12, .09, .12, .08, .04, .03, .03])
 
     def part(self, at, along, out, r, w, size):
         """One small mechanical part threaded on a cable of radius r."""
@@ -406,7 +498,212 @@ class Mech:
                     self.rod(a + (b - a) * .3, a + (b - a) * .9, .017, bone)
         return S
 
-    def wrap(self, name, bone, on, xs, rs, start, stop, twist=0, ridge=(), tip=None, notch=None, **kw):
+    def shell(self, name, bone, grid, outward, outline=None, cuts=(), across=(), folds=(), thick=.030, round_=.010, gap=.007,
+              rows=10, cols=12, mat='Armor_White', slots=0, planes=5, strut=None):
+        """A thick, smooth, curved plate with a rounded rim: the other kind of armour, next to skin().
+
+        grid and outward as in skin(). The surface has coordinates u (0 to 1 along the rows) and v (0 to 1 across).
+        outline cuts its silhouette: (u, lowest v, highest v) at every kink. cuts are panel gaps running along the part,
+        each a list of (u, v); across are gaps at a given u. planes is how many broad flats make up the curve across the
+        part: they meet in crisp edges, while the plate stays smoothly curved along its length. 0 keeps it fully round.
+        folds are extra v positions for such an edge.
+        slots is the number of small dark slits. Returns a Surface, for placing more details."""
+        surf = Surface(grid, outward, outline or [(0, 0, 1), (1, 0, 1)])
+        if planes:
+            # uneven on purpose: one or two broad planes next to narrow ones
+            wide = np.random.default_rng(zlib.crc32(name.replace('_R', '_L').encode()) + 1).permutation(np.linspace(.45, 1.7, planes))
+            at = np.r_[0, np.cumsum(wide)] / wide.sum()
+            at = [x for x in at if all(abs(x - f) > .06 for f in folds) or x in (0, 1)]
+            surf.breaks = np.unique(np.round(np.r_[at, folds, 0, 1], 4))
+        rng = np.random.default_rng(zlib.crc32(name.replace('_R', '_L').encode()))  # left and right match
+        w = [(self.index[bone], 1.0)]
+        assert name not in self.armor, name
+        S = surf.shape = self.armor[name] = Shape()
+        surf.w = w
+        size_u = np.linalg.norm(surf(.5, .5 * sum(surf.span(.5)))[0] - surf(.45, .5 * sum(surf.span(.5)))[0]) / .05
+        lines = [None] + [np.array(c, float) for c in cuts] + [None]
+        stops = [0.0] + sorted(across) + [1.0]
+        for u0, u1 in zip(stops, stops[1:]):
+            half = (gap / 2 + round_) / size_u
+            a, b = u0 + (half if u0 > 0 else 0), u1 - (half if u1 < 1 else 0)
+            kinks = [k[0] for k in surf.outline] + [q[0] for c in lines[1:-1] for q in c]
+            us = np.unique(np.round(np.r_[np.linspace(a, b, max(3, int(rows * (b - a)) + 2)), [k for k in kinks if a < k < b]], 5))
+            for lo, hi in zip(lines, lines[1:]):
+                P = []
+                for u in us:
+                    v0, v1 = surf.span(u)
+                    h = (gap / 2 + round_) / surf.width(u)
+                    if lo is not None:
+                        v0 = max(v0, np.interp(u, lo[:, 0], lo[:, 1]) + h)
+                    if hi is not None:
+                        v1 = min(v1, np.interp(u, hi[:, 0], hi[:, 1]) - h)
+                    v1 = max(v0, v1)
+                    P.append(surf.row(u, np.clip(surf.breaks if planes else np.unique(np.r_[np.linspace(0, 1, cols + 1), folds]), v0, v1)))
+                self._plate(S, np.array(P), surf.facing, w, thick, round_, mat)
+        surf.cuts, surf.across = lines[1:-1], across
+        self.pending.append((surf, slots, rng))
+        if strut is not None:
+            a = np.asarray(strut, float)
+            for u, v in ((.35, .4), (.65, .6)):
+                b, n = surf(u, v)
+                b = b - n * thick
+                if .08 < np.linalg.norm(b - a) < .7:
+                    self.rod(a + (b - a) * .3, b, .02, bone)
+        return surf
+
+    def scatter(self):
+        """Sprinkle the slits, clear of gaps, edges, fixed details and each other."""
+        for surf, slots, rng in self.pending:
+            for _ in range(slots):
+                for _ in range(25):
+                    u, v = rng.uniform(.08, .92), rng.uniform(.06, .94)
+                    p = surf.point(u, v)
+                    if surf.clear(u, v, .05) and all(np.linalg.norm(p - q) > d + .05 for q, d in surf.taken):
+                        ang, l = rng.choice([25, 25, -65, 90]) + rng.uniform(-6, 6), rng.uniform(.035, .08)
+                        for q in range(int(rng.choice([1, 1, 2]))):
+                            surf.slit(u, v, l, .013, ang, shift=q * .028)
+                        break
+        self.pending = []
+
+    def _plate(self, S, P, facing, w, thick, b, mat):
+        """One closed panel from a grid of surface points; points may coincide where the outline cuts them off."""
+        keys, V, ids = {}, [], np.zeros(P.shape[:2], int)
+        for i in range(P.shape[0]):
+            for j in range(P.shape[1]):
+                k = tuple(np.round(P[i, j], 4))
+                if k not in keys:
+                    keys[k] = len(V)
+                    V.append(P[i, j])
+                ids[i, j] = keys[k]
+        V, F = np.array(V), []
+        for i in range(P.shape[0] - 1):
+            for j in range(P.shape[1] - 1):
+                q = [ids[i, j], ids[i, j + 1], ids[i + 1, j + 1], ids[i + 1, j]]
+                q = [x for n, x in enumerate(q) if x != q[n - 1]]
+                if len(set(q)) == len(q) >= 3:
+                    F.append(q)
+        if not F:
+            return
+        area = np.array([sum(np.cross(V[f[i]] - V[f[0]], V[f[i + 1]] - V[f[0]]) for i in range(1, len(f) - 1)) for f in F])
+        if np.dot(area.sum(0), facing) < 0:
+            F, area = [f[::-1] for f in F], -area
+        unit = area / np.maximum(np.linalg.norm(area, axis=1), 1e-12)[:, None]
+        around = [[] for _ in V]
+        for n, f in enumerate(F):
+            for x in f:
+                around[x].append(n)
+        mean = np.array([norm(area[a].sum(0)) if a else np.zeros(3) for a in around])
+        edges = {(x, y) for f in F for x, y in zip(f, f[1:] + f[:1])}
+        rim = [(x, y) for x, y in edges if (y, x) not in edges]
+        # the outer face: smooth, except where it folds by more than 30 degrees
+        base = len(S.V)
+
+        def put(points):
+            start = len(S.V)
+            S.V.extend(points)
+            S.W.extend([w] * len(points))
+            return start
+
+        def face(f, normals, m):
+            S.F.append([int(x) for x in f])
+            S.N.extend(normals)
+            ax = int(np.argmax(np.abs(np.mean(normals, axis=0))))
+            u, v = [(2, 1), (0, 2), (0, 1)][ax]
+            S.UV.extend((S.V[x][u], S.V[x][v]) for x in f)
+            S.M.append(m)
+        put(V)
+        for n, f in enumerate(F):
+            face([base + x for x in f], [norm(sum(area[k] for k in around[x] if unit[k] @ unit[n] > .966)) for x in f], mat)
+        # the rim: rounded, then a wall down to the back
+        out = {}
+        for x, y in rim:
+            d = norm(np.cross(V[y] - V[x], mean[x] + mean[y]))
+            out.setdefault(x, []).append(d)
+            out.setdefault(y, []).append(d)
+        on = list(out)
+        slot = {x: k for k, x in enumerate(on)}
+        n = mean[on]
+        d = np.array([norm(sum(out[x])) / max(.5, norm(sum(out[x])) @ out[x][0]) for x in on])
+        turns = np.radians([0, 35, 65, 90])
+        rings, dirs = [], []
+        for t in turns:
+            rings.append(put(V[on] + d * b * np.sin(t) - n * b * (1 - np.cos(t))))
+            dirs.append(np.array([norm(p) for p in n * np.cos(t) + d * np.sin(t)]))
+        wall = put(V[on] + d * b - n * thick)
+        back = put(V - mean * thick)
+        for x, y in rim:
+            p, q = slot[x], slot[y]
+            for k in range(3):
+                face([rings[k] + q, rings[k] + p, rings[k + 1] + p, rings[k + 1] + q], [dirs[k][q], dirs[k][p], dirs[k + 1][p], dirs[k + 1][q]], mat)
+            e = norm(d[p] + d[q])
+            face([rings[3] + q, rings[3] + p, wall + p, wall + q], [e] * 4, mat)
+            face([wall + q, wall + p, back + x, back + y], [-mean[x]] * 4, 'Steel_Dark')
+        for f in F:
+            face([back + x for x in f[::-1]], [-mean[x] for x in f[::-1]], 'Steel_Dark')
+
+    def port(self, surf, u, v, radius, mat='Armor_White'):
+        """A round socket on a shell: a raised ring with a dark centre."""
+        p, n = surf(u, v)
+        surf.taken.append((p, radius * 1.2))
+        ax = basis(n)
+        prism(surf.shape, p, ax, .05, radius * 1.12, radius, 24, mat, surf.w)
+        prism(surf.shape, p, ax, .056, radius * .80, radius * .80, 24, 'Mark_Black', surf.w)
+        prism(surf.shape, p, ax, .072, radius * .52, radius * .46, 16, 'Steel_Dark', surf.w)
+        prism(surf.shape, p, ax, .080, radius * .20, radius * .20, 6, 'Part_Steel', surf.w)
+
+    def slab(self, name, bone, base, end, width_dir, profile, thick, bevel=.014, mat='Armor_White', slots=0, stripe=None):
+        """A long flat fin. profile lists (position 0 to 1, front, back) in metres either side of the line base to end."""
+        b, L = np.asarray(base, float), np.subtract(end, base)
+        x = norm(L)
+        e = norm(np.asarray(width_dir, float) - x * np.dot(width_dir, x))
+        z = np.cross(x, e)
+        ring = [(t, f) for t, f, _ in profile] + [(t, -k) for t, _, k in profile[::-1]]
+        C = np.array([b + L * t + e * y for t, y in ring])
+        mid = C.mean(0)
+        inner = C + np.array([norm(mid - c) for c in C]) * bevel * 1.3
+        h, k = thick / 2, len(C)
+        V = np.vstack([inner + z * h, C + z * (h - bevel), C - z * (h - bevel), inner - z * h])
+        F = [list(range(k)), list(range(3 * k, 4 * k))[::-1]]
+        for a in range(3):
+            F += [[a * k + i, (a + 1) * k + i, (a + 1) * k + (i + 1) % k, a * k + (i + 1) % k] for i in range(k)]
+        vol = sum(np.dot(V[f[0]] - mid, np.cross(V[f[i]] - mid, V[f[i + 1]] - mid)) for f in F for i in range(1, len(f) - 1))
+        if vol < 0:
+            F = [f[::-1] for f in F]
+        w = [(self.index[bone], 1.0)]
+        assert name not in self.armor, name
+        S = self.armor[name] = Shape()
+        S.flat(V, F, mat, w)
+        rng = np.random.default_rng(zlib.crc32(name.replace('_R', '_L').encode()))
+        ts = [p[0] for p in profile]
+        for side in (1, -1):
+            for i in range(slots):
+                t = rng.uniform(.18, .92)
+                lo, hi = -np.interp(t, ts, [p[2] for p in profile]), np.interp(t, ts, [p[1] for p in profile])
+                y = lo + (hi - lo) * rng.uniform(.25, .75)
+                l, a = rng.uniform(.03, .07), np.radians(rng.choice([20, -60]))
+                q = b + L * t + e * y + z * side * (h + .0015)
+                p1, p2 = x * np.cos(a) + e * np.sin(a), e * np.cos(a) - x * np.sin(a)
+                S.flat([q - p1 * l / 2 - p2 * .006, q + p1 * l / 2 - p2 * .006, q + p1 * l * .35 + p2 * .006, q - p1 * l * .65 + p2 * .006],
+                       [[0, 1, 2, 3] if side * np.dot(np.cross(p1, p2), z) > 0 else [3, 2, 1, 0]], 'Mark_Black', w)
+            if stripe:
+                y0, y1 = (np.interp(stripe, ts, [p[1] for p in profile]) * .8, -np.interp(stripe, ts, [p[2] for p in profile]) * .8)
+                q = b + L * stripe + z * side * (h + .0015)
+                S.flat([q + e * y0 - x * .008, q + e * y0 + x * .008, q + e * y1 + x * .008, q + e * y1 - x * .008],
+                       [[0, 1, 2, 3] if side * np.dot(np.cross(x, -e), z) > 0 else [3, 2, 1, 0]], 'Accent_Red', w)
+
+    def hose(self, a, bone_a, b, bone_b, sag, r, out=(0, 0, 0), mat='Cable_Black'):
+        """A heavy hose that hangs between two bones."""
+        t = np.linspace(0, 1, 26)
+        k = (4 * t * (1 - t))[:, None]
+        P = np.outer(1 - t, a) + np.outer(t, b) + k * (vec(0, -sag, 0) + np.asarray(out, float))
+        i, j, x = self.index[bone_a], self.index[bone_b], t * t * (3 - 2 * t)
+        self.cables.tube(P, r, mat, [[(i, 1.0)] if q < .02 or i == j else [(j, 1.0)] if q > .98 else [(i, 1 - q), (j, q)] for q in x], 8)
+        for p, c, bone in ((P[0], P[1], i), (P[-1], P[-2], j)):
+            ax = basis(c - p)
+            prism(self.parts, p, ax, r * 2.6, r * 1.5, r * 1.35, 12, 'Steel_Dark', [(bone, 1.0)])
+            prism(self.parts, p, ax, r * .5, r * 1.65, r * 1.65, 12, 'Accent_Red', [(bone, 1.0)], r * .6)
+
+    def wrap(self, name, bone, on, xs, rs, start, stop, twist=0, ridge=(), tip=None, notch=None, style='skin', **kw):
         """Sheets around a limb. xs run along the bone (0 to 1), rs are radii in metres (or (out, side) pairs),
         and start to stop are degrees around it, where 0 is out and 90 is sideways. twist turns row after row.
         ridge lists hard folds as (angle, height, reach in degrees), with height relative to the radius.
@@ -423,9 +720,11 @@ class Mech:
                     xx += sign * point[1] * np.maximum(0, 1 - np.abs(deg - point[0]) / (.6 * abs(stop - start)))
             G.append([on.p((v, ro * g * np.cos(a), rs_ * g * np.sin(a)))[0] for v, g, a in zip(xx, grow, t)])
             O.append([on.n(0, np.cos(a), np.sin(a)) for a in t])
-        return self.skin(name, bone, G, O, **kw)
+        if style == 'shell':
+            kw.setdefault('folds', [(a0 - start) / (stop - start) for a0, _, _ in ridge])
+        return getattr(self, style)(name, bone, G, O, **kw)
 
-    def leaf(self, name, bone, points, facing, width, fold=.45, **kw):
+    def leaf(self, name, bone, points, facing, width, fold=.45, style='skin', **kw):
         """Sheets over a strip along a spine of points; width is the half width at each point, 0 makes a tip.
         fold is how far the sides bend back."""
         P, n = np.asarray(points, float), len(points)
@@ -441,7 +740,7 @@ class Mech:
             row = np.linspace(-1, 1, 13)
             G.append([P[i] + side * x * wd - f * wd * fold * abs(x) ** 1.9 for x in row])
             O.append([norm(f + side * x * fold * 1.6) for x in row])
-        return self.skin(name, bone, G, O, **kw)
+        return getattr(self, style)(name, bone, G, O, **kw)
 
     def spike(self, name, bone, points, width_dir, width, thick):
         """A tall point folded from a few long triangles that lap over each other, from the first point to the last."""
@@ -501,6 +800,7 @@ class Mech:
 
     def export(self, path, clips):
         import fbx_writer
+        self.scatter()
         cm = 100.0
         bones = []
         for b in self.bones:

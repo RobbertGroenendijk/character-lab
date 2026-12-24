@@ -67,11 +67,11 @@ Each is built by its own script and needs only Python with numpy and scipy:
 python3 characters/mechanical/harrow/build/build.py
 ```
 
-- `tools/mech/kit.py` has the building blocks: cable bundles, small parts, armour of flat sheets, spikes
+- `tools/mech/kit.py` has the building blocks: cable bundles, small parts, hoses, curved shells, flat sheets, fins
 - `tools/fbx_writer.py` writes the FBX (centimetres, Y up, +Z forward)
 
-Every armour piece is its own mesh, named `Armor_...`, bound to one bone, and is made of loose flat sheets that lap over
-each other: small where the surface curves, large where it is flat. The insides are `Inner_Cables` and
+Every armour piece is its own mesh, named `Armor_...`, bound to one bone. The kit has two kinds: `shell` makes thick curved
+plates with crisp edges, panel gaps and slits (Harrow uses these), `skin` makes thin flat sheets that lap over each other. The insides are `Inner_Cables` and
 `Inner_Parts`. The viewer shows an **Armour** button for characters built this way.
 
 **In Houdini:** use the FBX Character Import SOP and keep Convert Units on. It gives the mesh, the rest skeleton and

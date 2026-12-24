@@ -466,10 +466,63 @@ $('views').onclick = (e) => { if (e.target.dataset.view) setView(e.target.datase
 
 // ---------------------------------------------------------------- characters
 let cast = [];
+
+// Folders in the menu are the folders on disk: everything before <name>/export/SK_<Name>.fbx.
+const foldersOf = (row) => row.Fbx.split('/').slice(0, -3);
+const tidy = (folder) => { const t = folder.replace(/[-_]+/g, ' '); return t[0].toUpperCase() + t.slice(1); };
+
+function fillMenu() {
+  const root = { folders: new Map(), rows: [] };
+  for (const row of cast) {
+    let at = root;
+    for (const name of foldersOf(row)) {
+      if (!at.folders.has(name)) at.folders.set(name, { folders: new Map(), rows: [] });
+      at = at.folders.get(name);
+    }
+    at.rows.push(row);
+  }
+  const build = (node) => [
+    ...[...node.folders].sort(([a], [b]) => a.localeCompare(b)).map(([name, inner]) => {
+      const folder = document.createElement('details'), label = document.createElement('summary');
+      label.textContent = tidy(name);
+      folder.append(label, ...build(inner));
+      return folder;
+    }),
+    ...node.rows.sort((a, b) => a.Title.localeCompare(b.Title)).map((row) => {
+      const b = document.createElement('button');
+      b.textContent = row.Title;
+      b.dataset.name = row.Name;
+      b.onclick = () => {
+        openMenu(false);
+        if (location.hash.slice(1) === encodeURIComponent(row.Name)) pick(row.Name); else location.hash = encodeURIComponent(row.Name);
+      };
+      return b;
+    }),
+  ];
+  $('menu').replaceChildren(...build(root));
+}
+
+function markCurrent(name) {
+  for (const b of $('menu').querySelectorAll('button')) {
+    const on = b.dataset.name === name;
+    b.toggleAttribute('aria-current', on);
+    // Open the folders that lead to the character on show.
+    if (on) for (let f = b.parentElement; f !== $('menu'); f = f.parentElement) f.open = true;
+  }
+}
+
+function openMenu(on) {
+  $('menu').hidden = !on;
+  $('pick').setAttribute('aria-expanded', on);
+}
+$('pick').onclick = () => openMenu($('menu').hidden);
+addEventListener('pointerdown', (e) => { if (!e.target.closest('#menu, #pick')) openMenu(false); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('menu').hidden) { openMenu(false); $('pick').focus(); } });
+
 function pick(name) {
   const row = cast.find((r) => r.Name === name) ?? cast[0];
   if (!row) return say('The catalog is empty. Add a character to characters/catalog.json.');
-  [...$('cast').children].forEach((b) => b.setAttribute('aria-pressed', b.dataset.name === row.Name));
+  markCurrent(row.Name);
   return show(row, CHARACTERS + row.Fbx + VERSION);
 }
 
@@ -481,7 +534,7 @@ $('file').onchange = async (e) => {
   const title = file.name.replace(/\.fbx$/i, '').replace(/^SK_/, '');
   const ok = await show({ Title: title }, url);
   URL.revokeObjectURL(url);
-  if (ok) for (const b of $('cast').children) b.setAttribute('aria-pressed', false);
+  if (ok) markCurrent(null);
 };
 addEventListener('hashchange', () => pick(decodeURIComponent(location.hash.slice(1))));
 
@@ -515,15 +568,7 @@ try {
   const res = await fetch(CHARACTERS + 'catalog.json' + VERSION);
   if (!res.ok) throw new Error(res.status);
   cast = await res.json();
-  if (cast.length > 1) {
-    $('cast').replaceChildren(...cast.map((r) => {
-      const b = document.createElement('button');
-      b.textContent = r.Title;
-      b.dataset.name = r.Name;
-      b.onclick = () => { if (location.hash.slice(1) === r.Name) pick(r.Name); else location.hash = r.Name; };
-      return b;
-    }));
-  }
+  fillMenu();
   await pick(decodeURIComponent(location.hash.slice(1)));
 } catch (e) {
   console.error(e);

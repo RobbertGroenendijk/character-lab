@@ -43,7 +43,12 @@ Houdini Apprentice cannot export FBX. Indie, Core and FX can.
 1. Save the source files in `characters/<name>/source/`.
 2. Export `characters/<name>/export/SK_<Name>.fbx` as binary FBX, containing mesh, skeleton and animations.
 3. Run `python3 tools/validate_fbx.py characters/<name>/export/SK_<Name>.fbx`.
-4. Add a row to `characters/catalog.json`.
+4. Add a row to `characters/catalog.json`. `Name` must be unique.
+
+### Folders
+
+Characters can sit in folders, as deep as you like: `characters/creatures/small/<name>/export/SK_<Name>.fbx`.
+The viewer's character menu shows the same folders. To move a character, move its folder and update `Fbx` in the catalog.
 
 ### Rules the checker enforces
 

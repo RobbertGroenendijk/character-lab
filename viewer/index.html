@@ -19,14 +19,14 @@
 
 <header>
   <div>
-    <h1 id="title">Loading</h1>
+    <h1><button id="pick" aria-expanded="false" aria-controls="menu"><span id="title">Loading</span></button></h1>
+    <nav id="menu" aria-label="Characters" hidden></nav>
     <p id="facts"></p>
     <p id="grid"></p>
   </div>
   <label class="open">Open FBX<input id="file" type="file" accept=".fbx"></label>
 </header>
 
-<nav id="cast" aria-label="Characters"></nav>
 <p id="message" role="status" hidden></p>
 
 <section id="controls" aria-label="Viewer controls">

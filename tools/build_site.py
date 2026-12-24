@@ -16,6 +16,9 @@ os.makedirs(os.path.join(SITE, 'characters'))
 shutil.copy(os.path.join(CHARS, 'catalog.json'), os.path.join(SITE, 'characters'))
 with open(os.path.join(CHARS, 'catalog.json')) as f:
     rows = json.load(f)
+names = [r['Name'] for r in rows]
+if len(set(names)) != len(names):
+    sys.exit('catalog.json: every character needs its own Name, also across folders')
 for row in rows:
     # The whole export folder goes along, so textures next to the FBX are included.
     folder = os.path.dirname(row['Fbx'])

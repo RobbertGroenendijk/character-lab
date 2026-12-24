@@ -354,6 +354,8 @@ class Mech:
         self.cables, self.parts, self.armor = Shape(), Shape(), {}
         self.extra = {}
         self.accent, self.dots = 'Accent_Orange', 0  # colour of the bars in vents; small round holes per shell
+        self.soft = 0.0  # above 0, shells bulge in both directions by this share of their size, and lose their folds and sharp corners
+        self.strands = []  # cables waiting to be melted into one body, see clump() and fuse()
         self.pending = []  # shells that still get their random slits, once all fixed details are on
         self.grow = 1.0  # scales the width of plates and blades made from here on
 
@@ -372,10 +374,9 @@ class Mech:
         return self.bones[self.index[name]]['to']
 
     # ---------------------------------------------------------------- inside: cables and small parts
-    def bundle(self, points, radii, bones, strands, thick=(.012, .026), parts=0, step=.064, loose=.12, twist=2.0, size=(.03, .07)):
-        """A muscle of entwined cables through `points`. bones[i] drives the stretch from points[i] to points[i + 1];
-        around each joint the cables blend between the two bones."""
-        rng, P = self.rng, np.asarray(points, float)
+    def _path(self, points, radii, bones, step):
+        """A rounded path through points: length at each point, count, places, centres, radii, two side axes, weights."""
+        P = np.asarray(points, float)
         L = np.linalg.norm(np.diff(P, axis=0), axis=1)
         s = np.r_[0, np.cumsum(L)]
         n = max(int(s[-1] / step), 4)
@@ -403,7 +404,51 @@ class Mech:
             elif f > .7 and i < len(L) - 1:
                 other, amount = self.index[bones[i + 1]], .5 * (f - .7) / .3
             W.append([(here, 1.0)] if other == here or amount < .02 else [(here, 1 - amount), (other, amount)])
+        return s, n, t, C, R, A, B, W
 
+    def clump(self, points, radii, bones, strands=18, thick=(.13, .22), twist=2.2, over=.25, step=.035):
+        """Like bundle(), for a solid inside: a thick core with twisted cables lying in its surface. thick is relative to
+        the radius of the clump, over is the share of cables that cross over the others. fuse() turns them into one mesh."""
+        rng = self.rng
+        s, n, t, C, R, A, B, W = self._path(points, radii, bones, step)
+        self.strands.append((C, R * .74, 'Cable_Black', W, True))
+        x = t / s[-1]
+        for k in range(strands):
+            top = rng.random() < over
+            r = rng.uniform(*thick) * (.8 if top else 1)
+            ang = (k + rng.uniform(-.2, .2)) * 2 * np.pi / strands + twist * x * (-.7 if top else 1) + rng.uniform(.15, .4) * np.sin(t * rng.uniform(5, 10) + rng.uniform(0, 6))
+            rho = (.93 if top else .82) + .09 * np.sin(t * rng.uniform(8, 16) + rng.uniform(0, 6))
+            Q = C + (R * rho * np.cos(ang))[:, None] * A + (R * rho * np.sin(ang))[:, None] * B
+            self.strands.append((Q, np.maximum(R * r, .0085), rng.choice(['Cable_Black', 'Cable_Dark', 'Cable_Grey'], p=[.38, .34, .28]), W, False))
+
+    def strand(self, a, bone_a, b, bone_b, r, out=(0, 0, 0), mat='Cable_Dark'):
+        """One heavy cable between two bones that melts into the clump."""
+        t = np.linspace(0, 1, 13)
+        P = np.outer(1 - t, a) + np.outer(t, b) + (4 * t * (1 - t))[:, None] * np.asarray(out, float)
+        x = t * t * (3 - 2 * t)
+        self.strands.append((P, np.full(13, r), mat, [[(self.index[bone_a], 1 - q), (self.index[bone_b], q)] for q in x], False))
+
+    def fuse(self, voxel=.007, triangles=24000):
+        """Melt all clumps and strands into one closed mesh."""
+        from fuse import fuse
+        V, F, N, M, W = fuse(self.strands, self.bones, voxel, triangles)
+        S = self.cables
+        base = len(S.V)
+        S.V.extend(V)
+        S.W.extend(W)
+        for f, mat in zip(F, M):
+            S.F.append([base + int(i) for i in f])
+            n = N[f]
+            S.N.extend(n)
+            u, v = [(2, 1), (0, 2), (0, 1)][int(np.argmax(np.abs(n.sum(0))))]
+            S.UV.extend((V[i][u], V[i][v]) for i in f)
+            S.M.append(str(mat))
+
+    def bundle(self, points, radii, bones, strands, thick=(.012, .026), parts=0, step=.064, loose=.12, twist=2.0, size=(.03, .07)):
+        """A muscle of entwined cables through `points`. bones[i] drives the stretch from points[i] to points[i + 1];
+        around each joint the cables blend between the two bones."""
+        rng = self.rng
+        s, n, t, C, R, A, B, W = self._path(points, radii, bones, step)
         # one thick core, so no light shows through the middle
         order = {self.index[b]: k for k, b in reversed(list(enumerate(bones)))}
         flow = np.array([sum(order[b] * x for b, x in w) for w in W]) * .05  # keeps points where the weights change
@@ -507,7 +552,7 @@ class Mech:
             prism(self.parts, at, ax, width * .16, r, r, 14, 'Part_Steel', w, s * width * .34)
             if not LOW or r > .08:
                 prism(self.parts, at, ax, width * .10, r * .8, r * .62, 14, 'Cable_Dark', w, s * width * .47)
-            prism(self.parts, at, ax, width * .14, r * .3, r * .3, 4 if LOW else 6, self.colour(), w, s * width * .54)
+            prism(self.parts, at, ax, width * .14, r * .3, r * .3, 4 if LOW else 6, 'Part_Orange' if self.strands else self.colour(), w, s * width * .54)
             for j in range(0 if LOW else 6):
                 a = j * np.pi / 3
                 q = at + r * .8 * (np.cos(a) * ax[1] + np.sin(a) * ax[2])
@@ -515,6 +560,8 @@ class Mech:
 
     def rod(self, a, b, r, bone, collar=True):
         """A small hydraulic piston from a to b."""
+        if self.strands:
+            return  # a solid inside has no loose pistons
         w, ax, l = [(self.index[bone], 1.0)], basis(np.subtract(b, a)), np.linalg.norm(np.subtract(b, a))
         a = vec(*a)
         prism(self.parts, a, ax, l * .58, r, r, 8, 'Steel_Dark', w, l * .29)
@@ -640,7 +687,12 @@ class Mech:
         line engraves a thin panel line along one edge.
         folds are extra v positions for such an edge.
         slots is the number of small dark slits. Returns a Surface, for placing more details."""
-        surf = Surface(grid, outward, outline or [(0, 0, 1), (1, 0, 1)])
+        outline = outline or [(0, 0, 1), (1, 0, 1)]
+        if self.soft:
+            planes, folds, outline = 0, (), self.rounded(outline)
+            if not name.endswith('_Under'):
+                grid, outward = self.inflate(grid, outward)
+        surf = Surface(grid, outward, outline)
         big = surf.width(.5) > .27  # small plates do with a single fold line
         if planes:
             # uneven on purpose: one or two broad planes next to narrow ones
@@ -667,7 +719,7 @@ class Mech:
                 us = np.unique(np.round(np.r_[np.linspace(a, b, 15), fixed], 5))
                 path = np.array([surf.row(u, np.array([.15, .5, .85])).ravel() for u in us])
                 marks = sorted({0, len(us) - 1} | {int(np.abs(us - k).argmin()) for k in fixed})
-                us = us[sorted({x + k for x, y in zip(marks, marks[1:]) for k in keep_points(path[x:y + 1], .014)})]
+                us = us[sorted({x + k for x, y in zip(marks, marks[1:]) for k in keep_points(path[x:y + 1], (.016 if name.endswith('_Under') else .009) if self.soft else .014)})]
             for lo, hi in zip(lines, lines[1:]):
                 P = []
                 for u in us:
@@ -678,7 +730,7 @@ class Mech:
                     if hi is not None:
                         v1 = min(v1, np.interp(u, hi[:, 0], hi[:, 1]) - h)
                     v1 = max(v0, v1)
-                    P.append(surf.row(u, np.clip(surf.breaks if planes else np.unique(np.r_[np.linspace(0, 1, (min(cols, 10) if LOW else cols) + 1), folds]), v0, v1)))
+                    P.append(surf.row(u, np.clip(surf.breaks if planes else np.unique(np.r_[np.linspace(0, 1, (int(np.clip(surf.width(.5) / .042, 4, 10)) if LOW and self.soft else min(cols, 10) if LOW else cols) + 1), folds]), v0, v1)))
                 self._plate(S, np.array(P), surf.facing, w, thick, round_, mat)
         surf.cuts, surf.across = lines[1:-1], across
         if line and surf.width(.5) > .15:
@@ -692,6 +744,33 @@ class Mech:
                 if .08 < np.linalg.norm(b - a) < .7:
                     self.rod(a + (b - a) * .3, b, .02, bone)
         return surf
+
+    @staticmethod
+    def rounded(outline):
+        """The same silhouette with its corners rounded off, as few points as that takes."""
+        o = np.array(outline, float)
+        u = np.linspace(0, 1, 81)
+        P = np.stack([np.interp(u, o[:, 0], o[:, k]) for k in (1, 2)], 1)
+        far = np.vstack([np.repeat(P[:1], 12, 0), P, np.repeat(P[-1:], 12, 0)])
+        g = np.exp(-.5 * (np.arange(-12, 13) / 4.5) ** 2)
+        P = np.stack([np.convolve(far[:, k], g / g.sum(), 'valid') for k in (0, 1)], 1)
+        end = np.minimum(u, 1 - u)
+        nip = .13 * np.sqrt(np.clip(1 - end / .09, 0, 1)) * (P[:, 1] - P[:, 0])  # round the two ends as well
+        P = P + np.c_[nip, -nip]
+        return [(u[i], *P[i]) for i in keep_points(np.c_[u * 0, P], .004)]
+
+    def inflate(self, grid, outward):
+        """Blow a surface up a little, like a muscle: highest in the middle, rolling over towards all its edges."""
+        s = Surface(grid, outward, [(0, 0, 1), (1, 0, 1)])
+        size = min(s.width(.5), sum(np.linalg.norm(s.point(b, .5) - s.point(b - .1, .5)) for b in np.linspace(.1, 1, 10)))
+        size = min(size, .32)
+        G, O = [], []
+        for u in np.linspace(0, 1, 9):
+            row = [s(u, v) for v in np.linspace(0, 1, 9)]
+            up = [self.soft * size * ((1 - (2 * u - 1) ** 2) * .6 + (1 - (2 * v - 1) ** 2) * .4 - .32) for v in np.linspace(0, 1, 9)]
+            G.append([p + n * h for (p, n), h in zip(row, up)])
+            O.append([n for _, n in row])
+        return G, O
 
     def layers(self, name, bone, grid, outward, plates=(2, 2), outline=None, lap=.14, lift=.046, thick=.040, slots=0, rows=6, planes=3, under=True,
                strut=None, folds=(), mat='Armor_White', **kw):
@@ -734,7 +813,7 @@ class Mech:
             for u in np.linspace(0, 1, 9):
                 lo, hi = whole.span(u)
                 P = [whole(u, lo + (hi - lo) * b) for b in np.linspace(0, 1, 11)]
-                G.append([p - n * .012 for p, n in P])
+                G.append([p - n * (.026 if self.soft else .012) for p, n in P])
                 O.append([n for _, n in P])
             self.shell(name + '_Under', bone, G, O, outline=[(0, .16, .84), (.10, .02, .98), (.90, 0, 1), (1, .16, .84)], thick=.022, round_=.010,
                        rows=8, planes=4, line=False, mat='Armor_Navy')
@@ -749,7 +828,8 @@ class Mech:
             q[:3, :3], q[:3, 3] = b['rot'], b['at']
             old.append(q)
         M = np.array([w @ np.linalg.inv(q) for w, q in zip(world, old)])
-        for S in {id(x): x for x in self.shapes().values()}.values():
+        self.strands = [(np.array([sum(M[b] * x for b, x in w)[:3] @ np.r_[p, 1] for p, w in zip(Q, W)]), R, mat, W, core) for Q, R, mat, W, core in self.strands]
+        for S in {id(x): x for x in self.shapes().values() if x.V}.values():
             V = np.c_[np.array(S.V), np.ones(len(S.V))]
             first = np.array([w[0][0] for w in S.W])
             second = np.array([w[-1][0] for w in S.W])
@@ -837,7 +917,7 @@ class Mech:
             S.M.append(m)
         put(V)
         for n, f in enumerate(F):
-            face([base + x for x in f], [norm(sum(area[k] for k in around[x] if unit[k] @ unit[n] > .87)) for x in f], mat)
+            face([base + x for x in f], [norm(sum(area[k] for k in around[x] if unit[k] @ unit[n] > (.5 if self.soft else .87))) for x in f], mat)
         # the rim: rounded, then a wall down to the back
         out = {}
         for x, y in rim:
@@ -865,6 +945,17 @@ class Mech:
             if not LOW:
                 face([wall + q, wall + p, back + x, back + y], [-mean[x]] * 4, 'Steel_Dark')
         under = (lambda x: wall + slot[x] if x in slot else back + x) if LOW else (lambda x: back + x)
+        if LOW and self.soft:  # the back is hardly seen: half the columns will do
+            j = sorted({0, *range(0, P.shape[1] - 1, 2), P.shape[1] - 1})
+            back_faces = []
+            for i in range(P.shape[0] - 1):
+                for a, c in zip(j, j[1:]):
+                    q = [ids[i, a], ids[i, c], ids[i + 1, c], ids[i + 1, a]]
+                    q = [x for k, x in enumerate(q) if x != q[k - 1]]
+                    if len(set(q)) == len(q) >= 3:
+                        d = sum(np.cross(V[q[k]] - V[q[0]], V[q[k + 1]] - V[q[0]]) for k in range(1, len(q) - 1))
+                        back_faces.append(q if d @ sum(mean[x] for x in q) > 0 else q[::-1])
+            F = back_faces
         for f in F:
             face([under(x) for x in f[::-1]], [-mean[x] for x in f[::-1]], 'Steel_Dark')
 

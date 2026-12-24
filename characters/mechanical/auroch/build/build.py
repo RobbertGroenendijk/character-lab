@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Auroch: a broad, upright, horned guardian. Cable insides, separate white armour shells, one idle.
+"""Auroch: a broad, upright guardian. One solid clump of cables inside, separate white armour shells, one idle.
 
     python3 characters/mechanical/auroch/build/build.py          # needs numpy and scipy
     python3 characters/mechanical/auroch/build/build.py --high   # SK_Auroch_High.fbx, the same model at full detail
@@ -11,13 +11,12 @@ import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [os.path.join(HERE, *['..'] * 4, 'tools'), os.path.join(HERE, *['..'] * 4, 'tools', 'mech')]
-from kit import Mech, On, Shape, basis, box, norm, prism, vec
+from kit import Mech, On, box, vec
 from motion import bake
-from scipy.interpolate import PchipInterpolator
 
 HIGH = '--high' in sys.argv
 m = Mech('Auroch', seed=21, low=not HIGH)
-m.accent, m.dots = 'Steel_Dark', 3
+m.accent, m.dots, m.soft = 'Steel_Dark', 3, .12
 SIDES = ((1, 'L'), (-1, 'R'))
 mir = lambda pts, s: [vec(p[0] * s, p[1], p[2]) for p in pts]
 
@@ -47,35 +46,34 @@ for s, S in SIDES:
 J = m.at
 
 # ================================================================ inside
-m.bundle([(0, 1.40, 0), J('pelvis'), J('spine_01'), J('spine_02'), J('chest'), (0, 2.26, -.01), (0, 2.42, .01)], [.14, .18, .16, .19, .27, .28, .14],
-         ['pelvis', 'pelvis', 'spine_01', 'spine_02', 'chest', 'chest'], 44, (.010, .024), 70, .05, .16, 1.6, (.024, .06))
-m.bundle([(0, 2.34, .0), J('neck'), J('head'), (0, 2.68, .06)], [.13, .105, .10, .09], ['chest', 'neck', 'head'], 20, (.009, .017), 14, .035, .05, 1.2, (.02, .035))
+# All of this melts into one closed body further down: see m.fuse()
+m.clump([(0, 1.38, 0), J('pelvis'), J('spine_01'), J('spine_02'), J('chest'), (0, 2.26, -.01), (0, 2.44, .01)], [.14, .175, .155, .185, .255, .27, .15],
+        ['pelvis', 'pelvis', 'spine_01', 'spine_02', 'chest', 'chest'], 24, (.11, .18), 1.8, .35)
+m.clump([(0, 2.34, .0), J('neck'), J('head'), (0, 2.72, .05)], [.14, .115, .11, .10], ['chest', 'neck', 'head'], 14, (.14, .22), 1.4)
 for s, S in SIDES:
     at = lambda x, y, z: vec(x * s, y, z)
     sh, el, wr, tip = J('upperarm_' + S), J('lowerarm_' + S), J('hand_' + S), m.to('hand_' + S)
-    m.bundle([at(.06, 2.24, 0), J('clavicle_' + S), sh, sh * .5 + el * .5, el, el * .55 + wr * .45, wr, tip], [.15, .17, .165, .135, .10, .115, .075, .075],
-             ['chest', 'clavicle_' + S, 'upperarm_' + S, 'upperarm_' + S, 'lowerarm_' + S, 'lowerarm_' + S, 'hand_' + S], 30, (.009, .020), 46, .045, .16, 2.0, (.022, .05))
-    m.hub(el, (0, .15, 1), .085, 'lowerarm_' + S, .22)
-    m.hub(wr, (0, .2, 1), .048, 'hand_' + S, .13)
+    m.clump([at(.06, 2.24, 0), J('clavicle_' + S), sh, sh * .5 + el * .5, el, el * .55 + wr * .45, wr, tip], [.16, .18, .175, .145, .11, .125, .076, .062],
+            ['chest', 'clavicle_' + S, 'upperarm_' + S, 'upperarm_' + S, 'lowerarm_' + S, 'lowerarm_' + S, 'hand_' + S], 17, (.13, .22), 2.6)
+    m.hub(el, (0, .15, 1), .085, 'lowerarm_' + S, .25)
+    m.hub(wr, (0, .2, 1), .048, 'hand_' + S, .14)
     for f in FINGERS:
         a, b, c = ('%s_%02d_%s' % (f, i, S) for i in (1, 2, 3))
-        m.bundle([wr * .4 + J(a) * .6, J(a), J(b), J(c), m.to(c)], [.038, .029, .026, .022, .010], ['hand_' + S, a, b, c], 3, (.006, .009), 0, .03, .0, 1.0)
+        m.clump([wr * .4 + J(a) * .6, J(a), J(b), J(c), m.to(c)], [.038, .030, .027, .023, .012], ['hand_' + S, a, b, c], 5, (.34, .42), 1.0, 0, .02)
         for k in (b, c):
             m.hub(J(k), (0, .1, 1), .023, k, .058)
-    m.bundle([J('thumb_01_' + S), J('thumb_02_' + S), m.to('thumb_02_' + S)], [.032, .027, .010], ['thumb_01_' + S, 'thumb_02_' + S], 3, (.006, .009), 0, .03, .0, 1.0)
+    m.clump([J('thumb_01_' + S), J('thumb_02_' + S), m.to('thumb_02_' + S)], [.034, .029, .013], ['thumb_01_' + S, 'thumb_02_' + S], 5, (.34, .42), 1.0, 0, .02)
     hip, knee, ankle, ball = J('thigh_' + S), J('calf_' + S), J('foot_' + S), J('toe_' + S)
-    m.bundle([at(.05, 1.50, 0), hip, hip * .55 + knee * .45, knee, knee * .55 + ankle * .45, ankle, ball], [.13, .165, .145, .105, .115, .07, .06],
-             ['pelvis', 'thigh_' + S, 'thigh_' + S, 'calf_' + S, 'calf_' + S, 'foot_' + S], 32, (.010, .022), 46, .05, .14, 2.0, (.024, .055))
-    m.hub(knee, (1, 0, 0), .095, 'calf_' + S, .25)
+    m.clump([at(.05, 1.50, 0), hip, hip * .55 + knee * .45, knee, knee * .55 + ankle * .45, ankle, ball], [.14, .175, .155, .115, .125, .078, .060],
+            ['pelvis', 'thigh_' + S, 'thigh_' + S, 'calf_' + S, 'calf_' + S, 'foot_' + S], 18, (.12, .21), 2.4)
+    m.hub(knee, (1, 0, 0), .095, 'calf_' + S, .27)
     m.hub(ankle, (1, 0, 0), .065, 'foot_' + S, .19)
-    for q in (-1, 1):
-        m.rod(knee + at(.075 * q, -.08, -.09), ankle + at(.055 * q, .10, -.07), .018, 'calf_' + S)
-        m.rod(sh * .7 + el * .3 + at(.02, 0, .075 * q), sh * .12 + el * .88 + at(0, 0, .07 * q), .015, 'upperarm_' + S)
-    # corrugated hoses where the armour is open
-    for a, ba, b, bb, r, out, n in ((at(.30, 2.10, .13), 'chest', at(.15, 1.62, .14), 'pelvis', .024, at(.05, 0, .04), 16), (at(.33, 2.06, .06), 'chest', at(.20, 1.60, .10), 'pelvis', .020, at(.06, 0, .03), 16),
-                                    (at(.24, 2.28, -.20), 'chest', at(.64, 2.08, -.13), 'upperarm_' + S, .024, at(.0, 0, -.06), 12), (at(.11, 2.40, .10), 'chest', at(.075, 2.60, .11), 'head', .016, at(.03, 0, .02), 10),
-                                    (at(.10, 2.40, -.10), 'chest', at(.07, 2.62, -.05), 'head', .020, at(.03, 0, -.05), 10), (at(.13, 1.46, .13), 'pelvis', at(.20, 1.16, .13), 'thigh_' + S, .020, at(-.03, 0, .05), 12)):
-        m.hose(a, ba, b, bb, .0, r, out, 'Cable_Dark', ribs=n)
+    # heavier cables where the armour is open
+    for a, ba, b, bb, r, out in ((at(.27, 2.12, .11), 'chest', at(.13, 1.60, .11), 'pelvis', .030, at(.01, 0, .03)), (at(.29, 2.06, .03), 'chest', at(.17, 1.58, .06), 'pelvis', .026, at(.02, 0, .02)),
+                                 (at(.20, 2.26, -.18), 'chest', at(.64, 2.08, -.13), 'upperarm_' + S, .028, at(0, 0, -.03)), (at(.20, 2.22, .14), 'chest', at(.63, 2.06, .06), 'upperarm_' + S, .026, at(0, 0, .03)),
+                                 (at(.10, 2.38, .09), 'chest', at(.065, 2.64, .11), 'head', .020, at(.01, 0, .01)), (at(.10, 2.38, -.08), 'chest', at(.065, 2.66, -.04), 'head', .022, at(.02, 0, -.03)),
+                                 (at(.10, 1.48, .12), 'pelvis', at(.21, 1.14, .13), 'thigh_' + S, .026, at(-.01, 0, .03))):
+        m.strand(a, ba, b, bb, r, out)
 
 # ================================================================ outside
 SHIELD = [(0, .24, .76), (.14, .04, .96), (.62, 0, 1), (.88, .20, .80), (1, .40, .60)]
@@ -89,7 +87,7 @@ DK = dict(style='shell', thick=.016, round_=.007, mat='Armor_Navy', line=False)
 SM = dict(style='shell', thick=.010, round_=.0045, planes=3, line=False)
 
 # ---------------------------------------------------------------- torso, front: a stack that narrows down to a point
-q = m.leaf('Sternum_1', 'chest', [vec(0, 2.38, .235), vec(0, 2.24, .345), vec(0, 2.06, .365), vec(0, 1.90, .300)], (0, .1, 1), [.13, .205, .180, .085], fold=.42, outline=SHIELD, slots=2, planes=0, cols=12, **SH)
+q = m.leaf('Sternum_1', 'chest', [vec(0, 2.38, .235), vec(0, 2.24, .345), vec(0, 2.06, .365), vec(0, 1.90, .300)], (0, .1, 1), [.13, .205, .180, .085], fold=.42, outline=SHIELD, slots=2, line=False, cols=12, **SH)
 for v in (-1, 1):
     q.trace([(.10, .5 + .20 * v), (.34, .5 + .26 * v), (.52, .5 + .15 * v), (.90, .5 + .10 * v)])
 q.vent(.80, .5, .075, .030, 90, 'Steel_Dark')
@@ -109,7 +107,7 @@ for s, S in SIDES:
     M = lambda *pts: mir(pts, s)
     F = lambda *fs: mir(fs, s)
     # chest and trunk
-    q = m.leaf('Pec_' + S, 'chest', M((.085, 2.41, .190), (.27, 2.34, .275), (.475, 2.20, .215)), F((.1, .5, 1), (.3, .3, 1), (.7, .1, .8)), [.125, .185, .150], fold=.55, outline=SLANT, slots=3, **SH)
+    q = m.leaf('Pec_' + S, 'chest', M((.080, 2.40, .215), (.27, 2.35, .275), (.510, 2.28, .200)), F((.1, .45, 1), (.25, .35, 1), (.6, .3, .8)), [.150, .175, .115], fold=.38, outline=SLANT, slots=3, **SH)
     m.leaf('Pec_Low_' + S, 'chest', M((.26, 2.18, .255), (.355, 2.05, .245), (.350, 1.87, .190)), (.55 * s, -.05, 1), [.100, .130, .062], fold=.55, outline=WEDGE, slots=2, **SH)
     m.leaf('Yoke_' + S, 'chest', M((.105, 2.60, -.05), (.26, 2.545, -.05), (.49, 2.45, -.05)), F((.3, 1, .1), (.3, 1, .1), (.4, 1, .1)), [.115, .185, .165], fold=.55, outline=BLOCK, slots=2, **SH)
     m.leaf('Lat_' + S, 'spine_02', M((.400, 2.14, -.02), (.390, 1.97, -.01), (.290, 1.78, .01)), (1 * s, 0, -.1), [.135, .145, .085], fold=.45, outline=SLANT, slots=2, **SH)
@@ -123,7 +121,7 @@ for s, S in SIDES:
     sh, el, wr = J('upperarm_' + S), J('lowerarm_' + S), J('hand_' + S)
     q = m.leaf('Shoulder_' + S, 'clavicle_' + S, M((.33, 2.52, -.02), (.55, 2.675, -.03), (.82, 2.600, -.04), (1.000, 2.36, -.05), (1.030, 2.02, -.055)), F((-.3, 1, 0), (0, 1, 0), (.7, .8, 0), (1, .25, 0), (1, 0, 0)),
                [.20, .315, .365, .345, .245], fold=.78, outline=BLOCK, plates=(3, 1), slots=8, strut=sh, **dict(LY, thick=.040, lift=.042, round_=.018))
-    m.port(q[0], .40, .50, .060)
+    m.port(q[0], .62, .50, .046)
     q[1].vent(.55, .28, .13, .032, 0, 'Steel_Dark')
     for i, (z, dy) in enumerate(((.205, .03), (.075, -.03), (-.070, -.035), (-.215, .02))):  # torn-looking lower edge
         m.leaf('Shoulder_Flap_%d_%s' % (i + 1, S), 'clavicle_' + S, M((.995, 2.14 + dy, z - .05), (1.030, 1.99 + dy, z - .05), (1.010, 1.80 + dy, z - .055)), (1 * s, -.05, (z + .01) * 1.8), [.068, .084, .048], fold=.4, outline=POINT, slots=0, line=False, planes=0, cols=6, **SH)
@@ -171,31 +169,25 @@ for s, S in SIDES:
         m.leaf('Foot_Side%s_%s' % ('AB'[q > 0], S), 'foot_' + S, M((.430 + .118 * q, .205, -.075), (.440 + .132 * q, .125, .060), (.455 + .138 * q, .085, .195)), (1 * s * q, .15, 0), [.060, .070, .045], fold=.35, outline=WEDGE, slots=0, line=False, **SH)
     m.leaf('Heel_' + S, 'foot_' + S, M((.420, .270, -.150), (.424, .150, -.205), (.430, .045, -.185)), (0, .1, -1), [.085, .115, .108], fold=.7, outline=BLOCK, slots=1, **SH)
 
-# ---------------------------------------------------------------- head
+# ---------------------------------------------------------------- head: a smooth hood swept back over a closed dark face
 HD = dict(style='shell', thick=.022, round_=.010, planes=0)
-q = m.leaf('Helmet', 'head', [vec(0, 2.700, .262), vec(0, 2.810, .225), vec(0, 2.890, .070), vec(0, 2.840, -.090), vec(0, 2.660, -.150)], [(0, .35, 1), (0, .8, .8), (0, 1, 0), (0, .7, -.8), (0, .1, -1)],
-           [.085, .150, .172, .158, .105], fold=.80, outline=[(0, .42, .58), (.16, .10, .90), (.45, 0, 1), (.85, .02, .98), (1, .20, .80)], slots=3, rows=12, cols=12, **HD)
+m.soft = .06
+q = m.leaf('Hood', 'head', [vec(0, 2.765, .285), vec(0, 2.880, .205), vec(0, 2.935, .020), vec(0, 2.885, -.165), vec(0, 2.770, -.325)], [(0, .6, 1), (0, 1, .7), (0, 1, 0), (0, 1, -.6), (0, .8, -1)],
+           [.185, .200, .205, .175, .085], fold=.80, outline=[(0, .06, .94), (.10, .01, .99), (.5, 0, 1), (.85, .06, .94), (1, .30, .70)], slots=2, line=False, rows=12, cols=12, **HD)
 for v in (-1, 1):
-    q.trace([(.10, .5 + .10 * v), (.30, .5 + .17 * v), (.52, .5 + .13 * v), (.92, .5 + .22 * v)])
-m.leaf('Helmet_Crest', 'head', [vec(0, 2.690, .290), vec(0, 2.800, .252), vec(0, 2.890, .125)], [(0, .35, 1), (0, .7, .8), (0, 1, .3)], [.030, .060, .045], fold=.55, outline=SHIELD, slots=0, line=False, cols=6, **HD)
-q = m.leaf('Visor', 'head', [vec(0, 2.735, .215), vec(0, 2.665, .240), vec(0, 2.585, .228)], (0, .05, 1), [.150, .152, .110], fold=.75, outline=[(0, 0, 1), (.5, 0, 1), (1, .20, .80)], line=False, cols=10, rows=6, mat='Armor_Navy', **HD)
-q.trace([(.30, .07), (.62, .34), (.70, .5), (.62, .66), (.30, .93)], .010, 'Glow_Blue')
-m.leaf('Chin', 'head', [vec(0, 2.590, .245), vec(0, 2.500, .252), vec(0, 2.425, .205)], (0, -.15, 1), [.050, .072, .040], fold=.6, outline=SHIELD, slots=0, line=False, cols=8, **HD)
+    q.trace([(.06, .5 + .13 * v), (.30, .5 + .19 * v), (.60, .5 + .17 * v), (.94, .5 + .08 * v)])
+q = m.leaf('Hood_Keel', 'head', [vec(0, 2.795, .305), vec(0, 2.915, .220), vec(0, 2.975, .022), vec(0, 2.925, -.180), vec(0, 2.800, -.365)], [(0, .6, 1), (0, 1, .7), (0, 1, 0), (0, 1, -.6), (0, .8, -1)],
+           [.030, .052, .060, .048, .020], fold=.6, outline=[(0, .30, .70), (.2, .05, .95), (.6, 0, 1), (1, .25, .75)], slots=0, line=False, cols=6, **HD)
+q.vent(.26, .5, .085, .024, 0, 'Steel_Dark')
+q = m.leaf('Face', 'head', [vec(0, 2.800, .205), vec(0, 2.700, .262), vec(0, 2.590, .262), vec(0, 2.470, .200)], [(0, .3, 1), (0, .05, 1), (0, -.1, 1), (0, -.4, 1)], [.140, .160, .138, .080], fold=.80,
+           outline=[(0, .06, .94), (.4, 0, 1), (1, .16, .84)], slots=0, line=False, rows=8, mat='Armor_Navy', **HD)
+q.trace([(.44, .10), (.36, .26), (.34, .5), (.36, .74), (.44, .90)], .013, 'Glow_Blue')
+m.leaf('Nape', 'head', [vec(0, 2.810, -.262), vec(0, 2.690, -.245), vec(0, 2.550, -.180)], (0, -.1, -1), [.120, .135, .090], fold=.7, outline=BLOCK, slots=1, cols=8, **HD)
+m.leaf('Jaw', 'head', [vec(0, 2.600, .285), vec(0, 2.510, .285), vec(0, 2.425, .215)], [(0, .1, 1), (0, -.2, 1), (0, -.6, 1)], [.055, .088, .058], fold=.75, outline=SHIELD, slots=0, line=False, cols=8, **HD)
 for s, S in SIDES:
-    m.leaf('Cheek_' + S, 'head', mir([(.158, 2.730, .040), (.158, 2.630, .100), (.118, 2.520, .165), (.055, 2.440, .205)], s), mir([(1, 0, .15), (1, 0, .35), (.8, -.2, .8), (.5, -.4, 1)], s), [.080, .082, .062, .035], fold=.45, outline=SLANT, slots=1, cols=8, **HD)
-    m.leaf('Ear_' + S, 'head', mir([(.165, 2.760, -.055), (.170, 2.660, -.060), (.140, 2.560, -.045)], s), (1 * s, 0, -.2), [.062, .070, .045], fold=.5, outline=BLOCK, slots=0, line=False, cols=6, **HD)
-    # horns: they grow out of the temples, dip a little, then sweep up and in
-    P = np.array(mir([(.090, 2.770, .035), (.200, 2.738, .030), (.325, 2.765, .050), (.425, 2.890, .090), (.440, 3.070, .135), (.365, 3.245, .170)], s))
-    n = 14 if not HIGH else 28
-    u = np.linspace(0, 5, n)
-    R = PchipInterpolator(np.arange(6), [.070, .088, .090, .070, .041, .003])(u)
-    C = PchipInterpolator(np.arange(6), P, axis=0)(u)
-    H, w = m.armor.setdefault('Horn_' + S, Shape()), [(m.index['head'], 1.0)]
-    H.tube(C, R, 'Armor_White', [w] * n, 10 if not HIGH else 18)
-    for k in (5, 7):  # growth rings
-        prism(H, C[k * (n // 14)], basis(C[k * (n // 14) + 1] - C[k * (n // 14) - 1]), .007, R[k * (n // 14)] * 1.03, R[k * (n // 14)] * 1.03, 24, 'Line', w)
-    # a raised plate where the horn leaves the helmet
-    m.leaf('Horn_Base_' + S, 'head', mir([(.120, 2.835, .125), (.190, 2.800, .125), (.255, 2.750, .130)], s), (.35 * s, .7, 1), [.036, .050, .028], fold=.5, outline=SHIELD, slots=0, line=False, cols=6, **HD)
+    m.leaf('Cheek_' + S, 'head', mir([(.178, 2.790, -.060), (.200, 2.700, .020), (.178, 2.600, .105), (.100, 2.485, .215)], s), mir([(1, .2, -.1), (1, 0, .15), (1, -.2, .5), (.7, -.4, 1)], s),
+               [.085, .100, .078, .038], fold=.45, outline=SLANT, slots=0, cols=8, **HD)
+    m.leaf('Ear_' + S, 'head', mir([(.180, 2.735, -.080), (.158, 2.735, -.190), (.095, 2.750, -.275)], s), mir([(1, 0, -.1), (1, 0, -.5), (.6, .1, -1)], s), [.080, .092, .062], fold=.4, outline=WEDGE, slots=0, line=False, cols=6, **HD)
 
 
 # ================================================================ neutral pose: a slight forward hunch, head level, arms hanging
@@ -217,6 +209,7 @@ for i, b in enumerate(m.bones):
         q[:3, :3] = turn(q[:3, 0], rest[i][:3, 0] + vec(.07 if n[-1] == 'L' else -.07, 0, .06 if n[:-2] == 'lowerarm' else 0)) @ q[:3, :3]
     world.append(q)
 m.repose(world)
+m.fuse(.005 if HIGH else .006, 90000 if HIGH else 36000)
 
 # flat soles: whatever dips under the floor is pressed up, so toe plates and foot cables rest on it
 for S in {id(x): x for x in m.shapes().values()}.values():

@@ -72,6 +72,7 @@ The normal build is light enough for games (Harrow: under 100,000 triangles). Ad
 detail, written next to it as `SK_<Name>_High.fbx` and kept out of Git.
 
 - `tools/mech/kit.py` has the building blocks: cable bundles, small parts, hoses, curved shells, flat sheets, fins
+- `tools/mech/fuse.py` melts a character's cables into one solid mesh (used by Auroch)
 - `tools/mech/motion.py` bakes a looping animation and keeps the feet planted
 - `tools/fbx_writer.py` writes the FBX (centimetres, Y up, +Z forward)
 

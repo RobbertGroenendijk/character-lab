@@ -51,6 +51,7 @@ scene.add(key, key.target, floor);
 // ---------------------------------------------------------------- state
 let model = null;      // { group, meshes, bones, clips, mixer, action, size, overlay }
 let view = 'shaded';
+let selected = null;   // the highlighted bone
 let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
 let request = 0;
 const clock = new THREE.Clock();
@@ -94,6 +95,7 @@ async function show(row, url) {
   scene.add(group);
 
   const clips = group.animations.filter((c) => c.duration > 0.01);
+  selected = null;
   model = { group, meshes, bones, clips, mixer: new THREE.AnimationMixer(group), action: null, overlay: overlayFor(bones) };
   scene.add(model.overlay.group);
   group.updateMatrixWorld(true);
@@ -107,7 +109,7 @@ async function show(row, url) {
     `${Math.round(tris).toLocaleString('en')} triangles, ${bones.length} bones`;
   document.title = `${row.Title} in the character viewer`;
 
-  fillBones();
+  fillLabels();
   fillClips(row.DefaultClip);
   setView(view);
   say('');
@@ -175,24 +177,132 @@ function overlayFor(bones) {
   const round = { ...flat, map: disc, alphaTest: 0.3, sizeAttenuation: false };
   const lines = new THREE.LineSegments(attr(pairs.length * 2), new THREE.LineBasicMaterial(flat));
   const dots = new THREE.Points(attr(bones.length), new THREE.PointsMaterial({ ...round, size: 10 * renderer.getPixelRatio() }));
-  const picked = new THREE.Points(attr(1), new THREE.PointsMaterial({ ...round, size: 20 * renderer.getPixelRatio() }));
+  const accent = css('--accent');
+  const picked = new THREE.Points(attr(1), new THREE.PointsMaterial({ ...round, color: accent, size: 18 * renderer.getPixelRatio() }));
+  // The highlighted bone is drawn as a solid shape towards each of its children.
+  const most = Math.max(0, ...bones.map((b) => b.children.filter((c) => c.isBone).length));
+  const shapes = new THREE.InstancedMesh(boneShape(), new THREE.MeshBasicMaterial({ ...flat, color: accent, opacity: 0.9 }), Math.max(most, 1));
   const group = new THREE.Group();
-  group.add(lines, dots, picked);
-  for (const o of group.children) { o.renderOrder = 10; o.frustumCulled = false; }
-  return { group, lines, dots, picked, pairs };
+  group.add(lines, shapes, dots, picked);
+  group.children.forEach((o, i) => { o.renderOrder = 10 + i; o.frustumCulled = false; });
+  return { group, lines, dots, picked, shapes, pairs };
 }
 
-const p = new THREE.Vector3();
+// A four-sided spike from y = 0 to y = 1, widest near its start.
+function boneShape() {
+  const w = 0.07, y = 0.14;
+  const ring = [[w, y, 0], [0, y, w], [-w, y, 0], [0, y, -w]];
+  const points = ring.flatMap((a, i) => { const b = ring[(i + 1) % 4]; return [0, 0, 0, ...a, ...b, 0, 1, 0, ...b, ...a]; });
+  return new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(points, 3));
+}
+
+const p = new THREE.Vector3(), q = new THREE.Vector3();
+const UP = new THREE.Vector3(0, 1, 0), turn = new THREE.Quaternion(), size = new THREE.Vector3(), place = new THREE.Matrix4();
 function updateOverlay() {
-  const { group, lines, dots, picked, pairs } = model.overlay;
+  const { group, lines, dots, picked, shapes, pairs } = model.overlay;
   if (!group.visible) return;
   const put = (o, i, bone) => { p.setFromMatrixPosition(bone.matrixWorld); o.geometry.attributes.position.setXYZ(i, p.x, p.y, p.z); };
   pairs.forEach(([a, b], i) => { put(lines, i * 2, a); put(lines, i * 2 + 1, b); });
   model.bones.forEach((b, i) => put(dots, i, b));
-  const bone = model.bones[$('bone').value];
-  picked.visible = !!bone;
-  if (bone) put(picked, 0, bone);
-  for (const o of group.children) o.geometry.attributes.position.needsUpdate = true;
+  picked.visible = !!selected;
+  if (selected) put(picked, 0, selected);
+  for (const o of [lines, dots, picked]) o.geometry.attributes.position.needsUpdate = true;
+
+  shapes.count = 0;
+  if (selected && view === 'bones') {
+    p.setFromMatrixPosition(selected.matrixWorld);
+    for (const child of selected.children) {
+      if (!child.isBone) continue;
+      q.setFromMatrixPosition(child.matrixWorld).sub(p);
+      const length = q.length();
+      if (length < 1e-6) continue;
+      turn.setFromUnitVectors(UP, q.divideScalar(length));
+      shapes.setMatrixAt(shapes.count++, place.compose(p, turn, size.setScalar(length)));
+    }
+    shapes.instanceMatrix.needsUpdate = true;
+  }
+}
+
+// ---------------------------------------------------------------- bone names
+// Each name sits beside its joint. When names would overlap, one moves to a row
+// above or below, or further out, and gets a line back to its joint. It returns once there
+// is room again. A name with no free spot hides until you zoom in.
+const ROW = 22, GAP = 12;
+const SPOTS = [[0, 0], [1, 0], [-1, 0], [0, 60], [1, 60], [-1, 60], [0, 110], [2, 0], [-2, 0], [2, 60], [-2, 60], [3, 60], [-3, 60]]
+  .map(([row, out]) => ({ row, out }));
+let labels = [];
+
+function fillLabels() {
+  labels = model.bones.map((bone) => {
+    const el = document.createElement('button');
+    el.textContent = bone.name;
+    el.onclick = () => select(selected === bone ? null : bone);
+    return { bone, el, side: 0, spot: SPOTS[0], wait: 0, dx: 0, dy: 0, shown: false };
+  });
+  $('labels').replaceChildren(...labels.map((l) => l.el));
+}
+
+function updateLabels() {
+  const on = !!model?.overlay.group.visible;
+  $('labels').hidden = !on;
+  $('leads').toggleAttribute('hidden', !on);
+  if (!on) return;
+  // Sizes can only be read while the names are on the page.
+  if (labels.length && !labels[0].width) for (const l of labels) l.width = l.el.offsetWidth;
+  const top = document.querySelector('header').getBoundingClientRect().bottom;
+  const bottom = $('controls').getBoundingClientRect().top;
+  p.copy(model.mid).project(camera);
+  const middle = (p.x + 1) / 2 * innerWidth;
+  const taken = [];
+  let leads = '';
+  // The highlighted bone picks its place first.
+  const order = selected ? [...labels].sort((a, b) => (b.bone === selected) - (a.bone === selected)) : labels;
+  for (const l of order) {
+    p.setFromMatrixPosition(l.bone.matrixWorld).project(camera);
+    const x = (p.x + 1) / 2 * innerWidth, y = (1 - p.y) / 2 * innerHeight;
+    const wasShown = l.shown;
+    l.shown = false;
+    if (p.z < 1 && x > 0 && x < innerWidth && (view === 'bones' || l.bone === selected)) {
+      const outward = x < middle - 6 ? -1 : 1;
+      const box = (side, spot) => {
+        const left = side > 0 ? x + GAP + spot.out : x - GAP - spot.out - l.width, up = y + spot.row * ROW - ROW / 2;
+        return { left, up, right: left + l.width, down: up + ROW, side, spot };
+      };
+      const free = (b) => b.left > 2 && b.right < innerWidth - 2 && b.up > top && b.down < bottom &&
+        !taken.some((t) => b.left < t.right + 3 && b.right + 3 > t.left && b.up < t.down && b.down > t.up);
+      // Keep last frame's spot while it is free, so names do not jump about during an animation.
+      let b = wasShown && l.side === outward ? box(l.side, l.spot) : null;
+      if (b && l.spot !== SPOTS[0]) {
+        const home = box(outward, SPOTS[0]);
+        l.wait = free(home) ? l.wait + 1 : 0;
+        if (l.wait > 20) b = home;
+      }
+      if (!b || !free(b)) {
+        b = null;
+        for (const side of [outward, -outward]) for (const spot of SPOTS) if (!b) { const c = box(side, spot); if (free(c)) b = c; }
+      }
+      if (b) {
+        taken.push(b);
+        const dx = b.left - x, dy = b.up - y, ease = wasShown ? 0.25 : 1;
+        l.dx += (dx - l.dx) * ease;
+        l.dy += (dy - l.dy) * ease;
+        if (b.spot !== l.spot) l.wait = 0;
+        Object.assign(l, { shown: true, side: b.side, spot: b.spot });
+        l.el.style.transform = `translate(${(x + l.dx).toFixed(1)}px, ${(y + l.dy).toFixed(1)}px)`;
+        l.rect = { left: x + l.dx, up: y + l.dy, right: x + l.dx + l.width, down: y + l.dy + ROW };
+        const near = l.dx + l.width / 2 > 0 ? x + l.dx : x + l.dx + l.width;
+        if (l.spot !== SPOTS[0]) leads += `M${x.toFixed(1)} ${y.toFixed(1)}L${near.toFixed(1)} ${(y + l.dy + ROW / 2).toFixed(1)}`;
+      }
+    }
+    if (l.shown !== wasShown) l.el.classList.toggle('shown', l.shown);
+  }
+  $('leads').firstElementChild.setAttribute('d', leads);
+}
+
+function select(bone) {
+  selected = bone;
+  for (const l of labels) l.el.setAttribute('aria-pressed', l.bone === bone);
+  setView(view);
 }
 
 // ---------------------------------------------------------------- views
@@ -207,13 +317,13 @@ function setView(next) {
   const ink = css('--ink');
   wire.color.set(ink);
   // The all-bones weight view is pale, so its joints are drawn dark.
-  const joints = view === 'weights' && !$('bone').value ? css('--paper') : ink;
-  for (const o of model.overlay.group.children) o.material.color.set(joints);
   const { lines, dots, group } = model.overlay;
+  lines.material.color.set(ink);
+  dots.material.color.set(view === 'weights' && !selected ? css('--paper') : ink);
   group.visible = view === 'bones' || view === 'weights';
   lines.visible = view === 'bones';
   dots.material.opacity = view === 'weights' ? 0.75 : 1;
-  $('boneRow').hidden = !group.visible;
+  $('hint').hidden = view !== 'weights' || !!selected;
   for (const mesh of model.meshes) {
     const g = mesh.geometry;
     if (view === 'weights') g.setAttribute('color', weightColors(mesh));
@@ -231,7 +341,7 @@ function setView(next) {
 const RAMP = ['#27348b', '#1f9fb4', '#7ccf5a', '#ffd23f', '#e5322d'].map((c) => new THREE.Color(c));
 function weightColors(mesh) {
   const { skinIndex, skinWeight, position } = mesh.geometry.attributes;
-  const chosen = model.bones[$('bone').value];
+  const chosen = selected;
   const at = mesh.skeleton.bones.indexOf(chosen);
   const own = mesh.skeleton.bones.map((_, i) => new THREE.Color().setHSL((i * 0.618) % 1, 0.7, i % 2 ? 0.45 : 0.65));
   const out = new Float32Array(position.count * 3);
@@ -254,23 +364,20 @@ function weightColors(mesh) {
   return new THREE.BufferAttribute(out, 3);
 }
 
-function fillBones() {
-  $('bone').replaceChildren(new Option('All bones', ''), ...model.bones.map((b, i) => new Option(b.name, i)));
-}
-
-// Tap a joint to pick it.
+// Tap a name or a joint to highlight its bone, tap it again or tap elsewhere to clear.
+// Names let the pointer through, so dragging across them still turns the character.
 let down = null;
 renderer.domElement.addEventListener('pointerdown', (e) => { down = e.isPrimary ? [e.clientX, e.clientY] : null; });
 renderer.domElement.addEventListener('pointerup', (e) => {
   if (!model?.overlay.group.visible || !down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;
-  let best = '', near = 26;
-  model.bones.forEach((b, i) => {
+  const hit = labels.find((l) => l.shown && e.clientX > l.rect.left - 4 && e.clientX < l.rect.right + 4 && e.clientY > l.rect.up && e.clientY < l.rect.down);
+  let best = hit?.bone ?? null, near = 26;
+  if (!hit) for (const b of model.bones) {
     p.setFromMatrixPosition(b.matrixWorld).project(camera);
     const d = Math.hypot((p.x + 1) / 2 * innerWidth - e.clientX, (1 - p.y) / 2 * innerHeight - e.clientY);
-    if (d < near) { near = d; best = String(i); }
-  });
-  $('bone').value = best;
-  setView(view);
+    if (d < near) { near = d; best = b; }
+  }
+  select(best === selected ? null : best);
 });
 
 // ---------------------------------------------------------------- animation
@@ -314,7 +421,6 @@ $('time').oninput = (e) => {
   model.action.time = e.target.value * model.action.getClip().duration * 0.9999;
   model.mixer.update(0);
 };
-$('bone').onchange = () => setView(view);
 $('views').onclick = (e) => { if (e.target.dataset.view) setView(e.target.dataset.view); };
 
 // ---------------------------------------------------------------- characters
@@ -359,6 +465,7 @@ renderer.setAnimationLoop(() => {
     if (model.action && playing) $('time').value = model.action.time / model.action.getClip().duration;
     model.group.updateMatrixWorld(true);
     updateOverlay();
+    updateLabels();
   }
   renderer.render(scene, camera);
 });

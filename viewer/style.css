@@ -1,6 +1,7 @@
-/* Neutral greys only, so nothing on the page tints how a model reads.
+/* Neutral greys, so nothing on the page tints how a model reads. The accent only marks
+   the highlighted bone.
    viewer.js takes the 3D background and overlay colours from here too. */
-:root { color-scheme: dark; --paper: #2E2E2E; --ink: #E4E4E4; --gap: 16px; }
+:root { color-scheme: dark; --paper: #2E2E2E; --ink: #E4E4E4; --accent: #FF9A1F; --gap: 16px; }
 * { box-sizing: border-box; margin: 0; }
 [hidden] { display: none !important; }
 html, body { height: 100%; overflow: hidden; }
@@ -9,6 +10,14 @@ body {
   font: 500 16px/1.35 system-ui, sans-serif;
 }
 #stage { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; }
+#leads, #labels { position: fixed; inset: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; }
+#leads path { stroke: var(--ink); stroke-opacity: .7; fill: none; }
+#labels button {
+  position: absolute; left: 0; top: 0; min-height: 0; height: 22px; padding: 0 6px; border-radius: 4px;
+  font-size: 13px; line-height: 22px; background: rgb(24 24 24 / .78); pointer-events: none; visibility: hidden;
+}
+#labels button.shown { visibility: visible; }
+#labels button[aria-pressed="true"] { background: var(--accent); color: #1A1A1A; }
 header, #cast, #message, #controls { position: fixed; left: 0; right: 0; padding-inline: max(var(--gap), env(safe-area-inset-left)); pointer-events: none; }
 header { top: max(var(--gap), env(safe-area-inset-top)); display: flex; justify-content: space-between; align-items: flex-start; gap: var(--gap); }
 h1 { font-size: 28px; line-height: 1.15; font-weight: 650; letter-spacing: -.01em; overflow-wrap: anywhere; }
@@ -31,13 +40,12 @@ button[aria-pressed="true"], #play { background: var(--ink); color: var(--paper)
 #views::-webkit-scrollbar, #clips::-webkit-scrollbar { display: none; }
 #views button { padding: 0 11px; }
 #controls > *, #motion { min-width: 0; }
-#boneRow { pointer-events: auto; }
-#boneRow select { box-shadow: inset 0 0 0 2px var(--ink); max-width: 60vw; }
+#hint { font-size: 14px; }
 #transport { display: flex; align-items: center; gap: 12px; margin-top: 8px; pointer-events: auto; }
 #play { min-width: 82px; }
 #time { flex: 1; min-width: 0; height: 44px; accent-color: var(--ink); }
 @media (min-width: 900px) {
   :root { --gap: 32px; }
   #controls { grid-template-columns: auto minmax(0, 620px); justify-content: space-between; align-items: end; }
-  #boneRow { grid-column: 1 / -1; }
+  #hint { grid-column: 1 / -1; }
 }

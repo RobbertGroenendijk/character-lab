@@ -14,11 +14,13 @@ vec = lambda *a: np.array(a, float)
 
 MATERIALS = {
     # armour
-    'Armor_White': dict(color=(.67, .68, .70), shininess=24, specular=.3),
+    'Armor_White': dict(color=(.68, .675, .665), shininess=28, specular=.3),
+    'Armor_Navy': dict(color=(.018, .024, .042), shininess=48, specular=.5),
+    'Line': dict(color=(.13, .115, .105), shininess=8, specular=.1),
+    'Accent_Orange': dict(color=(.90, .24, .02), shininess=20, specular=.2, emissive=(.30, .07, .0)),
     'Armor_Dark': dict(color=(.075, .082, .098), shininess=26, specular=.4),
     'Mark_Black': dict(color=(.010, .010, .012), shininess=8, specular=.1),
-    'Accent_Red': dict(color=(.62, .035, .015), shininess=20, specular=.2),
-    'Armor_Shade': dict(color=(.49, .50, .525), shininess=24, specular=.3),
+    'Armor_Shade': dict(color=(.55, .545, .535), shininess=24, specular=.3),
     'Armor_Grey': dict(color=(.33, .34, .355), shininess=36, specular=.35),
     'Steel_Dark': dict(color=(.035, .038, .043), shininess=45, specular=.5),
     # cables
@@ -201,7 +203,7 @@ class Surface:
         return lo + room / w < v < hi - room / w and all(abs(np.interp(u, c[:, 0], c[:, 1]) - v) * w > room for c in self.cuts) \
             and all(abs(c - u) * a > room for c in self.across)
 
-    def draw(self, u, v, shapes, mat='Mark_Black', turn=0.0):
+    def draw(self, u, v, shapes, mat='Mark_Black', turn=0.0, up=.0035):
         """Paint flat shapes at (u, v). Their points are in metres: x along the part, y across it."""
         a, b = self.tangents(u, v)
         la, lb, c, s = np.linalg.norm(a), np.linalg.norm(b), np.cos(np.radians(turn)), np.sin(np.radians(turn))
@@ -210,7 +212,7 @@ class Surface:
             for x, y in P:
                 x, y = x * c - y * s, (x * s + y * c) * self.sign
                 p, n = self(u + x / la, v + y / lb)
-                V.append(p + n * .0035)
+                V.append(p + n * up)
             self.shape.flat(V, [list(range(len(V)))], mat, self.w)
             f = self.shape.F[-1]
             if np.dot(self.shape.N[-1], self(u, v)[1]) < 0:
@@ -225,6 +227,56 @@ class Surface:
         xs = np.linspace(-l, l, n + 1)
         lean = lambda x, side: x + (h if side else -h) * .9
         self.draw(u, v, [[(lean(p, 0), y - h), (lean(q, 0), y - h), (lean(q, 1), y + h), (lean(p, 1), y + h)] for p, q in zip(xs, xs[1:])], mat, turn)
+
+    def vent(self, u, v, length, width, turn, core='Accent_Orange', limit=None):
+        """A small recessed opening with cut corners and a bar inside."""
+        l, h, c = length / 2, width / 2, width * .32
+        ring = lambda l, h, c: [(-l + c, -h), (l - c, -h), (l, -h + c), (l, h - c), (l - c, h), (-l + c, h), (-l, h - c), (-l, -h + c)]
+        self.taken.append((self.point(u, v), l))
+        a, b = self.tangents(u, v)
+        p, n = self(u, v)
+        s, t = np.sin(np.radians(turn)), np.cos(np.radians(turn))
+        x = norm(norm(a) * t + np.cross(n, norm(a)) * s)
+        y = np.cross(n, x)
+        # It is flat, so it has to clear the highest point of the curved plate beneath it.
+        la, lb = np.linalg.norm(a), np.linalg.norm(b)
+        rise = 0
+        for i, j in ring(l + .006, h + .006, c):
+            d = x * i + y * j
+            rise = max(rise, (self.point(u + d @ a / la ** 2, v + d @ b / lb ** 2) - p) @ n)
+        if limit is not None and rise > limit:
+            return False
+        for k, (P, mat) in enumerate(((ring(l + .007, h + .007, c), 'Line'), (ring(l, h, c), 'Mark_Black'), (ring(l * .80, h * .38, c * .3), core))):
+            self.shape.flat([p + x * i + y * j + n * (rise + .003 + k * .0012) for i, j in P], [list(range(len(P)))], mat, self.w)
+        return True
+
+    def trace(self, path, width=.0055, mat='Line'):
+        """A thin engraved line through (u, v) points."""
+        for (u0, v0), (u1, v1) in zip(path, path[1:]):
+            a, b = self.point(u0, v0), self.point(u1, v1)
+            n = max(1, int(np.ceil(np.linalg.norm(b - a) / .03)))
+            at = [self(u0 + (u1 - u0) * t, v0 + (v1 - v0) * t) for t in np.linspace(0, 1, n + 1)]
+            V = []
+            for i, (p, up) in enumerate(at):
+                d = norm(at[min(i + 1, n)][0] - at[max(i - 1, 0)][0])
+                side = np.cross(up, d) * width / 2
+                V += [p + up * .003 - side, p + up * .003 + side]
+            self.shape.flat(V, [[2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1] for i in range(n)], mat, self.w)
+
+    def panel_line(self, rng, across=False):
+        """A line that follows one edge at a small distance, with a jog, like a seam between two panels."""
+        side, jog = rng.random() < .5, rng.uniform(.38, .60)
+
+        def at(u, far):
+            lo, hi = self.span(u)
+            d = min(far / self.width(u), (hi - lo) * .45)
+            return (u, hi - d) if side else (u, lo + d)
+        self.trace([at(.12, .040), at(jog, .040), at(jog + .07, .072), at(.88, .072)])
+        if across:
+            lo, hi = self.span(jog - .12)
+            v = at(jog - .12, .040)[1]
+            end = lo + (hi - lo) * (.12 if side else .88)
+            self.trace([(jog - .12, v), (jog - .12, v + (end - v) * .55), (jog - .05, v + (end - v) * .72), (jog - .05, end)])
 
     def digits(self, u, v, text, height, turn=0.0, mat='Mark_Black'):
         """Stencil digits."""
@@ -265,7 +317,7 @@ class Mech:
         return self.bones[self.index[name]]['to']
 
     # ---------------------------------------------------------------- inside: cables and small parts
-    def bundle(self, points, radii, bones, strands, thick=(.012, .026), parts=0, step=.05, loose=.12, twist=2.0, size=(.03, .07)):
+    def bundle(self, points, radii, bones, strands, thick=(.012, .026), parts=0, step=.064, loose=.12, twist=2.0, size=(.03, .07)):
         """A muscle of entwined cables through `points`. bones[i] drives the stretch from points[i] to points[i + 1];
         around each joint the cables blend between the two bones."""
         rng, P = self.rng, np.asarray(points, float)
@@ -504,14 +556,15 @@ class Mech:
                     self.rod(a + (b - a) * .3, a + (b - a) * .9, .017, bone)
         return S
 
-    def shell(self, name, bone, grid, outward, outline=None, cuts=(), across=(), folds=(), thick=.030, round_=.010, gap=.007,
-              rows=10, cols=12, mat='Armor_White', slots=0, planes=5, strut=None):
+    def shell(self, name, bone, grid, outward, outline=None, cuts=(), across=(), folds=(), thick=.045, round_=.019, gap=.007,
+              rows=10, cols=12, mat='Armor_White', slots=0, planes=3, line=True, strut=None):
         """A thick, smooth, curved plate with a rounded rim: the other kind of armour, next to skin().
 
         grid and outward as in skin(). The surface has coordinates u (0 to 1 along the rows) and v (0 to 1 across).
         outline cuts its silhouette: (u, lowest v, highest v) at every kink. cuts are panel gaps running along the part,
         each a list of (u, v); across are gaps at a given u. planes is how many broad flats make up the curve across the
-        part: they meet in crisp edges, while the plate stays smoothly curved along its length. 0 keeps it fully round.
+        part: they meet in soft bevels, while the plate stays smoothly curved along its length. 0 keeps it fully round.
+        line engraves a thin panel line along one edge.
         folds are extra v positions for such an edge.
         slots is the number of small dark slits. Returns a Surface, for placing more details."""
         surf = Surface(grid, outward, outline or [(0, 0, 1), (1, 0, 1)])
@@ -520,7 +573,8 @@ class Mech:
             wide = np.random.default_rng(zlib.crc32(name.replace('_R', '_L').encode()) + 1).permutation(np.linspace(.45, 1.7, planes))
             at = np.r_[0, np.cumsum(wide)] / wide.sum()
             at = [x for x in at if all(abs(x - f) > .06 for f in folds) or x in (0, 1)]
-            surf.breaks = np.unique(np.round(np.r_[at, folds, 0, 1], 4))
+            edges = [x for x in np.r_[at, folds] if .06 < x < .94]
+            surf.breaks = np.unique(np.round(np.r_[0, 1, [x + d for x in edges for d in (-.035, .035)]], 4))  # two cuts make a bevel
         rng = np.random.default_rng(zlib.crc32(name.replace('_R', '_L').encode()))  # left and right match
         w = [(self.index[bone], 1.0)]
         assert name not in self.armor, name
@@ -547,6 +601,8 @@ class Mech:
                     P.append(surf.row(u, np.clip(surf.breaks if planes else np.unique(np.r_[np.linspace(0, 1, cols + 1), folds]), v0, v1)))
                 self._plate(S, np.array(P), surf.facing, w, thick, round_, mat)
         surf.cuts, surf.across = lines[1:-1], across
+        if line and surf.width(.5) > .15:
+            surf.panel_line(rng, across=surf.width(.5) > .26)
         self.pending.append((surf, slots, rng))
         if strut is not None:
             a = np.asarray(strut, float)
@@ -557,13 +613,14 @@ class Mech:
                     self.rod(a + (b - a) * .3, b, .02, bone)
         return surf
 
-    def layers(self, name, bone, grid, outward, plates=(2, 2), outline=None, lap=.16, lift=.040, thick=.024, slots=0, rows=5, planes=3,
+    def layers(self, name, bone, grid, outward, plates=(2, 2), outline=None, lap=.14, lift=.046, thick=.040, slots=0, rows=6, planes=3, under=True,
                strut=None, folds=(), mat='Armor_White', **kw):
         """Cover a surface with several separate shells that sit over each other, each its own mesh.
 
         plates is (along, across). Along the part every plate rises towards its end and lies over the start of the
         next; across it, every second strip sits one layer higher, and the
-        strips underneath are a shade darker. lap is the overlap, lift the height of one layer.
+        strips underneath are a shade darker.
+        under puts one blue-black plate below all of them, which shows around their edges. lap is the overlap, lift the height of one layer.
         Returns the Surfaces, row by row."""
         whole = Surface(grid, outward, outline or [(0, 0, 1), (1, 0, 1)])
         rng = np.random.default_rng(zlib.crc32(name.replace('_R', '_L').encode()) + 5)
@@ -584,11 +641,24 @@ class Mech:
                     G.append([p + n * lift * (high + (a if nu > 1 else 0)) for p, n in P])
                     O.append([n for _, n in P])
                 # each plate gets its own cut corners
-                a, b, c, d, e = corner(), corner(), corner(), corner(), rng.uniform(.10, .2)
-                shape = [(0, a, 1 - b), (e, 0, 1), (rng.uniform(.62, .84), 0, 1), (1, c, 1 - d)]
+                # each plate gets its own cut corners, and a step in one of its long sides
+                a, b, c, d, e = corner(), corner(), corner(), corner(), rng.uniform(.08, .15)
+                step, k = rng.uniform(.10, .19), rng.uniform(.40, .62)
+                shape = [(0, a, 1 - b), (e, 0, 1), (k, 0, 1), (k + .09, step, 1), (.88, step * 1.1, 1), (1, min(.45, step + c), 1 - d)]
+                if rng.random() < .5:
+                    shape = [(u, 1 - hi, 1 - lo) for u, lo, hi in shape]
                 k = i * nv + j
-                out.append(self.shell('%s_%d' % (name, k + 1), bone, G, O, outline=shape, mat='Armor_Shade' if mat == 'Armor_White' and nv > 1 and high < .5 else mat, thick=thick, rows=rows, planes=planes, round_=.008,
-                                      slots=slots // (nu * nv) + (k < slots % (nu * nv)), strut=strut if k in (0, nu * nv - 1) else None, **kw))
+                out.append(self.shell('%s_%d' % (name, k + 1), bone, G, O, outline=shape, mat='Armor_Shade' if mat == 'Armor_White' and nv > 1 and high < .5 else mat, thick=thick, rows=rows, planes=planes, round_=kw.get('round_', min(.019, thick * .45)),
+                                      slots=slots // (nu * nv) + (k < slots % (nu * nv)), strut=strut if k in (0, nu * nv - 1) else None, **{q: x for q, x in kw.items() if q != 'round_'}))
+        if under:
+            G, O = [], []
+            for u in np.linspace(0, 1, 9):
+                lo, hi = whole.span(u)
+                P = [whole(u, lo + (hi - lo) * b) for b in np.linspace(0, 1, 11)]
+                G.append([p - n * .012 for p, n in P])
+                O.append([n for _, n in P])
+            self.shell(name + '_Under', bone, G, O, outline=[(0, .16, .84), (.10, .02, .98), (.90, 0, 1), (1, .16, .84)], thick=.022, round_=.010,
+                       rows=8, planes=4, line=False, mat='Armor_Navy')
         return out
 
     def repose(self, world):
@@ -623,8 +693,12 @@ class Mech:
                     p = surf.point(u, v)
                     if surf.clear(u, v, .05) and all(np.linalg.norm(p - q) > d + .05 for q, d in surf.taken):
                         ang, l = rng.choice([25, 25, -65, 90]) + rng.uniform(-6, 6), rng.uniform(.035, .08)
-                        for q in range(int(rng.choice([1, 1, 2]))):
-                            surf.slit(u, v, l, .013, ang, shift=q * .028)
+                        if rng.random() < .55:
+                            if not surf.vent(u, v, l * 1.15, .024, ang, 'Accent_Orange' if rng.random() < .5 else 'Steel_Dark', limit=.004):
+                                surf.taken.pop()
+                                continue  # too curved here, try another place
+                        else:
+                            surf.slit(u, v, l, .011, ang)
                         break
         self.pending = []
 
@@ -676,7 +750,7 @@ class Mech:
             S.M.append(m)
         put(V)
         for n, f in enumerate(F):
-            face([base + x for x in f], [norm(sum(area[k] for k in around[x] if unit[k] @ unit[n] > .966)) for x in f], mat)
+            face([base + x for x in f], [norm(sum(area[k] for k in around[x] if unit[k] @ unit[n] > .87)) for x in f], mat)
         # the rim: rounded, then a wall down to the back
         out = {}
         for x, y in rim:
@@ -687,7 +761,7 @@ class Mech:
         slot = {x: k for k, x in enumerate(on)}
         n = mean[on]
         d = np.array([norm(sum(out[x])) / max(.5, norm(sum(out[x])) @ out[x][0]) for x in on])
-        turns = np.radians([0, 35, 65, 90])
+        turns = np.radians([0, 22, 45, 68, 90])
         rings, dirs = [], []
         for t in turns:
             rings.append(put(V[on] + d * b * np.sin(t) - n * b * (1 - np.cos(t))))
@@ -696,10 +770,10 @@ class Mech:
         back = put(V - mean * thick)
         for x, y in rim:
             p, q = slot[x], slot[y]
-            for k in range(3):
+            for k in range(4):
                 face([rings[k] + q, rings[k] + p, rings[k + 1] + p, rings[k + 1] + q], [dirs[k][q], dirs[k][p], dirs[k + 1][p], dirs[k + 1][q]], mat)
             e = norm(d[p] + d[q])
-            face([rings[3] + q, rings[3] + p, wall + p, wall + q], [e] * 4, mat)
+            face([rings[4] + q, rings[4] + p, wall + p, wall + q], [e] * 4, mat)
             face([wall + q, wall + p, back + x, back + y], [-mean[x]] * 4, 'Steel_Dark')
         for f in F:
             face([back + x for x in f[::-1]], [-mean[x] for x in f[::-1]], 'Steel_Dark')
@@ -752,7 +826,7 @@ class Mech:
                 y0, y1 = (np.interp(stripe, ts, [p[1] for p in profile]) * .8, -np.interp(stripe, ts, [p[2] for p in profile]) * .8)
                 q = b + L * stripe + z * side * (h + .0015)
                 S.flat([q + e * y0 - x * .008, q + e * y0 + x * .008, q + e * y1 + x * .008, q + e * y1 - x * .008],
-                       [[0, 1, 2, 3] if side * np.dot(np.cross(x, -e), z) > 0 else [3, 2, 1, 0]], 'Accent_Red', w)
+                       [[0, 1, 2, 3] if side * np.dot(np.cross(x, -e), z) > 0 else [3, 2, 1, 0]], 'Accent_Orange', w)
 
     def hose(self, a, bone_a, b, bone_b, sag, r, out=(0, 0, 0), mat='Cable_Black'):
         """A heavy hose that hangs between two bones."""
@@ -764,7 +838,7 @@ class Mech:
         for p, c, bone in ((P[0], P[1], i), (P[-1], P[-2], j)):
             ax = basis(c - p)
             prism(self.parts, p, ax, r * 2.6, r * 1.5, r * 1.35, 12, 'Steel_Dark', [(bone, 1.0)])
-            prism(self.parts, p, ax, r * .5, r * 1.65, r * 1.65, 12, 'Accent_Red', [(bone, 1.0)], r * .6)
+            prism(self.parts, p, ax, r * .5, r * 1.65, r * 1.65, 12, 'Accent_Orange', [(bone, 1.0)], r * .6)
 
     def wrap(self, name, bone, on, xs, rs, start, stop, twist=0, ridge=(), tip=None, notch=None, style='skin', **kw):
         """Sheets around a limb. xs run along the bone (0 to 1), rs are radii in metres (or (out, side) pairs),

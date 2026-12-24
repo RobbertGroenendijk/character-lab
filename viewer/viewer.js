@@ -43,10 +43,40 @@ key.shadow.mapSize.set(1024, 1024);
 key.shadow.radius = 7;
 key.shadow.bias = -0.0005;
 key.shadow.normalBias = 0.02;
-const floor = new THREE.Mesh(new THREE.CircleGeometry(1, 48), new THREE.ShadowMaterial({ opacity: 0.45 }));
+const floor = new THREE.Mesh(new THREE.CircleGeometry(1, 48), new THREE.ShadowMaterial({ opacity: 0.45, depthWrite: false }));
 floor.rotation.x = -Math.PI / 2;
 floor.receiveShadow = true;
-scene.add(key, key.target, floor);
+
+// Floor grid in real units: a bold line every `step` metres, a fine one every tenth of that.
+// Lines are drawn about one pixel wide at any distance, and fade before they turn to noise.
+const grid = new THREE.Mesh(new THREE.CircleGeometry(1, 64).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false, side: THREE.DoubleSide,
+  uniforms: { ink: { value: new THREE.Color(css('--ink')) }, step: { value: 1 }, middle: { value: new THREE.Vector2() }, reach: { value: 1 } },
+  vertexShader: `
+    varying vec2 at;
+    void main() {
+      vec4 world = modelMatrix * vec4(position, 1.0);
+      at = world.xz;
+      gl_Position = projectionMatrix * viewMatrix * world;
+    }`,
+  fragmentShader: `
+    uniform vec3 ink; uniform float step; uniform vec2 middle; uniform float reach;
+    varying vec2 at;
+    float lines(float size, float width) {
+      vec2 cell = at / size, wide = fwidth(cell);
+      vec2 near = abs(fract(cell - 0.5) - 0.5) / max(wide, vec2(1e-6));
+      vec2 line = (1.0 - smoothstep(width - 0.5, width + 0.5, near)) * (1.0 - smoothstep(0.15, 0.5, wide));
+      return max(line.x, line.y);
+    }
+    void main() {
+      float fade = 1.0 - smoothstep(0.25, 1.0, distance(at, middle) / reach);
+      float strength = max(lines(step, 0.9) * 0.5, lines(step * 0.1, 0.5) * 0.16);
+      gl_FragColor = vec4(ink, strength * fade);
+      #include <colorspace_fragment>
+    }`,
+}));
+floor.renderOrder = 1;
+scene.add(key, key.target, grid, floor);
 
 // ---------------------------------------------------------------- state
 let model = null;      // { group, meshes, bones, clips, mixer, action, size, overlay }
@@ -105,6 +135,7 @@ async function show(row, url) {
   let tris = 0;
   for (const { geometry: g } of meshes) tris += (g.index ? g.index.count : g.attributes.position.count) / 3;
   $('title').textContent = row.Title;
+  $('grid').textContent = model.grid;
   $('facts').textContent = `${box.getSize(new THREE.Vector3()).y.toFixed(2)} m tall, ` +
     `${Math.round(tris).toLocaleString('en')} triangles, ${bones.length} bones`;
   document.title = `${row.Title} in the character viewer`;
@@ -137,6 +168,8 @@ function clear() {
   model = null;
 }
 
+const metres = (m) => (m >= 1 ? `${+m.toFixed(2)} m` : m >= 0.01 ? `${+(m * 100).toFixed(1)} cm` : `${+(m * 1000).toFixed(2)} mm`);
+
 function frame(box) {
   const size = box.getSize(new THREE.Vector3());
   const mid = box.getCenter(new THREE.Vector3());
@@ -145,6 +178,14 @@ function frame(box) {
   model.mid = mid;
   floor.position.set(mid.x, box.min.y, mid.z);
   floor.scale.setScalar(r * 4);
+  // One metre suits anything from a child to a horse; go up or down tenfold beyond that.
+  const step = 10 ** Math.round(Math.log10(r / 1.8));
+  grid.position.copy(floor.position);
+  grid.scale.setScalar(r * 5);
+  grid.material.uniforms.step.value = step;
+  grid.material.uniforms.middle.value.set(mid.x, mid.z);
+  grid.material.uniforms.reach.value = r * 5;
+  model.grid = `${metres(step)} grid, fine lines ${metres(step / 10)}`;
   key.position.set(mid.x + r * 1.1, mid.y + r * 2, mid.z + r * 1.5);
   key.target.position.copy(mid);
   Object.assign(key.shadow.camera, { left: -r, right: r, top: r, bottom: -r, near: r * 0.1, far: r * 6 });

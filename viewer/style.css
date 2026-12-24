@@ -21,6 +21,7 @@ body {
 header, #cast, #message, #controls { position: fixed; left: 0; right: 0; padding-inline: max(var(--gap), env(safe-area-inset-left)); pointer-events: none; }
 header { top: max(var(--gap), env(safe-area-inset-top)); display: flex; justify-content: space-between; align-items: flex-start; gap: var(--gap); }
 h1 { font-size: 28px; line-height: 1.15; font-weight: 650; letter-spacing: -.01em; overflow-wrap: anywhere; }
+#grid { margin-top: 2px; font-size: 14px; opacity: .7; }
 #facts { margin-top: 4px; font-size: 14px; max-width: 30ch; }
 
 button, select, .open {
@@ -35,7 +36,12 @@ button[aria-pressed="true"], #play { background: var(--ink); color: var(--paper)
 #cast { top: 50%; display: flex; flex-direction: column; align-items: flex-start; transform: translateY(-50%); }
 #message { top: 50%; text-align: center; font-size: 18px; }
 
-#controls { bottom: max(var(--gap), env(safe-area-inset-bottom)); display: grid; gap: 8px; }
+/* Fades the floor grid out behind the controls so they stay readable. */
+#controls {
+  bottom: 0; display: grid; gap: 8px;
+  padding-block: 28px max(var(--gap), env(safe-area-inset-bottom));
+  background: linear-gradient(to top, var(--paper) calc(100% - 40px), transparent);
+}
 #views, #clips { display: flex; overflow-x: auto; scrollbar-width: none; pointer-events: auto; }
 #views::-webkit-scrollbar, #clips::-webkit-scrollbar { display: none; }
 #views button { padding: 0 11px; }

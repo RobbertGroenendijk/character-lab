@@ -6,8 +6,21 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 const $ = (id) => document.getElementById(id);
 const CHARACTERS = 'characters/';
 
+function say(text) {
+  $('message').textContent = text || '';
+  $('message').hidden = !text;
+}
+
 // ---------------------------------------------------------------- stage
-const renderer = new THREE.WebGLRenderer({ canvas: $('stage'), antialias: true });
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas: $('stage'), antialias: true });
+} catch (e) {
+  $('title').textContent = 'Not loaded';
+  $('controls').hidden = true;
+  say('This browser has 3D graphics (WebGL) turned off. Turn on hardware acceleration or open the page in another browser.');
+  throw e;
+}
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.VSMShadowMap;
@@ -40,11 +53,6 @@ let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
 let request = 0;
 const clock = new THREE.Clock();
 const loader = new FBXLoader();
-
-function say(text) {
-  $('message').textContent = text || '';
-  $('message').hidden = !text;
-}
 
 // ---------------------------------------------------------------- loading
 async function show(row, url) {

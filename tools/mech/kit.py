@@ -9,6 +9,8 @@ import zlib
 import numpy as np
 from scipy.interpolate import PchipInterpolator
 
+LOW = True  # game-ready density; Mech(low=False) builds the same model with full detail
+
 norm = lambda v: np.asarray(v, float) / max(np.linalg.norm(v), 1e-12)
 vec = lambda *a: np.array(a, float)
 
@@ -65,6 +67,15 @@ class Shape:
             self.UV.extend((q[u], q[v]) for q in p)
             self.M.append(mat)
 
+    def compact(self):
+        """Drop points that no face uses."""
+        used = np.zeros(len(self.V), bool)
+        used[np.concatenate([np.asarray(f) for f in self.F])] = True
+        new = np.cumsum(used) - 1
+        self.V = [v for v, u in zip(self.V, used) if u]
+        self.W = [w for w, u in zip(self.W, used) if u]
+        self.F = [[int(new[i]) for i in f] for f in self.F]
+
     def tube(self, P, R, mat, W, sides=6, up=None):
         """A round tube through points P with radius R (number or one per point) and weights W per point."""
         P = np.asarray(P, float)
@@ -99,6 +110,24 @@ class Shape:
             self.M.append(mat)
 
 
+def keep_points(P, tolerance):
+    """Which points of a path are needed to stay within tolerance of it (Douglas-Peucker, any dimension)."""
+    P = np.asarray(P, float)
+    keep, todo = {0, len(P) - 1}, [(0, len(P) - 1)]
+    while todo:
+        a, b = todo.pop()
+        if b - a < 2:
+            continue
+        d = P[b] - P[a]
+        t = np.clip((P[a + 1:b] - P[a]) @ d / max(d @ d, 1e-12), 0, 1)
+        off = np.linalg.norm(P[a + 1:b] - P[a] - t[:, None] * d, axis=1)
+        if off.max() > tolerance:
+            k = a + 1 + int(off.argmax())
+            keep.add(k)
+            todo += [(a, k), (k, b)]
+    return sorted(keep)
+
+
 def is_right(name):
     return re.search(r'_R(_|$)', name) is not None
 
@@ -115,6 +144,9 @@ def basis(x, hint=(0, 1, 0)):
 
 def prism(shape, at, axes, length, r0, r1, sides, mat, w, start=0.0):
     """Faceted cylinder or cone along axes[0], centred lengthwise on `at` when start is 0."""
+    if LOW:
+        sides = {6: 4, 7: 5, 8: 5, 10: 6, 12: 7, 14: 8, 16: 9, 24: 12}.get(sides, sides)
+    sides = int(sides)
     ang = (np.arange(sides) + .5) * 2 * np.pi / sides
     ring = lambda x, r: at + axes[0] * x + r * (np.cos(ang)[:, None] * axes[1] + np.sin(ang)[:, None] * axes[2])
     x0, x1 = start - length / 2, start + length / 2
@@ -128,6 +160,9 @@ def box(shape, at, axes, size, mat, w, bevel=.18):
     """A block with cut corners along its length."""
     sx, sy, sz = np.asarray(size, float) / 2
     b = min(sy, sz) * bevel * 2
+    if LOW:
+        prism(shape, np.asarray(at, float), np.array([axes[0], axes[1] * sy, axes[2] * sz]), sx * 2, 2 ** .5, 2 ** .5, 4.0, mat, w)
+        return
     outline = [(sy, sz - b), (sy - b, sz), (b - sy, sz), (-sy, sz - b), (-sy, b - sz), (b - sy, -sz), (sy - b, -sz), (sy, b - sz)]
     V = [at + axes[0] * x + axes[1] * y + axes[2] * z for x in (-sx, sx) for y, z in outline]
     F = [[j, (j + 1) % 8, 8 + (j + 1) % 8, 8 + j] for j in range(8)] + [list(range(8))[::-1], list(range(8, 16))]
@@ -223,7 +258,7 @@ class Surface:
     def slit(self, u, v, length, width, turn, mat='Mark_Black', shift=0.0):
         l, h, y = length / 2, width / 2, shift
         self.taken.append((self.point(u, v), l))
-        n = max(1, int(np.ceil(length / .018)))
+        n = max(1, int(np.ceil(length / (.045 if LOW else .018))))
         xs = np.linspace(-l, l, n + 1)
         lean = lambda x, side: x + (h if side else -h) * .9
         self.draw(u, v, [[(lean(p, 0), y - h), (lean(q, 0), y - h), (lean(q, 1), y + h), (lean(p, 1), y + h)] for p, q in zip(xs, xs[1:])], mat, turn)
@@ -246,7 +281,8 @@ class Surface:
             rise = max(rise, (self.point(u + d @ a / la ** 2, v + d @ b / lb ** 2) - p) @ n)
         if limit is not None and rise > limit:
             return False
-        for k, (P, mat) in enumerate(((ring(l + .007, h + .007, c), 'Line'), (ring(l, h, c), 'Mark_Black'), (ring(l * .80, h * .38, c * .3), core))):
+        bar = [(-l * .8, -h * .38), (l * .8, -h * .38), (l * .8, h * .38), (-l * .8, h * .38)]
+        for k, (P, mat) in enumerate(((ring(l, h, c), 'Mark_Black'), (bar, core)) if LOW else ((ring(l + .007, h + .007, c), 'Line'), (ring(l, h, c), 'Mark_Black'), (ring(l * .80, h * .38, c * .3), core))):
             self.shape.flat([p + x * i + y * j + n * (rise + .003 + k * .0012) for i, j in P], [list(range(len(P)))], mat, self.w)
         return True
 
@@ -254,7 +290,7 @@ class Surface:
         """A thin engraved line through (u, v) points."""
         for (u0, v0), (u1, v1) in zip(path, path[1:]):
             a, b = self.point(u0, v0), self.point(u1, v1)
-            n = max(1, int(np.ceil(np.linalg.norm(b - a) / .03)))
+            n = max(1, int(np.ceil(np.linalg.norm(b - a) / (.07 if LOW else .03))))
             at = [self(u0 + (u1 - u0) * t, v0 + (v1 - v0) * t) for t in np.linspace(0, 1, n + 1)]
             V = []
             for i, (p, up) in enumerate(at):
@@ -294,7 +330,9 @@ class Surface:
 
 
 class Mech:
-    def __init__(self, name, seed=1):
+    def __init__(self, name, seed=1, low=True):
+        global LOW
+        LOW = low
         self.name, self.rng = name, np.random.default_rng(seed)
         self.bones, self.index = [], {}
         self.cables, self.parts, self.armor = Shape(), Shape(), {}
@@ -350,7 +388,17 @@ class Mech:
             W.append([(here, 1.0)] if other == here or amount < .02 else [(here, 1 - amount), (other, amount)])
 
         # one thick core, so no light shows through the middle
-        self.cables.tube(C, R * .5, 'Cable_Black', W, 7)
+        order = {self.index[b]: k for k, b in reversed(list(enumerate(bones)))}
+        flow = np.array([sum(order[b] * x for b, x in w) for w in W]) * .05  # keeps points where the weights change
+
+        def cable(Q, r, mat, a, b, sides):
+            if not LOW:
+                return self.cables.tube(Q[a:b], r if np.isscalar(r) else r[a:b], mat, W[a:b], sides)
+            k = [a + i for i in keep_points(np.c_[Q[a:b], flow[a:b]], .0145)]
+            sides = sides if sides == 7 else 4 if r > .021 else 3
+            fat = {3: 1.25, 4: 1.12, 7: 1.2}[sides]  # fewer sides look thinner
+            self.cables.tube(Q[k], (r if np.isscalar(r) else r[k]) * fat, mat, [W[i] for i in k], 6 if sides == 7 else sides)
+        cable(C, R * .5, 'Cable_Black', 0, n, 7)
         lines = []
         for k in range(strands):
             r = rng.uniform(*thick)
@@ -366,14 +414,18 @@ class Mech:
             i0 = int(rng.integers(0, max(1, n // 8))) if rng.random() < .3 else 0
             i1 = n - (int(rng.integers(0, max(1, n // 8))) if rng.random() < .3 else 0)
             mat = rng.choice(['Cable_Black', 'Cable_Dark', 'Cable_Grey', 'Cable_Light'], p=[.40, .30, .21, .09])
-            if rng.random() < .16 and r > thick[0] * 1.2:  # ribbed hose
+            ribbed = rng.random() < .16 and r > thick[0] * 1.2
+            buried = LOW and rr[i0:i1].mean() < .52 and rr[i0:i1].max() < .85
+            if buried:
+                rr = rr * 0  # nothing to see, so no parts on it either
+            elif ribbed and not LOW:  # ribbed hose
                 m = (i1 - i0) * 3
                 g = np.linspace(i0, i1 - 1, m)
                 QQ = np.stack([np.interp(g, np.arange(n), Q[:, c]) for c in range(3)], 1)
                 rad = r * np.where(np.arange(m) % 2, 1.25, .92)
                 self.cables.tube(QQ, rad, mat, [W[int(round(v))] for v in g], 6)
             else:
-                self.cables.tube(Q[i0:i1], r, mat, W[i0:i1], 6 if r > .024 else 5)
+                cable(Q, r, mat, i0, i1, 6 if r > .024 else 5)
             lines.append((Q, r, i0, i1, rr))
         for _ in range(parts):
             Q, r, i0, i1, rr = lines[int(rng.integers(len(lines)))]
@@ -392,27 +444,30 @@ class Mech:
         """One small mechanical part threaded on a cable of radius r."""
         rng, S = self.rng, self.parts
         axes = basis(along, out)
+        if LOW and rng.random() < .42:
+            return
         kind = rng.choice(['collar', 'box', 'can', 'gear', 'nut', 'piston'], p=[.26, .2, .18, .1, .14, .12])
         c, d = self.colour(), self.colour()
         if kind == 'collar':
             prism(S, at, axes, size * .9, r * 1.7, r * 1.7, 8, c, w)
-            for s in (-1, 1):
+            for s in (-1, 1)[LOW:]:
                 prism(S, at, axes, size * .22, r * 2.2, r * 2.2, 8, 'Part_Steel', w, s * size * .5)
         elif kind == 'box':
             q = at + axes[1] * r * .8
             box(S, q, axes, (size * 1.3, size * .6, size * .85), c, w)
             box(S, q + axes[1] * size * .34, axes, (size * .7, size * .16, size * .5), d, w)
-            for s in (-1, 1):
+            for s in () if LOW else (-1, 1):
                 prism(S, q + axes[0] * s * size * .5 + axes[1] * size * .33, axes[[1, 2, 0]], size * .12, size * .09, size * .09, 6, 'Part_Steel', w)
         elif kind == 'can':
             q = at + axes[1] * (r + size * .28)
             prism(S, q, axes, size * 1.5, size * .33, size * .33, 10, c, w)
             prism(S, q, axes, size * .25, size * .37, size * .37, 10, d, w, size * .35)
-            prism(S, q, axes, size * .22, size * .2, size * .14, 8, 'Part_Steel', w, size * .85)
+            if not LOW:
+                prism(S, q, axes, size * .22, size * .2, size * .14, 8, 'Part_Steel', w, size * .85)
         elif kind == 'gear':
             q, ax = at + axes[1] * r, axes[[1, 2, 0]]
             prism(S, q, ax, size * .22, size * .52, size * .52, 12, c, w)
-            for j in range(9):
+            for j in range(0 if LOW else 9):
                 a = j * 2 * np.pi / 9
                 rad = np.cos(a) * ax[1] + np.sin(a) * ax[2]
                 box(S, q + rad * size * .55, np.array([rad, ax[0], np.cross(rad, ax[0])]), (size * .2, size * .2, size * .16), c, w, .05)
@@ -433,9 +488,10 @@ class Mech:
         prism(self.parts, at, ax, width, r * .72, r * .72, 14, 'Steel_Dark', w)
         for s in (-1, 1):
             prism(self.parts, at, ax, width * .16, r, r, 14, 'Part_Steel', w, s * width * .34)
-            prism(self.parts, at, ax, width * .10, r * .8, r * .62, 14, 'Cable_Dark', w, s * width * .47)
-            prism(self.parts, at, ax, width * .14, r * .3, r * .3, 6, self.colour(), w, s * width * .54)
-            for j in range(6):
+            if not LOW or r > .08:
+                prism(self.parts, at, ax, width * .10, r * .8, r * .62, 14, 'Cable_Dark', w, s * width * .47)
+            prism(self.parts, at, ax, width * .14, r * .3, r * .3, 4 if LOW else 6, self.colour(), w, s * width * .54)
+            for j in range(0 if LOW else 6):
                 a = j * np.pi / 3
                 q = at + r * .8 * (np.cos(a) * ax[1] + np.sin(a) * ax[2])
                 prism(self.parts, q, ax, width * .06, r * .09, r * .09, 6, 'Part_Brass', w, s * width * .44)
@@ -568,13 +624,14 @@ class Mech:
         folds are extra v positions for such an edge.
         slots is the number of small dark slits. Returns a Surface, for placing more details."""
         surf = Surface(grid, outward, outline or [(0, 0, 1), (1, 0, 1)])
+        big = surf.width(.5) > .27  # small plates do with a single fold line
         if planes:
             # uneven on purpose: one or two broad planes next to narrow ones
             wide = np.random.default_rng(zlib.crc32(name.replace('_R', '_L').encode()) + 1).permutation(np.linspace(.45, 1.7, planes))
             at = np.r_[0, np.cumsum(wide)] / wide.sum()
             at = [x for x in at if all(abs(x - f) > .06 for f in folds) or x in (0, 1)]
             edges = [x for x in np.r_[at, folds] if .06 < x < .94]
-            surf.breaks = np.unique(np.round(np.r_[0, 1, [x + d for x in edges for d in (-.035, .035)]], 4))  # two cuts make a bevel
+            surf.breaks = np.unique(np.round(np.r_[0, 1, [x + d for x in edges for d in ((-.035, .035) if big or not LOW else (0,))]], 4))  # two cuts make a bevel
         rng = np.random.default_rng(zlib.crc32(name.replace('_R', '_L').encode()))  # left and right match
         w = [(self.index[bone], 1.0)]
         assert name not in self.armor, name
@@ -588,6 +645,12 @@ class Mech:
             a, b = u0 + (half if u0 > 0 else 0), u1 - (half if u1 < 1 else 0)
             kinks = [k[0] for k in surf.outline] + [q[0] for c in lines[1:-1] for q in c]
             us = np.unique(np.round(np.r_[np.linspace(a, b, max(3, int(rows * (b - a)) + 2)), [k for k in kinks if a < k < b]], 5))
+            if LOW:  # rows only at the kinks, and where the plate bends
+                fixed = [k for k in kinks if a < k < b]
+                us = np.unique(np.round(np.r_[np.linspace(a, b, 15), fixed], 5))
+                path = np.array([surf.row(u, np.array([.15, .5, .85])).ravel() for u in us])
+                marks = sorted({0, len(us) - 1} | {int(np.abs(us - k).argmin()) for k in fixed})
+                us = us[sorted({x + k for x, y in zip(marks, marks[1:]) for k in keep_points(path[x:y + 1], .014)})]
             for lo, hi in zip(lines, lines[1:]):
                 P = []
                 for u in us:
@@ -598,7 +661,7 @@ class Mech:
                     if hi is not None:
                         v1 = min(v1, np.interp(u, hi[:, 0], hi[:, 1]) - h)
                     v1 = max(v0, v1)
-                    P.append(surf.row(u, np.clip(surf.breaks if planes else np.unique(np.r_[np.linspace(0, 1, cols + 1), folds]), v0, v1)))
+                    P.append(surf.row(u, np.clip(surf.breaks if planes else np.unique(np.r_[np.linspace(0, 1, (min(cols, 10) if LOW else cols) + 1), folds]), v0, v1)))
                 self._plate(S, np.array(P), surf.facing, w, thick, round_, mat)
         surf.cuts, surf.across = lines[1:-1], across
         if line and surf.width(.5) > .15:
@@ -640,7 +703,6 @@ class Mech:
                     P = [whole(u, lo + (hi - lo) * (v0 + (v1 - v0) * b)) for b in np.linspace(0, 1, 9)]
                     G.append([p + n * lift * (high + (a if nu > 1 else 0)) for p, n in P])
                     O.append([n for _, n in P])
-                # each plate gets its own cut corners
                 # each plate gets its own cut corners, and a step in one of its long sides
                 a, b, c, d, e = corner(), corner(), corner(), corner(), rng.uniform(.08, .15)
                 step, k = rng.uniform(.10, .19), rng.uniform(.40, .62)
@@ -761,7 +823,8 @@ class Mech:
         slot = {x: k for k, x in enumerate(on)}
         n = mean[on]
         d = np.array([norm(sum(out[x])) / max(.5, norm(sum(out[x])) @ out[x][0]) for x in on])
-        turns = np.radians([0, 22, 45, 68, 90])
+        turns = np.radians([0, 90] if LOW and b < .012 else [0, 45, 90] if LOW else [0, 22, 45, 68, 90])
+        last = len(turns) - 1
         rings, dirs = [], []
         for t in turns:
             rings.append(put(V[on] + d * b * np.sin(t) - n * b * (1 - np.cos(t))))
@@ -770,13 +833,15 @@ class Mech:
         back = put(V - mean * thick)
         for x, y in rim:
             p, q = slot[x], slot[y]
-            for k in range(4):
+            for k in range(last):
                 face([rings[k] + q, rings[k] + p, rings[k + 1] + p, rings[k + 1] + q], [dirs[k][q], dirs[k][p], dirs[k + 1][p], dirs[k + 1][q]], mat)
             e = norm(d[p] + d[q])
-            face([rings[4] + q, rings[4] + p, wall + p, wall + q], [e] * 4, mat)
-            face([wall + q, wall + p, back + x, back + y], [-mean[x]] * 4, 'Steel_Dark')
+            face([rings[last] + q, rings[last] + p, wall + p, wall + q], [e] * 4, mat)
+            if not LOW:
+                face([wall + q, wall + p, back + x, back + y], [-mean[x]] * 4, 'Steel_Dark')
+        under = (lambda x: wall + slot[x] if x in slot else back + x) if LOW else (lambda x: back + x)
         for f in F:
-            face([back + x for x in f[::-1]], [-mean[x] for x in f[::-1]], 'Steel_Dark')
+            face([under(x) for x in f[::-1]], [-mean[x] for x in f[::-1]], 'Steel_Dark')
 
     def port(self, surf, u, v, radius, mat='Armor_White'):
         """A round socket on a shell: a raised ring with a dark centre."""
@@ -830,11 +895,11 @@ class Mech:
 
     def hose(self, a, bone_a, b, bone_b, sag, r, out=(0, 0, 0), mat='Cable_Black'):
         """A heavy hose that hangs between two bones."""
-        t = np.linspace(0, 1, 26)
+        t = np.linspace(0, 1, 13 if LOW else 26)
         k = (4 * t * (1 - t))[:, None]
         P = np.outer(1 - t, a) + np.outer(t, b) + k * (vec(0, -sag, 0) + np.asarray(out, float))
         i, j, x = self.index[bone_a], self.index[bone_b], t * t * (3 - 2 * t)
-        self.cables.tube(P, r, mat, [[(i, 1.0)] if q < .02 or i == j else [(j, 1.0)] if q > .98 else [(i, 1 - q), (j, q)] for q in x], 8)
+        self.cables.tube(P, r, mat, [[(i, 1.0)] if q < .02 or i == j else [(j, 1.0)] if q > .98 else [(i, 1 - q), (j, q)] for q in x], 6 if LOW else 8)
         for p, c, bone in ((P[0], P[1], i), (P[-1], P[-2], j)):
             ax = basis(c - p)
             prism(self.parts, p, ax, r * 2.6, r * 1.5, r * 1.35, 12, 'Steel_Dark', [(bone, 1.0)])
@@ -949,6 +1014,7 @@ class Mech:
             bones.append(dict(name=b['name'], parent=b['parent'], t=t * cm, pre=pre))
         meshes = []
         for name, s in self.shapes().items():
+            s.compact()
             w = {}
             for i, pairs in enumerate(s.W):
                 for bone, x in pairs:

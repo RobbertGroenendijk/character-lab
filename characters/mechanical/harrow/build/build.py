@@ -2,6 +2,7 @@
 """Harrow: an upright mechanical beast. Cable insides, layered white armour shells with dark joints, one idle.
 
     python3 characters/mechanical/harrow/build/build.py     # needs numpy and scipy
+    python3 characters/mechanical/harrow/build/build.py --high   # SK_Harrow_High.fbx, about four times the triangles
 
 Writes ../export/SK_Harrow.fbx. Units in here are metres, Y up, facing +Z; +X is the character's left.
 
@@ -16,7 +17,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [os.path.join(HERE, *['..'] * 4, 'tools'), os.path.join(HERE, *['..'] * 4, 'tools', 'mech')]
 from kit import Mech, basis, box, norm, vec
 
-m = Mech('Harrow', seed=7)
+HIGH = '--high' in sys.argv  # the same model at full detail, for baking or close-ups
+m = Mech('Harrow', seed=7, low=not HIGH)
 
 # ================================================================ skeleton
 m.bone('root', None, (0, 0, 0), (0, 0, 1))
@@ -473,4 +475,4 @@ for f in range(frames):
             pos.append(q[:3, 3])
 rot = {i: np.unwrap(np.array(v), axis=0, period=360) for i, v in rot.items()}
 if __name__ == '__main__':
-    m.export(os.path.join(HERE, '..', 'export', 'SK_Harrow.fbx'), [dict(name='Idle', fps=FPS, rot=rot, pos={m.index['pelvis']: np.array(pos)})])
+    m.export(os.path.join(HERE, '..', 'export', 'SK_Harrow_High.fbx' if HIGH else 'SK_Harrow.fbx'), [dict(name='Idle', fps=FPS, rot=rot, pos={m.index['pelvis']: np.array(pos)})])

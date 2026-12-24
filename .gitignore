@@ -10,3 +10,4 @@ backup/
 *.npz
 *.bgeo.sc
 .idea/
+*_High.fbx

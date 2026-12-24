@@ -67,6 +67,9 @@ Each is built by its own script and needs only Python with numpy and scipy:
 python3 characters/mechanical/harrow/build/build.py
 ```
 
+The normal build is light enough for games (Harrow: under 100,000 triangles). Add `--high` for the same model at full
+detail, written next to it as `SK_<Name>_High.fbx` and kept out of Git.
+
 - `tools/mech/kit.py` has the building blocks: cable bundles, small parts, hoses, curved shells, flat sheets, fins
 - `tools/fbx_writer.py` writes the FBX (centimetres, Y up, +Z forward)
 

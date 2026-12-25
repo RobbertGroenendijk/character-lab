@@ -207,7 +207,8 @@ for o in plates:
         P, F = [], []
         for f, away in floors:
             c = [V[i] for i in f]
-            if len(c) > 4:  # points along long edges, so it bends with the plate
+            quad = len(c) == 4
+            if not quad:  # points along long edges, so it bends with the plate
                 e = []
                 for a, b in zip(c, c[1:] + c[:1]):
                     k = max(1, round((b - a).length / .012))
@@ -221,7 +222,7 @@ for o in plates:
                 deep = sum((v - o0).dot(away) for v in e) / len(e)
                 c = [o0 + x * v[0] + y * v[1] + away * deep for v in W2]
             q = []
-            if len(c) == 4:  # split long ones, so they follow the curve
+            if quad:  # split long ones, so they follow the curve
                 nu, nv = max(1, round((c[1] - c[0]).length / .009)), max(1, round((c[2] - c[1]).length / .009))
                 c = [(c[0].lerp(c[1], a / nu)).lerp(c[3].lerp(c[2], a / nu), b / nv) for b in range(nv + 1) for a in range(nu + 1)]
                 shape = [[b * (nu + 1) + a, b * (nu + 1) + a + 1, (b + 1) * (nu + 1) + a + 1, (b + 1) * (nu + 1) + a] for b in range(nv) for a in range(nu)]

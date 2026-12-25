@@ -95,6 +95,11 @@ def sleeve(f, a, b, rows, segs, front=(0, 0, 1), t=(-.25, 1.25), arc=None, squar
     if whole:
         ok[:] = ok.all(1)[:, None]
     lim = np.array([longest(ok[:, j]) for j in range(len(ang))], float)
+    if not closed and not whole:  # leave out the angles where there is nothing
+        i, j = longest(lim[:, 1] - lim[:, 0] >= 3)
+        if (i, j) != (0, len(ang) - 1):
+            deg = np.linspace(*arc, segs + 1)
+            return sleeve(f, a, b, rows, segs, front, t, (deg[i], deg[j]), square, soft, side, whole)
     size = lim[:, 1] - lim[:, 0]
     lim[size < 3] = np.median(lim[size >= 3], 0) if (size >= 3).any() else (0, len(T) - 1)
     lim = np.stack([smooth(lim[:, k], soft, closed) for k in (0, 1)], 1)
@@ -103,6 +108,8 @@ def sleeve(f, a, b, rows, segs, front=(0, 0, 1), t=(-.25, 1.25), arc=None, squar
     for j in range(len(ang)):
         at = np.interp(np.linspace(lim[j, 0], lim[j, 1], rows + 1), np.arange(len(T)), T)
         good = np.isfinite(rr[:, j])
+        if not good.any():
+            good, rr[:, j] = np.isfinite(rr[:, j - 1]), rr[:, j - 1]
         P[:, j] = a + np.outer(at, b - a) + np.interp(at, T[good], rr[good, j])[:, None] * D[j]
     return P, closed
 
@@ -282,7 +289,10 @@ def crease(P, closed, f, ops, amount=.55):
             if v in fixed or far[v] > cell * .9:
                 continue
             best = min((np.linalg.norm(q[v] - (z := a + (b - a) * np.clip((q[v] - a) @ (b - a) / max((b - a) @ (b - a), 1e-12), 0, 1))), tuple(z)) for a, b in zip(k.pts.astype(float), k.pts[1:].astype(float)))
-            Q[v] += (np.array(best[1]) - q[v]) @ k.M
+            to = Q[v] + (np.array(best[1]) - q[v]) @ k.M
+            if min(np.linalg.norm(Q[b] - to) for b in near[v]) < .35 * cell:
+                continue  # too close to the next loop
+            Q[v] = to
             fixed.add(v)
         marks += [(int(a), int(b), amount) for a, b in zip(path, path[1:]) if far[a] < cell and far[b] < cell]
     Q = stick(f, Q)

@@ -115,6 +115,21 @@ def follow(o):
     o.parent = rig
 
 
+def sharp(o):
+    """Smooth shading that stays crisp on every edge over 35 degrees, the cut-outs included."""
+    bpy.ops.object.select_all(action='DESELECT')
+    o.select_set(True)
+    bpy.context.view_layer.objects.active = o
+    n = len(o.modifiers)
+    try:
+        bpy.ops.object.shade_auto_smooth(angle=math.radians(35))
+    except Exception as e:
+        print('auto smooth:', e)
+    if len(o.modifiers) == n:
+        m = mod(o, 'EDGE_SPLIT', 'Sharp edges', split_angle=math.radians(35), use_edge_sharp=False)
+        o.modifiers.move(len(o.modifiers) - 1, len(o.modifiers) - 2)
+
+
 def baked(o):
     dep = bpy.context.evaluated_depsgraph_get()
     dep.update()
@@ -260,11 +275,18 @@ for p in sorted(parts, key=lambda p: p['group'] != 'Cutters'):
         if p['smooth'] == 2:
             hit_the_design(o, V)
     if p['thick']:
-        mod(o, 'SOLIDIFY', 'Solidify', thickness=p['thick'], offset=-1, use_even_offset=False, thickness_clamp=1.2)
+        mod(o, 'SOLIDIFY', 'Solidify', thickness=p['thick'], offset=-1, use_even_offset=False)
     if p['bevel']:
-        mod(o, 'BEVEL', 'Bevel', width=p['bevel'], segments=1 if p['group'] == 'Inside' else 2, limit_method='ANGLE', angle_limit=math.radians(38), harden_normals=True, use_clamp_overlap=True)
+        mod(o, 'BEVEL', 'Bevel', width=p['bevel'], segments=1 if p['group'] == 'Inside' else 2, limit_method='ANGLE', angle_limit=math.radians(38), use_clamp_overlap=True)
     for c in p['cutters']:
         if c in made:
+            q = made[c]  # the same bone weights as the plate, or the cut edge would stay behind
+            if not q.vertex_groups:
+                for g in o.vertex_groups:
+                    q.vertex_groups.new(name=g.name)
+                for i, v in enumerate(q.data.vertices):
+                    for b, x in p['W'][min(range(len(V)), key=lambda j: (V[j] - v.co).length)]:
+                        q.vertex_groups[b].add([i], x, 'REPLACE')
             mod(o, 'BOOLEAN', c.replace('_', ' '), object=made[c], operation='DIFFERENCE', solver='EXACT')
     near = KDTree(len(V))
     for i, v in enumerate(V):
@@ -287,7 +309,7 @@ for p in sorted(parts, key=lambda p: p['group'] != 'Cutters'):
                 base = [Z(Vector(k['M'][0]) * q[0] + Vector(k['M'][1]) * q[1]) for q in k['pts']]
                 P = [x[0] if x else b + n * h for x, b in zip(P, base)]
                 m = len(P)
-                deep = max(min(k['depth'], .85 * (p['thick'] or .02)), .003)
+                deep = max(min(k['depth'], .62 * (p['thick'] or .02)), .003)
                 W3 = [x - n * deep for x in P] + [x + n * .025 for x in P]
                 F = [list(range(m)), list(range(2 * m - 1, m - 1, -1))] + [[i, m + i, m + (i + 1) % m, (i + 1) % m] for i in range(m)]
                 turn = (P[1] - P[0]).cross(P[2] - P[1])
@@ -328,6 +350,11 @@ for p in sorted(parts, key=lambda p: p['group'] != 'Cutters'):
                 c = mesh_object(key, pile.V, pile.F, 'Cutters', [material('Recess')], smooth=False)
                 if both and p['half']:
                     mirror(c, False)
+                for g in o.vertex_groups:  # the walls of the cut-out move with the plate
+                    c.vertex_groups.new(name=g.name)
+                for i, v in enumerate(pile.V):
+                    for b, x in p['W'][near.find(v)[1]]:
+                        c.vertex_groups[b].add([i], x, 'REPLACE')
                 b = mod(o, 'BOOLEAN', 'Cut-outs' + ('' if both else ' middle'), object=c, operation='DIFFERENCE', solver='EXACT')
                 b.material_mode = 'TRANSFER'
         glows = [k for k in p['marks'] if k['kind'] == 'glow']
@@ -341,9 +368,9 @@ for p in sorted(parts, key=lambda p: p['group'] != 'Cutters'):
                     detail_object('%s_%s%s' % (p['name'], tag, '' if both or not table[True].V else '_Middle'), pile, group, near, p['W'], both)
     if p['mirror'] and not p['half']:
         mirror(o, False)
-    if p['thick'] and (p['marks'] or p['cutters']):
-        mod(o, 'WEIGHTED_NORMAL', 'Weighted Normal', keep_sharp=True)
     follow(o)
+    if not p['flat'] and not (p['group'] == 'Inside' and p['smooth']):
+        sharp(o)
     # finished parts sit out while the rest is built, or Blender works through all of them again and again
     for q in [o, *[x for x in bpy.data.objects if x.type == 'MESH' and x.name.startswith(p['name'] + '_')]]:
         q.hide_viewport = True
@@ -418,7 +445,7 @@ if test:
     dep = bpy.context.evaluated_depsgraph_get()
     show = [o for o in scene.objects if o.type == 'MESH' and not o.hide_render]
     faces = [len(p.vertices) for o in show for p in o.data.polygons]
-    info = dict(objects=len(show), base_faces=len(faces), quads=sum(n == 4 for n in faces) / len(faces), final_triangles=0, empty=[], loose=[], stats={}, bounds={}, feet={})
+    info = dict(auto_smooth=sorted({m.type for o in show for m in o.modifiers if m.type in ('NODES', 'EDGE_SPLIT')}), unweighted={}, objects=len(show), base_faces=len(faces), quads=sum(n == 4 for n in faces) / len(faces), final_triangles=0, empty=[], loose=[], stats={}, bounds={}, feet={})
     for f in (scene.frame_start, scene.frame_start + 45, scene.frame_start + 90, scene.frame_start + 135):
         scene.frame_set(f)
         dep.update()
@@ -437,6 +464,9 @@ if test:
             if f == scene.frame_start:
                 t = sum(len(p.vertices) - 2 for p in m.polygons)
                 info['final_triangles'] += t
+                bare = sum(not any(g.weight > 0 for g in v.groups) for v in m.vertices)
+                if bare:
+                    info['unweighted'][o.name] = bare
                 bm = bmesh.new(); bm.from_mesh(m)
                 info['stats'][o.name] = (len(o.data.polygons), t, [x.type for x in o.modifiers], sum(not x.is_manifold for x in bm.edges))
                 bm.free()
@@ -451,7 +481,7 @@ if test:
     lo, hi = (Vector(x) for x in info['bounds'][scene.frame_start])
     mid, size = (lo + hi) / 2, max(hi - lo)
     up = lambda k: Vector((0, 0, lo.z + (hi.z - lo.z) * k))
-    for tag, at, look, lens in (('full', (.55, -2.3, .25), mid, 60), ('bust', (.75, -1.9, .20), up(.80), 125), ('back', (-.9, 2.2, .35), up(.68), 95), ('legs', (.9, -2.0, .10), up(.22), 110)):
+    for tag, at, look, lens in (('full', (.55, -2.3, .25), mid, 60), ('bust', (.75, -1.9, .20), up(.80), 125), ('back', (-.9, 2.2, .35), up(.68), 95), ('legs', (.9, -2.0, .10), up(.22), 110), ('head', (.75, -1.9, .12), up(.93), 330)):
         cam.location = look + Vector(at) * size
         cam.rotation_euler = (look - cam.location).to_track_quat('-Z', 'Y').to_euler()
         cam.data.lens = lens

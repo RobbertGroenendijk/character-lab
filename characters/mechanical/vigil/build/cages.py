@@ -116,15 +116,15 @@ for _ in range(2):  # calm the rim
     G[1:-1, -1] = (G[:-2, -1] + 2 * G[1:-1, -1] + G[2:, -1]) / 4
 surface('Mask', 'Armor_Helmet', G, False, d.skull, half=True, thick=.008)
 c.OUT[-1]['corners'] = [((rows + 1) * (cols + 1) - 1, .8), (cols, .8)]
-side = [(-.036, .052), (-.014, .026), (-.003, -.018), (.011, -.066), (.033, -.112), (.057, -.150), (.048, -.172), (.000, -.128), (-.052, -.092), (-.104, -.062), (-.116, -.014), (-.110, .030), (-.086, .064), (-.056, .076)]
+side = [(-.036, .052), (-.014, .026), (-.003, -.018), (.011, -.066), (.036, -.116), (.048, -.150), (.000, -.128), (-.052, -.092), (-.104, -.062), (-.116, -.014), (-.110, .030), (-.086, .064), (-.056, .076)]
 q = np.array(d.hs(*side), float)
 ax = np.array(d.HS, float)
-g2, worst = c.patch(q, .021)
+g2, worst = c.patch(q, .019)
 O = g2.reshape(-1, 2) @ ax[:2]
 r, _ = c.shoot(d.mask, O, ax[2][None], .25, 300)
 r = np.where(np.isfinite(r), r, np.nanmedian(r))
 Q = (O + ax[2] * r[:, None]).reshape(*g2.shape[:2], 3)
-c.grid('Cheek', Q, False, None, skin('head'), facing=ax[2], mirror=True, thick=.010, bevel=.0022, marks=[m for m in marks('Armor_Helmet') if m['twin'] and abs(m['n'][0]) > .5][1:], corners=[(int(np.linalg.norm(g2.reshape(-1, 2) - a, axis=1).argmin()), .6) for a in q[[0, 5, 6]]])
+c.grid('Cheek', Q, False, None, skin('head'), facing=ax[2], mirror=True, thick=.010, bevel=.0022, marks=[m for m in marks('Armor_Helmet') if m['twin'] and abs(m['n'][0]) > .5][1:], corners=[(int(np.linalg.norm(g2.reshape(-1, 2) - a, axis=1).argmin()), .6) for a in q[[0, 5]]])
 c.OUT[-2]['marks'] = [m for m in c.OUT[-2]['marks'] if not (m['twin'] and abs(m['n'][0]) > .5) and not (m['kind'] == 'cut' and np.ptp(np.array(m['pts'])[:, 0]) > .09)]
 print('Cheek', g2.shape, round(float(worst), 2))
 jaw = W((0, -.176, .098))

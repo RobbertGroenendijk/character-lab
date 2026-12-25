@@ -1,5 +1,8 @@
+lightest version: 82178 triangles
+exported version: 97986 triangles; steps used [187, 20, 7, 18]
+quads: 96%
 
-FBX export starting... '/tmp/SK_Auroch.fbx'
+FBX export starting... '/home/runner/work/character-lab/character-lab/up/characters/mechanical/auroch/export/SK_Auroch_Quads.fbx'
 (bpy.data.armatures['Auroch_Rig'], 'POSE')
 (bpy.data.armatures['Auroch_Rig'], 'POSE')
 (bpy.data.armatures['Auroch_Rig'], 'POSE')
@@ -232,10 +235,10 @@ FBX export starting... '/tmp/SK_Auroch.fbx'
 (bpy.data.armatures['Auroch_Rig'], 'POSE')
 (bpy.data.armatures['Auroch_Rig'], 'POSE')
 (bpy.data.armatures['Auroch_Rig'], 'POSE')
-export finished in 2.2280 sec.
-exported /tmp/SK_Auroch.fbx
+export finished in 2.5618 sec.
+exported /home/runner/work/character-lab/character-lab/up/characters/mechanical/auroch/export/SK_Auroch_Quads.fbx
 Blender 4.5.0 (hash 8cb6b388974a built 2025-07-15 01:36:28)
 Read blend: "/home/runner/work/character-lab/character-lab/characters/mechanical/auroch/source/auroch.blend"
 
 Blender quit
-Error: Not freed memory blocks: 25549, total unfreed memory 3.120426 MB
+Error: Not freed memory blocks: 27456, total unfreed memory 3.736206 MB

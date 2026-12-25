@@ -1,5 +1,8 @@
+lightest version: 70086 triangles
+exported version: 97898 triangles; steps used [55, 24, 2, 9]
+quads: 95%
 
-FBX export starting... '/tmp/SK_Vigil.fbx'
+FBX export starting... '/home/runner/work/character-lab/character-lab/up/characters/mechanical/vigil/export/SK_Vigil_Quads.fbx'
 (bpy.data.armatures['Vigil_Rig'], 'POSE')
 (bpy.data.armatures['Vigil_Rig'], 'POSE')
 (bpy.data.armatures['Vigil_Rig'], 'POSE')
@@ -90,10 +93,10 @@ FBX export starting... '/tmp/SK_Vigil.fbx'
 (bpy.data.armatures['Vigil_Rig'], 'POSE')
 (bpy.data.armatures['Vigil_Rig'], 'POSE')
 (bpy.data.armatures['Vigil_Rig'], 'POSE')
-export finished in 0.9372 sec.
-exported /tmp/SK_Vigil.fbx
+export finished in 1.5657 sec.
+exported /home/runner/work/character-lab/character-lab/up/characters/mechanical/vigil/export/SK_Vigil_Quads.fbx
 Blender 4.5.0 (hash 8cb6b388974a built 2025-07-15 01:36:28)
 Read blend: "/home/runner/work/character-lab/character-lab/characters/mechanical/vigil/source/vigil.blend"
 
 Blender quit
-Error: Not freed memory blocks: 1211, total unfreed memory 0.152473 MB
+Error: Not freed memory blocks: 3572, total unfreed memory 0.446255 MB

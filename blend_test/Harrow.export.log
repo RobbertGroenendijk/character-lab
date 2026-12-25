@@ -1,5 +1,9 @@
+lightest version: 99678 triangles
+thinned the inside and details to 0.94
+exported version: 96457 triangles; steps used [316, 0, 0, 0]
+quads: 92%
 
-FBX export starting... '/tmp/SK_Harrow.fbx'
+FBX export starting... '/home/runner/work/character-lab/character-lab/up/characters/mechanical/harrow/export/SK_Harrow_Quads.fbx'
 (bpy.data.armatures['Harrow_Rig'], 'POSE')
 (bpy.data.armatures['Harrow_Rig'], 'POSE')
 (bpy.data.armatures['Harrow_Rig'], 'POSE')
@@ -316,10 +320,10 @@ FBX export starting... '/tmp/SK_Harrow.fbx'
 (bpy.data.armatures['Harrow_Rig'], 'POSE')
 (bpy.data.armatures['Harrow_Rig'], 'POSE')
 (bpy.data.armatures['Harrow_Rig'], 'POSE')
-export finished in 3.8625 sec.
-exported /tmp/SK_Harrow.fbx
+export finished in 5.8191 sec.
+exported /home/runner/work/character-lab/character-lab/up/characters/mechanical/harrow/export/SK_Harrow_Quads.fbx
 Blender 4.5.0 (hash 8cb6b388974a built 2025-07-15 01:36:28)
 Read blend: "/home/runner/work/character-lab/character-lab/characters/mechanical/harrow/source/harrow.blend"
 
 Blender quit
-Error: Not freed memory blocks: 14919, total unfreed memory 1.818600 MB
+Error: Not freed memory blocks: 20020, total unfreed memory 2.848755 MB

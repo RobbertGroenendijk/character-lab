@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        c: [Vigil]
+        c: [Harrow, Auroch, Vigil]
     steps:
       - uses: actions/checkout@v4
       - name: Get Blender 4.5 LTS
@@ -36,11 +36,9 @@ jobs:
           C: ${{ matrix.c }}
         run: |
           f=characters/mechanical/${C,,}/source/${C,,}.blend
-          timeout 1100 blender -b $f --python-exit-code 1 -P tools/model_blend.py -- blend_test/$C.json --test blend_test/out > blend_test/$C.log 2>&1 || echo "FAILED" >> blend_test/$C.log
-          timeout 200 blender -b $f --python-exit-code 1 -P tools/export_from_blender.py -- /tmp/SK_$C.fbx --level 1 > blend_test/$C.export.log 2>&1 || echo "FAILED" >> blend_test/$C.export.log
-          python3 tools/validate_fbx.py /tmp/SK_$C.fbx > blend_test/$C.valid.txt 2>&1 || true
-          mkdir -p up/blend_test/out up/characters/mechanical/${C,,}/source
-          cp blend_test/$C.*log blend_test/$C.valid.txt up/blend_test/; cp blend_test/out/$C* up/blend_test/out/ || true; cp $f up/characters/mechanical/${C,,}/source/
+          mkdir -p up/blend_test up/characters/mechanical/${C,,}/export
+          out=up/characters/mechanical/${C,,}/export/SK_${C}_Quads.fbx
+          timeout 900 blender -b $f --python-exit-code 1 -P tools/export_from_blender.py -- $out --budget 98000 --viewer > up/blend_test/$C.export.log 2>&1 || echo "FAILED" >> up/blend_test/$C.export.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:

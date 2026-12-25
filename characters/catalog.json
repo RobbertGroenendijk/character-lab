@@ -12,15 +12,33 @@
     "DefaultClip": "Idle"
   },
   {
+    "Name": "HarrowQuads",
+    "Title": "Harrow (Blender)",
+    "Fbx": "mechanical/harrow/export/SK_Harrow_Quads.fbx",
+    "DefaultClip": "Idle"
+  },
+  {
     "Name": "Auroch",
     "Title": "Auroch",
     "Fbx": "mechanical/auroch/export/SK_Auroch.fbx",
     "DefaultClip": "Idle"
   },
   {
+    "Name": "AurochQuads",
+    "Title": "Auroch (Blender)",
+    "Fbx": "mechanical/auroch/export/SK_Auroch_Quads.fbx",
+    "DefaultClip": "Idle"
+  },
+  {
     "Name": "Vigil",
     "Title": "Vigil",
     "Fbx": "mechanical/vigil/export/SK_Vigil.fbx",
+    "DefaultClip": "Idle"
+  },
+  {
+    "Name": "VigilQuads",
+    "Title": "Vigil (Blender)",
+    "Fbx": "mechanical/vigil/export/SK_Vigil_Quads.fbx",
     "DefaultClip": "Idle"
   }
 ]

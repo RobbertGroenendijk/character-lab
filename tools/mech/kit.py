@@ -43,6 +43,9 @@ MATERIALS = {
 }
 
 
+CAGES = False  # tools/cages.py turns this on before it loads a character
+
+
 class Shape:
     """Geometry being collected. Faces keep their own corner normals, so hard and soft edges can mix."""
 
@@ -356,6 +359,7 @@ class Mech:
         self.accent, self.dots = 'Accent_Orange', 0  # colour of the bars in vents; small round holes per shell
         self.soft = 0.0  # above 0, shells bulge in both directions by this share of their size, and lose their folds and sharp corners
         self.strands = []  # cables waiting to be melted into one body, see clump() and fuse()
+        self.cages = [] if CAGES else None  # set to a list to also collect the shells as clean quad grids, see tools/cages.py
         self.pending = []  # shells that still get their random slits, once all fixed details are on
         self.grow = 1.0  # scales the width of plates and blades made from here on
 
@@ -688,6 +692,7 @@ class Mech:
         folds are extra v positions for such an edge.
         slots is the number of small dark slits. Returns a Surface, for placing more details."""
         outline = outline or [(0, 0, 1), (1, 0, 1)]
+        plain = outline
         if self.soft:
             planes, folds, outline = 0, (), self.rounded(outline)
             if not name.endswith('_Under'):
@@ -731,7 +736,11 @@ class Mech:
                         v1 = min(v1, np.interp(u, hi[:, 0], hi[:, 1]) - h)
                     v1 = max(v0, v1)
                     P.append(surf.row(u, np.clip(surf.breaks if planes else np.unique(np.r_[np.linspace(0, 1, (int(np.clip(surf.width(.5) / .042, 4, 10)) if LOW and self.soft else min(cols, 10) if LOW else cols) + 1), folds]), v0, v1)))
+                first = len(S.F)
                 self._plate(S, np.array(P), surf.facing, w, thick, round_, mat)
+                S.skin = getattr(S, 'skin', []) + [(first, len(S.F))]
+                if self.cages is not None:
+                    self.cages.append(self._cage(name, surf, plain, a, b, lo, hi, gap / 2 + round_ * .4, dict(bone=self.index[bone], thick=thick, bevel=round_ * .55, mat=mat)))
         surf.cuts, surf.across = lines[1:-1], across
         if line and surf.width(.5) > .15:
             surf.panel_line(rng, across=surf.width(.5) > .26)
@@ -744,6 +753,48 @@ class Mech:
                 if .08 < np.linalg.norm(b - a) < .7:
                     self.rod(a + (b - a) * .3, b, .02, bone)
         return surf
+
+    @staticmethod
+    def _cage(name, surf, outline, a, b, lo, hi, room, rest):
+        """The front of a shell as a small grid of quads: rows at the corners of the outline, columns at the folds."""
+        o = np.array(outline, float)
+        span = lambda u: (np.interp(u, o[:, 0], o[:, 1]), np.interp(u, o[:, 0], o[:, 2]))
+        far = np.r_[0, np.cumsum([np.linalg.norm(surf.point(x, .5) - surf.point(y, .5)) for x, y in zip(np.linspace(a, b, 9), np.linspace(a, b, 9)[1:])])][-1]
+        n = int(np.clip(round(far / .075), 3, 9))
+        us = list(np.linspace(a, b, n + 1))
+        for k in o[:, 0]:  # pull the nearest row onto every corner
+            i = int(np.abs(np.array(us) - k).argmin())
+            if 0 < i < n:
+                us[i] = k
+        folds = []
+        if surf.breaks is not None:
+            x = np.array(surf.breaks)
+            folds = [x[i] if i + 1 >= len(x) or x[i + 1] - x[i] > .08 else (x[i] + x[i + 1]) / 2 for i in range(1, len(x) - 1) if x[i] - x[i - 1] > .08]
+        cols = [0.0]
+        for f in [*folds, 1.0]:
+            m = max(1, int(round((f - cols[-1]) * surf.width(.5) / .075)))
+            cols += list(np.linspace(cols[-1], f, m + 1)[1:])
+        while len(cols) < 4:
+            cols = sorted(cols + [(cols[0] + cols[1]) / 2])
+        P = []
+        for u in us:
+            v0, v1 = span(u)
+            h = room / surf.width(u)
+            v0 = v0 if lo is None else max(v0, np.interp(u, lo[:, 0], lo[:, 1]) + h)
+            v1 = v1 if hi is None else min(v1, np.interp(u, hi[:, 0], hi[:, 1]) - h)
+            if v1 - v0 < .10:
+                v0, v1 = (v0 + v1) / 2 - .05, (v0 + v1) / 2 + .05
+            P.append(surf.row(u, np.clip(cols, v0, v1) if folds else np.linspace(v0, v1, len(cols))))
+        P = np.array(P)
+        for row, u in zip(P, us):  # columns that the outline cuts off share the rest of the width
+            if folds:
+                v0, v1 = max(span(u)[0], 0), min(span(u)[1], 1)
+                c = np.clip(cols, v0, max(v1, v0 + .05))
+                for i in range(1, len(c)):
+                    c[i] = max(c[i], c[i - 1] + .012)
+                row[:] = surf.row(u, np.minimum(c, 1))
+        kinks = [int(np.abs(np.array(us) - k).argmin()) for k in o[1:-1, 0]]
+        return dict(name=name, P=P, facing=surf.facing, folds=[i for i, c in enumerate(cols) if any(abs(c - f) < 1e-6 for f in folds)], kinks=kinks, **rest)
 
     @staticmethod
     def rounded(outline):
@@ -839,6 +890,9 @@ class Mech:
             corner = np.concatenate([np.asarray(f) for f in S.F])
             N = np.einsum('nij,nj->ni', T[corner][:, :3, :3], np.array(S.N))
             S.N = list(N / np.maximum(np.linalg.norm(N, axis=1), 1e-12)[:, None])
+        for c in self.cages or ():
+            q = M[c['bone']]
+            c['P'], c['facing'] = c['P'] @ q[:3, :3].T + q[:3, 3], q[:3, :3] @ c['facing']
         for b, w, m in zip(self.bones, world, M):
             b['to'] = m[:3, :3] @ b['to'] + m[:3, 3]
             b['at'], b['rot'] = w[:3, 3].copy(), w[:3, :3].copy()

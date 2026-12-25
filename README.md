@@ -97,15 +97,29 @@ GitHub refuses files over 100 MB. If a source scene gets close, move that file t
 
 ## Blender files
 
-Every character has a `.blend` in its `source` folder (Blender 4.5 or newer). The ones for Harrow, Auroch and Vigil are
-made from their FBX:
+Every character has a `.blend` in its `source` folder (Blender 4.5 or newer). Harrow, Auroch and Vigil are modelled as low
+quad meshes with live modifiers:
+
+- plates: Subdivision, Solidify, Bevel, Boolean (cut-outs), Mirror, Armature. Loops follow the crests and carry creases
+- limbs, neck and cables: rings of quads
+- panel lines, prints, bolts and lights: small meshes in the Details and Lights collections, next to their plate
+- the shapes that cut the openings are in the hidden Cutters collection: move one and the opening moves along
+
+Subdivision shows level 1 while you work and renders at level 2. To build them again from the design (this overwrites the
+`.blend`, so save your own edits under another name):
 
 ```
-blender -b --factory-startup -P tools/make_blend.py -- Vigil
+python3 tools/cages.py Vigil /tmp/Vigil.json
+blender -b characters/mechanical/vigil/source/vigil.blend -P tools/model_blend.py -- /tmp/Vigil.json
 ```
 
-This overwrites `source/vigil.blend`, so save your own edits under another name. To get an FBX for Unreal out of an
-edited file, use `tools/export_from_blender.py`.
+FBX with quads for Houdini or Unreal. Modifiers are applied in the FBX only; `--level 0`, `1` or `2` sets the density:
+
+```
+blender -b characters/mechanical/vigil/source/vigil.blend -P tools/export_from_blender.py -- SK_Vigil.fbx --level 1
+```
+
+`tools/make_blend.py` turns a finished FBX into a `.blend` as it is; the rigs come from there.
 
 ## Unreal
 

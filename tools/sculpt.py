@@ -189,6 +189,7 @@ def ridge(view, line, height, wide, past=0.0):
     def op(P):
         t = np.clip(1 - k.far(P) / wide, 0, 1)
         return height * t ** 1.45 * step(0, .035, P @ k.n - k.past)
+    op.crest = k
     return op
 
 
@@ -200,7 +201,12 @@ def raised(view, shape, height, soft=.006, past=0.0):
 
 def carved(fn, *ops):
     """A volume with crests and panels added."""
-    return lambda P: fn(P) - sum(op(P) for op in ops)
+    out = lambda P: fn(P) - sum(op(P) for op in ops)
+    out.ops = ops
+    return out
+
+
+PLATES = []  # every plate made so far, for tools/cages.py
 
 
 def plate(base, view, outline, lift=.010, crown=.010, thick=.018, bevel=.006, ops=(), past=0.0, swell=.05):
@@ -213,6 +219,9 @@ def plate(base, view, outline, lift=.010, crown=.010, thick=.018, bevel=.006, op
         d = smax(d, e * .92, bevel)
         d = smax(d, -(b + thick), .004)
         return smax(d, past - P @ k.n, .008)
+    # the same surface without its edges, plus what else is needed to model it by hand
+    fn.parts = dict(top=lambda P: base(P) - lift - crown * step(0, swell, -k.far(P)) - sum(op(P) for op in ops), outline=k, thick=thick, bevel=bevel, ops=ops)
+    PLATES.append(fn.parts)
     return fn
 
 

@@ -2,10 +2,11 @@
 
     blender -b characters/<name>/source/<name>.blend -P tools/export_from_blender.py -- characters/<name>/export/SK_<Name>.fbx
 
-Exports every armature and the meshes skinned to it, with all actions.
+Exports the armature and the meshes skinned to it, with all actions. All modifiers are applied in the FBX only, never
+in the .blend. Faces stay as they are, quads included. Add --level 1 (or 0) for a lighter mesh: it caps Subdivision.
 Same FBX settings as characters/clay/build/build_character.py.
 """
-import bpy, os, sys
+import bpy, math, os, sys
 
 if '--' not in sys.argv:
     sys.exit('Give the output path after --')
@@ -21,6 +22,25 @@ skinned = [o for o in bpy.context.scene.objects if o.type == 'MESH'
            and any(m.type == 'ARMATURE' and m.object == rig for m in o.modifiers)]
 if not skinned:
     sys.exit('No mesh has an Armature modifier pointing at the rig')
+
+level = int(sys.argv[sys.argv.index('--level') + 1]) if '--level' in sys.argv else None
+bpy.context.scene.frame_set(bpy.context.scene.frame_start)
+for o in skinned:
+    for m in o.modifiers:
+        if m.type == 'SUBSURF':
+            m.levels = m.render_levels if level is None else min(level, m.render_levels)
+        if m.type in ('ARMATURE', 'EDGE_SPLIT'):  # keep the surface welded; sharp edges are marked below
+            m.show_viewport = False
+dep = bpy.context.evaluated_depsgraph_get()
+dep.update()
+flat = {o: bpy.data.meshes.new_from_object(o.evaluated_get(dep), preserve_all_data_layers=True, depsgraph=dep) for o in skinned}
+for o, me in flat.items():  # one plain mesh each, so the animation exports quickly
+    for m in list(o.modifiers):
+        if m.type != 'ARMATURE':
+            o.modifiers.remove(m)
+    if any(m.type == 'NODES' for m in o.modifiers) is False and len(me.polygons) and me.polygons[0].use_smooth:
+        me.set_sharp_from_angle(angle=math.radians(35))
+    o.data = me
 
 for o in bpy.context.scene.objects:
     o.select_set(False)

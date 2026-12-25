@@ -1,15 +1,4 @@
 
 ../../../../../tmp/SK_Vigil.fbx
-  fbx_version     7400
-  triangles       218716
-  vertices        111724
-  bones           51
-  root            root
-  max_influences  8
-  unit_cm         100.0
-  up              Y
-  clips           Armature|Idle
-  warning: mesh "Finger_Plates": up to 7 bones per vertex; the web viewer uses the strongest 4
-  warning: mesh "Fingers": up to 8 bones per vertex; the web viewer uses the strongest 4
-  warning: mesh "Knuckles": up to 7 bones per vertex; the web viewer uses the strongest 4
-  ok
+  ERROR: [Errno 2] No such file or directory: '/tmp/SK_Vigil.fbx'
+  FAILED

@@ -1,8 +1,8 @@
 lightest: 92376 triangles
 points pressed back under the armour: 2311
-with details: 97482, without hidden faces: 78577
-game mesh: 78577 triangles, 38135 faces, 95% quads, 222 meshes
-per kind: {'Armor_': 38699, 'Body_': 39878}
+with details: 97482, without hidden faces: 78564
+game mesh: 78564 triangles, 38135 faces, 95% quads, 222 meshes
+per kind: {'Armor_': 38686, 'Body_': 39878}
 
 FBX export starting... '/home/runner/work/character-lab/character-lab/up/characters/mechanical/harrow/export/SK_Harrow_Quads.fbx'
 (bpy.data.armatures['Harrow_Rig'], 'POSE')
@@ -227,11 +227,11 @@ FBX export starting... '/home/runner/work/character-lab/character-lab/up/charact
 (bpy.data.armatures['Harrow_Rig'], 'POSE')
 (bpy.data.armatures['Harrow_Rig'], 'POSE')
 (bpy.data.armatures['Harrow_Rig'], 'POSE')
-export finished in 3.7966 sec.
+export finished in 2.6215 sec.
 exported /home/runner/work/character-lab/character-lab/up/characters/mechanical/harrow/export/SK_Harrow_Quads.fbx
 Blender 4.5.0 (hash 8cb6b388974a built 2025-07-15 01:36:28)
 Read blend: "/home/runner/work/character-lab/character-lab/characters/mechanical/harrow/source/harrow.blend"
 
 Blender quit
-Error: Not freed memory blocks: 18872, total unfreed memory 2.672012 MB
+Error: Not freed memory blocks: 19372, total unfreed memory 2.904415 MB
 up/characters/mechanical/harrow/export/SK_Harrow_Quads.fbx: 4.9 MB, was 22.5 MB (18650 empty links removed)

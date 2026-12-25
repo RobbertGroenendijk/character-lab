@@ -21,10 +21,11 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libxkbcommon0
       - name: Build and test
         run: |
-          mkdir -p blend_test
           for c in Harrow Auroch Vigil; do
-            blender -b --factory-startup --python-exit-code 1 -P tools/make_blend.py -- $c --test blend_test > blend_test/$c.log 2>&1 || echo "$c FAILED" >> blend_test/failed.txt
-            f=$(ls characters/mechanical/${c,,}/source/*.blend 2>/dev/null) && blender -b "$f" --python-exit-code 1 -P tools/export_from_blender.py -- blend_test/SK_$c.fbx > blend_test/$c.export.log 2>&1 || echo "$c export FAILED" >> blend_test/failed.txt
+            f=characters/mechanical/${c,,}/source/${c,,}.blend
+            blender -b $f --python-exit-code 1 -P tools/model_blend.py -- blend_test/$c.json --test blend_test/out > blend_test/$c.log 2>&1 || echo "$c FAILED" >> blend_test/failed.txt
+            blender -b $f --python-exit-code 1 -P tools/export_from_blender.py -- /tmp/SK_$c.fbx > blend_test/$c.export.log 2>&1 || echo "$c export FAILED" >> blend_test/failed.txt
+            python3 tools/validate_fbx.py /tmp/SK_$c.fbx > blend_test/$c.valid.txt 2>&1 || true
           done
       - name: Send back
         if: always()

@@ -127,12 +127,15 @@ def step(a, b, x):
 
 
 class Mark:
-    """Something drawn on a piece, as seen from one side. kind: line, dot, ring, fill, glow, bump."""
+    """Something drawn on a piece, as seen from one side. kind: line, dot, ring, fill, glow, bump, cut.
+    A cut is a closed shape that is taken out of the volume, dark inside."""
 
     def __init__(self, kind, view, pts, w=.0022, depth=.0035, color=None, curve=False, closed=False, geo=False, past=None):
         u, v, n = VIEWS[view] if isinstance(view, str) else view
         self.M, self.n = np.array([u, v], np.float32), A(*n)
         pts = np.array(pts, float).reshape(-1, 2)
+        if kind == 'cut':
+            geo, w = True, 0
         if closed and kind in ('line',):
             pts = np.vstack([pts, pts[:1]])
         if curve and len(pts) > 2:
@@ -141,7 +144,11 @@ class Mark:
             from scipy.interpolate import CubicSpline
             pts = CubicSpline(far, pts, bc_type='periodic' if closed else 'natural')(x)
         self.kind, self.pts, self.w, self.color, self.past = kind, pts.astype(np.float32), w, color, past
-        self.geo = geo and w >= .0038  # thinner gaps only exist in the textures
+        self.geo = geo and (w >= .0038 or kind == 'cut')  # thinner gaps only exist in the textures
+        if kind == 'cut':  # small cut-outs are painted, with relief; only wide ones change the shape
+            q = np.roll(pts, -1, 0)
+            area = abs((pts[:, 0] * q[:, 1] - q[:, 0] * pts[:, 1]).sum()) / 2
+            self.geo = 2 * area / np.linalg.norm(q - pts, axis=1).sum() > .0085
         self.depth = depth if self.geo else min(depth, .0045)
 
     def far(self, P):
@@ -150,7 +157,7 @@ class Mark:
             return np.linalg.norm(q - self.pts[0], axis=1)
         if self.kind == 'ring':
             return np.abs(np.linalg.norm(q - self.pts[0], axis=1) - self.pts[1, 0])
-        if self.kind in ('fill', 'glow'):
+        if self.kind in ('fill', 'glow', 'cut'):
             inside, d = np.zeros(len(q), bool), np.full(len(q), 9, np.float32)
             for a, b in zip(self.pts, np.roll(self.pts, -1, 0)):
                 if a[1] != b[1]:
@@ -173,6 +180,56 @@ class Mark:
 
 
 COLORS = {'armor': (.875, .88, .885), 'dark': (.085, .088, .095), 'rubber': (.33, .325, .315), 'cloth': (.875, .855, .815), 'steel': (.36, .37, .385)}
+
+
+def ridge(view, line, height, wide, past=0.0):
+    """A crest along a line: sharp on top, flowing out over `wide` metres. A negative height makes a valley."""
+    k = Mark('line', view, line, past=past)
+
+    def op(P):
+        t = np.clip(1 - k.far(P) / wide, 0, 1)
+        return height * t ** 1.45 * step(0, .035, P @ k.n - k.past)
+    return op
+
+
+def raised(view, shape, height, soft=.006, past=0.0):
+    """A panel that stands out, or is sunk when height is negative."""
+    k = Mark('cut', view, shape, past=past)
+    return lambda P: height * (1 - step(-soft, 0, k.far(P))) * step(0, .012, P @ k.n - k.past)
+
+
+def carved(fn, *ops):
+    """A volume with crests and panels added."""
+    return lambda P: fn(P) - sum(op(P) for op in ops)
+
+
+def plate(base, view, outline, lift=.010, crown=.010, thick=.018, bevel=.006, ops=(), past=0.0, swell=.05):
+    """One armour plate over a body: cut out by its outline, lifted off, domed towards its middle, with its own creases."""
+    k = Mark('cut', view, outline, past=past)
+
+    def fn(P):
+        e, b = k.far(P), base(P)
+        d = b - lift - crown * step(0, swell, -e) - sum(op(P) for op in ops)
+        d = smax(d, e * .92, bevel)
+        d = smax(d, -(b + thick), .004)
+        return smax(d, past - P @ k.n, .008)
+    return fn
+
+
+def greeble(u, v, size, seed=0, height=.0035):
+    """Blocks of machinery: a pattern of small boxes at different heights with gaps between them."""
+    u, v = np.asarray(u, float) / size, np.asarray(v, float) / size
+    rnd = lambda a, b, k: np.mod(np.sin(a * 12.9898 + b * 78.233 + (k + seed) * 37.719) * 43758.5453, 1)
+    row = np.floor(v)
+    u = u / (.7 + 1.1 * rnd(row, 0, 1)) + rnd(row, 0, 2) * 7
+    col = np.floor(u)
+    x, y = u - col, v - row
+    split = rnd(col, row, 3) > .55  # some boxes are cut in two
+    y2 = np.where(split, np.mod(y * 2, 1), y)
+    part = np.where(split, np.floor(y * 2), 0)
+    edge = np.minimum(np.minimum(x, 1 - x), np.minimum(y2, 1 - y2) * np.where(split, .5, 1))
+    ribs = (rnd(col, row + part * 9, 4) > .72) * .30 * np.sin(x * 2 * np.pi * 5)
+    return (height * (step(.03, .10, edge) * (.35 + .65 * rnd(col, row + part * 9, 5) + ribs) - .35)).astype(np.float32)
 
 
 class Piece:
@@ -202,7 +259,8 @@ class Piece:
             on = np.flatnonzero(m.here(P, self.centre))
             if not len(on):
                 continue
-            s = 1 - step(m.w * .55, m.w * 1.15, m.far(P[on]))
+            f = m.far(P[on])
+            s = 1 - (step(-.0011, .0007, f) if m.kind == 'cut' else step(m.w * .55, m.w * 1.15, f))
             if m.kind == 'bump':
                 h[on] += m.depth * s
             else:
@@ -481,6 +539,8 @@ def Look(p, P, N, f, B, e, size):
         skin = p.fn(P)
         deep = step(-.0025, -.006, skin)  # inside a gap
         rgb = np.repeat(base[None], len(P), 0)
+        if p.base == 'armor':  # a fine frosted grain
+            rgb = rgb * (1 + .022 * noise(P, .0032))[:, None]
         rgb = rgb * (1 + .018 * noise(P, .20) + .014 * noise(P, .03))[:, None]
         if p.base == 'armor':
             for m in p.marks:
@@ -495,7 +555,7 @@ def Look(p, P, N, f, B, e, size):
             chip = np.maximum(chip * .75, speck * .8) * p.worn
             rgb = rgb * (1 - chip[:, None]) + chip[:, None] * .17
         for m in p.marks:
-            if m.kind == 'fill' or (m.color is not None and m.kind != 'glow'):
+            if m.kind == 'fill' or (m.color is not None and m.kind not in ('glow', 'cut')):
                 s = (1 - step(-.0005, .0006, m.far(P) - (0 if m.kind == 'fill' else m.w))) * m.here(P, p.centre)
                 s = s * (1 - .8 * step(.55, .75, noise(P, .010)))
                 rgb = rgb * (1 - s[:, None]) + s[:, None] * np.array(m.color or (.05, .05, .055))

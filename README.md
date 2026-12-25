@@ -74,6 +74,7 @@ detail, written next to it as `SK_<Name>_High.fbx` and kept out of Git.
 
 - `tools/mech/kit.py` has the building blocks: cable bundles, small parts, hoses, curved shells, flat sheets, fins
 - `tools/sculpt.py` sculpts a character from solid volumes and bakes colour, normal and emissive textures (used by Vigil).
+  Armour is made with `plate()`, `ridge()`, `raised()` and `Mark('cut', ...)`; dark machinery with `greeble()`.
   Textures are inside the FBX and also in `export/textures`. The normal map is OpenGL style: in Unreal, tick Flip Green Channel on it
 - `tools/mech/fuse.py` melts a character's cables into one solid mesh (used by Auroch)
 - `tools/mech/motion.py` bakes a looping animation and keeps the feet planted

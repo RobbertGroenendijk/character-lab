@@ -32,6 +32,22 @@ rig = rigs[0]
 print('import: rig scale', tuple(rig.scale), 'parent', rig.parent, 'meshes', len(meshes))
 
 # ---------------------------------------------------------------- real metres: move the scale out of the objects
+def motion():
+    """Where every bone is in the world, at nine moments of the clip."""
+    a, b = rig.animation_data.action.frame_range
+    rows = []
+    for i in range(9):
+        scene.frame_set(int(round(a + (b - a) * i / 8)))
+        bpy.context.view_layer.update()
+        rows.append([rig.matrix_world @ p.head for p in rig.pose.bones])
+    return rows
+
+
+def apart(x, y):
+    return max((p - q).length for u, v in zip(x, y) for p, q in zip(u, v))
+
+
+before = motion()
 scene.frame_set(0)
 bpy.ops.object.select_all(action='DESELECT')
 for o in [rig, *meshes]:
@@ -49,15 +65,19 @@ def curves(action):
     return [f for l in action.layers for st in l.strips for b in st.channelbags for f in b.fcurves]
 
 
-for a in bpy.data.actions:
-    a.name = 'Idle' if 'idle' in a.name.lower() else a.name
-    a.use_fake_user = True
-    for f in curves(a):
+if apart(before, motion()) > 1e-4:  # some versions leave the keys in the old scale
+    for f in [f for a in bpy.data.actions for f in curves(a)]:
         if f.data_path.startswith('pose.bones') and f.data_path.endswith('.location'):
             for k in f.keyframe_points:
                 k.co.y *= s
                 k.handle_left.y *= s
                 k.handle_right.y *= s
+error = apart(before, motion())
+print('motion differs from the FBX by at most %.6f m' % error)
+assert error < 1e-4, 'the animation changed while converting to metres'
+for a in bpy.data.actions:
+    a.name = 'Idle' if 'idle' in a.name.lower() else a.name
+    a.use_fake_user = True
 act = rig.animation_data.action
 a, b = act.frame_range
 scene.frame_start, scene.frame_end = int(round(a)), int(round(b)) - 1  # the last key equals the first

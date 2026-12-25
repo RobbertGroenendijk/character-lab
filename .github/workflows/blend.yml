@@ -1,0 +1,35 @@
+name: Make Blender files
+
+on:
+  push:
+    branches: [blender-files]
+
+permissions:
+  contents: write
+
+jobs:
+  blend:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get Blender 4.5 LTS
+        run: |
+          curl -fsSL https://download.blender.org/release/Blender4.5/blender-4.5.0-linux-x64.tar.xz | tar xJ -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/blender-4.5.0-linux-x64" >> "$GITHUB_PATH"
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libxkbcommon0
+      - name: Build and test
+        run: |
+          mkdir -p blend_test
+          for c in Harrow Auroch Vigil; do
+            blender -b --factory-startup --python-exit-code 1 -P tools/make_blend.py -- $c --test blend_test > blend_test/$c.log 2>&1 || echo "$c FAILED" >> blend_test/failed.txt
+            f=$(ls characters/mechanical/${c,,}/source/*.blend 2>/dev/null) && blender -b "$f" --python-exit-code 1 -P tools/export_from_blender.py -- blend_test/SK_$c.fbx > blend_test/$c.export.log 2>&1 || echo "$c export FAILED" >> blend_test/failed.txt
+          done
+      - name: Send back
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A blend_test characters && git add -f blend_test/*.log
+          git commit -m "Blender files and test output" && git push

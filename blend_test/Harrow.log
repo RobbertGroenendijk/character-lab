@@ -2,606 +2,610 @@ Blender 4.5.0 (hash 8cb6b388974a built 2025-07-15 01:36:28)
 Read blend: "/home/runner/work/character-lab/character-lab/characters/mechanical/harrow/source/harrow.blend"
 Fra:1 Mem:74.34M (Peak 74.34M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_4_4
 Fra:1 Mem:74.35M (Peak 74.35M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Hip_Guard_L_3
-Fra:1 Mem:76.39M (Peak 76.39M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Elbow_Cap_L_1
-Fra:1 Mem:76.42M (Peak 76.42M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shoulder_R_2
-Fra:1 Mem:76.46M (Peak 76.46M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_middle_Claw_R
-Fra:1 Mem:76.46M (Peak 76.46M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Front_L_4
-Fra:1 Mem:76.48M (Peak 76.48M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Front_R_1
-Fra:1 Mem:76.51M (Peak 76.51M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_06
-Fra:1 Mem:76.53M (Peak 76.53M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_4_5
-Fra:1 Mem:76.55M (Peak 76.55M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Hip_Guard_L_Under
-Fra:1 Mem:76.58M (Peak 76.58M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Elbow_Cap_L_Under
-Fra:1 Mem:76.61M (Peak 76.61M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shoulder_R_3
-Fra:1 Mem:76.67M (Peak 76.67M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_ring_Plate_1_R
-Fra:1 Mem:76.67M (Peak 76.67M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Rim
-Fra:1 Mem:76.68M (Peak 76.68M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Fill
-Fra:1 Mem:76.68M (Peak 76.68M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Key
-Fra:1 Mem:76.68M (Peak 76.68M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Inner_Parts
-Fra:1 Mem:76.70M (Peak 76.70M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Front_L_5
-Fra:1 Mem:76.71M (Peak 76.71M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Front_R_2
-Fra:1 Mem:76.79M (Peak 76.79M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_Top_06
-Fra:1 Mem:76.99M (Peak 76.99M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_4_6
-Fra:1 Mem:77.04M (Peak 77.04M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Outer_L_1
-Fra:1 Mem:77.07M (Peak 77.07M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shoulder_R_Under
-Fra:1 Mem:77.09M (Peak 77.09M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_ring_Plate_2_R
-Fra:1 Mem:77.15M (Peak 77.15M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_Fin_1_L
-Fra:1 Mem:77.15M (Peak 77.15M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Front_L_6
-Fra:1 Mem:77.17M (Peak 77.17M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Front_R_3
-Fra:1 Mem:77.42M (Peak 77.42M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_07
-Fra:1 Mem:77.41M (Peak 77.42M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_4_Under
-Fra:1 Mem:77.41M (Peak 77.42M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Outer_L_2
-Fra:1 Mem:77.42M (Peak 77.42M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_UpperArm_Outer_R_1
-Fra:1 Mem:77.57M (Peak 77.57M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_ring_Claw_R
-Fra:1 Mem:79.87M (Peak 79.90M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_Cap_1_L
-Fra:1 Mem:79.86M (Peak 79.90M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Front_L_Under
-Fra:1 Mem:79.86M (Peak 79.90M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Front_R_4
-Fra:1 Mem:79.94M (Peak 79.94M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_Top_07
-Fra:1 Mem:79.94M (Peak 79.94M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Pelvis_Guard_1
-Fra:1 Mem:79.94M (Peak 79.94M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Outer_L_3
-Fra:1 Mem:79.95M (Peak 79.95M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_UpperArm_Outer_R_2
-Fra:1 Mem:80.04M (Peak 80.04M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_pinky_Plate_1_R
-Fra:1 Mem:80.01M (Peak 80.04M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_Fin_2_L
-Fra:1 Mem:80.01M (Peak 80.04M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Rear_L_1
-Fra:1 Mem:80.04M (Peak 80.04M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Front_R_5
-Fra:1 Mem:80.06M (Peak 80.06M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_08
-Fra:1 Mem:80.11M (Peak 80.11M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Pelvis_Guard_2
-Fra:1 Mem:80.06M (Peak 80.11M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Outer_L_4
-Fra:1 Mem:80.09M (Peak 80.11M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_UpperArm_Outer_R_Under
-Fra:1 Mem:80.21M (Peak 80.21M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_pinky_Plate_2_R
-Fra:1 Mem:80.21M (Peak 80.21M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_Cap_2_L
-Fra:1 Mem:80.35M (Peak 80.35M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Rear_L_2
-Fra:1 Mem:80.75M (Peak 80.75M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Front_R_6
-Fra:1 Mem:80.73M (Peak 80.75M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_Top_08
-Fra:1 Mem:81.02M (Peak 81.02M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Pelvis_Guard_Under
-Fra:1 Mem:81.04M (Peak 81.04M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Outer_L_Under
-Fra:1 Mem:81.06M (Peak 81.06M) | Time:00:00.01 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_UpperArm_Rear_R_1
-Fra:1 Mem:81.09M (Peak 81.09M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_pinky_Claw_R
-Fra:1 Mem:81.09M (Peak 81.09M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_Fin_3_L
-Fra:1 Mem:81.12M (Peak 81.12M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Fin_L
-Fra:1 Mem:81.09M (Peak 81.12M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Front_R_Under
-Fra:1 Mem:81.10M (Peak 81.12M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_09
-Fra:1 Mem:81.14M (Peak 81.14M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_1_1
-Fra:1 Mem:81.34M (Peak 81.34M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_1_Keel
-Fra:1 Mem:81.35M (Peak 81.35M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Top_L
-Fra:1 Mem:81.35M (Peak 81.35M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_UpperArm_Rear_R_2
-Fra:1 Mem:83.19M (Peak 83.19M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Foot_L_1
-Fra:1 Mem:83.23M (Peak 83.23M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Rear_R_1
-Fra:1 Mem:83.25M (Peak 83.25M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_Top_09
-Fra:1 Mem:83.26M (Peak 83.26M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_1_2
-Fra:1 Mem:83.28M (Peak 83.28M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_1_Rib_L
-Fra:1 Mem:83.33M (Peak 83.33M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Collar_R_1
-Fra:1 Mem:83.36M (Peak 83.36M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Inner_L_1
-Fra:1 Mem:83.33M (Peak 83.36M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_UpperArm_Rear_R_Under
-Fra:1 Mem:83.39M (Peak 83.39M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Foot_L_2
-Fra:1 Mem:83.36M (Peak 83.39M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Rear_R_2
-Fra:1 Mem:83.29M (Peak 83.39M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_10
-Fra:1 Mem:83.40M (Peak 83.40M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_1_3
-Fra:1 Mem:83.46M (Peak 83.46M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_1_Under_L
-Fra:1 Mem:83.47M (Peak 83.47M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Collar_R_2
-Fra:1 Mem:83.52M (Peak 83.52M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Inner_L_2
-Fra:1 Mem:83.50M (Peak 83.52M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Elbow_Cap_R_1
-Fra:1 Mem:83.57M (Peak 83.57M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Foot_L_3
-Fra:1 Mem:83.56M (Peak 83.57M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Fin_R
-Fra:1 Mem:83.56M (Peak 83.57M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_Fin
-Fra:1 Mem:83.56M (Peak 83.57M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_1_4
-Fra:1 Mem:83.62M (Peak 83.62M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_1_Rib_R
-Fra:1 Mem:83.66M (Peak 83.66M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Collar_R_Under
-Fra:1 Mem:83.55M (Peak 83.66M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Head_Crest
-Fra:1 Mem:83.71M (Peak 83.71M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Inner_L_3
-Fra:1 Mem:83.72M (Peak 83.72M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Elbow_Cap_R_Under
-Fra:1 Mem:83.76M (Peak 83.76M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Heel_Spur_L
-Fra:1 Mem:83.74M (Peak 83.76M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Foot_R_1
-Fra:1 Mem:83.74M (Peak 83.76M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Hip_Guard_R_1
-Fra:1 Mem:83.84M (Peak 83.84M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_1_5
-Fra:1 Mem:83.84M (Peak 83.84M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_1_Under_R
-Fra:1 Mem:83.84M (Peak 83.84M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Jaw_Chin
-Fra:1 Mem:83.92M (Peak 83.92M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Inner_L_Under
-Fra:1 Mem:83.94M (Peak 83.94M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Outer_R_1
-Fra:1 Mem:83.96M (Peak 83.96M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_in_Plate_L
-Fra:1 Mem:83.96M (Peak 83.96M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Foot_R_2
-Fra:1 Mem:83.96M (Peak 83.96M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Hip_Guard_R_2
-Fra:1 Mem:83.97M (Peak 83.97M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_2_Keel
-Fra:1 Mem:84.04M (Peak 84.04M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_1_6
-Fra:1 Mem:84.08M (Peak 84.08M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Head_Brow_L
-Fra:1 Mem:84.05M (Peak 84.08M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Fin_L
-Fra:1 Mem:84.10M (Peak 84.10M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Outer_R_2
-Fra:1 Mem:84.08M (Peak 84.10M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_in_Claw_L
-Fra:1 Mem:84.13M (Peak 84.13M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Foot_R_3
-Fra:1 Mem:84.13M (Peak 84.13M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Hip_Guard_R_3
-Fra:1 Mem:84.15M (Peak 84.15M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_2_Rib_L
-Fra:1 Mem:84.05M (Peak 84.15M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_1_Under
-Fra:1 Mem:84.22M (Peak 84.22M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Head_Cheek_L
-Fra:1 Mem:84.24M (Peak 84.24M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Hand_L_1
-Fra:1 Mem:84.25M (Peak 84.25M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Outer_R_3
-Fra:1 Mem:84.26M (Peak 84.26M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_mid_Plate_L
-Fra:1 Mem:84.29M (Peak 84.29M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Heel_Spur_R
-Fra:1 Mem:84.29M (Peak 84.29M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Hip_Guard_R_Under
-Fra:1 Mem:84.29M (Peak 84.29M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_2_1
-Fra:1 Mem:84.38M (Peak 84.38M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_2_Under_L
-Fra:1 Mem:84.34M (Peak 84.38M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Head_Fin_L
-Fra:1 Mem:84.38M (Peak 84.38M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Hand_L_2
-Fra:1 Mem:84.40M (Peak 84.40M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Outer_R_4
-Fra:1 Mem:84.43M (Peak 84.43M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_mid_Claw_L
-Fra:1 Mem:84.45M (Peak 84.45M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_in_Plate_R
-Fra:1 Mem:84.41M (Peak 84.45M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_2_2
-Fra:1 Mem:84.47M (Peak 84.47M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_2_Rib_R
-Fra:1 Mem:84.49M (Peak 84.49M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Head_Cap_L
-Fra:1 Mem:84.51M (Peak 84.51M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_thumb_Plate_1_L
-Fra:1 Mem:84.50M (Peak 84.51M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Outer_R_Under
-Fra:1 Mem:84.50M (Peak 84.51M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_Fin_1_R
-Fra:1 Mem:84.56M (Peak 84.56M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_out_Plate_L
-Fra:1 Mem:84.56M (Peak 84.56M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_in_Claw_R
-Fra:1 Mem:84.55M (Peak 84.56M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_2_3
-Fra:1 Mem:84.58M (Peak 84.58M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_2_Under_R
-Fra:1 Mem:84.61M (Peak 84.61M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Jaw_Side_L
-Fra:1 Mem:84.62M (Peak 84.62M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_thumb_Plate_2_L
-Fra:1 Mem:84.63M (Peak 84.63M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Top_R
-Fra:1 Mem:84.65M (Peak 84.65M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_Cap_1_R
-Fra:1 Mem:84.67M (Peak 84.67M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_out_Claw_L
-Fra:1 Mem:84.67M (Peak 84.67M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_mid_Plate_R
-Fra:1 Mem:84.68M (Peak 84.68M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_3_Keel
-Fra:1 Mem:84.70M (Peak 84.70M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_2_4
-Fra:1 Mem:84.70M (Peak 84.70M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Head_Brow_R
-Fra:1 Mem:84.70M (Peak 84.70M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_thumb_Claw_L
-Fra:1 Mem:84.74M (Peak 84.74M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Inner_R_1
-Fra:1 Mem:84.76M (Peak 84.76M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_Fin_2_R
-Fra:1 Mem:84.79M (Peak 84.79M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Outer_L_1
-Fra:1 Mem:84.76M (Peak 84.79M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_back_Plate_L
-Fra:1 Mem:84.83M (Peak 84.83M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_mid_Claw_R
-Fra:1 Mem:84.83M (Peak 84.83M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_3_Rib_L
-Fra:1 Mem:84.83M (Peak 84.83M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_2_5
-Fra:1 Mem:84.89M (Peak 84.89M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Head_Cheek_R
-Fra:1 Mem:84.88M (Peak 84.89M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_index_Plate_1_L
-Fra:1 Mem:84.92M (Peak 84.92M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Inner_R_2
-Fra:1 Mem:84.89M (Peak 84.92M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_Cap_2_R
-Fra:1 Mem:84.80M (Peak 84.92M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Outer_L_2
-Fra:1 Mem:84.98M (Peak 84.98M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_back_Claw_L
-Fra:1 Mem:85.00M (Peak 85.00M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_out_Plate_R
-Fra:1 Mem:85.01M (Peak 85.01M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_3_Under_L
-Fra:1 Mem:85.02M (Peak 85.02M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_2_6
-Fra:1 Mem:85.04M (Peak 85.04M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Head_Fin_R
-Fra:1 Mem:85.04M (Peak 85.04M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_index_Plate_2_L
-Fra:1 Mem:85.05M (Peak 85.05M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Inner_R_3
-Fra:1 Mem:85.07M (Peak 85.07M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_Fin_3_R
-Fra:1 Mem:85.08M (Peak 85.08M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Outer_L_3
-Fra:1 Mem:85.07M (Peak 85.08M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Outer_R_1
-Fra:1 Mem:85.17M (Peak 85.17M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_out_Claw_R
-Fra:1 Mem:85.17M (Peak 85.17M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_3_Rib_R
-Fra:1 Mem:85.13M (Peak 85.17M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_2_Under
-Fra:1 Mem:85.20M (Peak 85.20M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Head_Cap_R
-Fra:1 Mem:85.08M (Peak 85.20M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_index_Claw_L
-Fra:1 Mem:85.22M (Peak 85.22M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Inner_R_Under
-Fra:1 Mem:85.21M (Peak 85.22M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_Cap_3_R
-Fra:1 Mem:85.22M (Peak 85.22M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Outer_L_4
-Fra:1 Mem:85.28M (Peak 85.28M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Outer_R_2
-Fra:1 Mem:85.28M (Peak 85.31M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_back_Plate_R
-Fra:1 Mem:85.32M (Peak 85.32M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_3_1
-Fra:1 Mem:85.34M (Peak 85.34M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_3_Under_R
-Fra:1 Mem:85.36M (Peak 85.36M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Jaw_Side_R
-Fra:1 Mem:85.37M (Peak 85.37M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_middle_Plate_1_L
-Fra:1 Mem:85.35M (Peak 85.37M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Fin_R
-Fra:1 Mem:85.41M (Peak 85.41M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Outer_L_Under
-Fra:1 Mem:85.37M (Peak 85.41M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Outer_R_3
-Fra:1 Mem:85.42M (Peak 85.42M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_back_Claw_R
-Fra:1 Mem:85.47M (Peak 85.47M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_01
-Fra:1 Mem:85.46M (Peak 85.47M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_3_2
-Fra:1 Mem:85.49M (Peak 85.49M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Throat_1
-Fra:1 Mem:85.49M (Peak 85.49M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shoulder_L_1
-Fra:1 Mem:85.55M (Peak 85.55M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_middle_Plate_2_L
-Fra:1 Mem:85.56M (Peak 85.56M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Hand_R_1
-Fra:1 Mem:85.57M (Peak 85.57M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Top_L
-Fra:1 Mem:85.58M (Peak 85.58M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Outer_R_4
-Fra:1 Mem:85.61M (Peak 85.61M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_Top_01
-Fra:1 Mem:85.61M (Peak 85.61M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_3_3
-Fra:1 Mem:85.63M (Peak 85.63M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Throat_2
-Fra:1 Mem:85.64M (Peak 85.64M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shoulder_L_2
-Fra:1 Mem:85.69M (Peak 85.69M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_middle_Claw_L
-Fra:1 Mem:85.69M (Peak 85.69M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Hand_R_2
-Fra:1 Mem:85.69M (Peak 85.69M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Rear_L_1
-Fra:1 Mem:85.73M (Peak 85.73M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Outer_R_Under
-Fra:1 Mem:85.75M (Peak 85.75M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_02
-Fra:1 Mem:85.78M (Peak 85.78M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_3_4
-Fra:1 Mem:85.79M (Peak 85.79M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Throat_3
-Fra:1 Mem:85.80M (Peak 85.80M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shoulder_L_3
-Fra:1 Mem:85.80M (Peak 85.80M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_ring_Plate_1_L
-Fra:1 Mem:85.85M (Peak 85.85M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_thumb_Plate_1_R
-Fra:1 Mem:85.84M (Peak 85.85M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Rear_L_2
-Fra:1 Mem:85.86M (Peak 85.86M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Top_R
-Fra:1 Mem:85.89M (Peak 85.89M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_Top_02
-Fra:1 Mem:85.89M (Peak 85.89M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_3_5
-Fra:1 Mem:85.91M (Peak 85.91M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Throat_4
-Fra:1 Mem:85.94M (Peak 85.94M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shoulder_L_Under
-Fra:1 Mem:85.92M (Peak 85.94M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_ring_Plate_2_L
-Fra:1 Mem:86.00M (Peak 86.00M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_thumb_Plate_2_R
-Fra:1 Mem:86.01M (Peak 86.01M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Rear_L_Under
-Fra:1 Mem:86.03M (Peak 86.03M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Rear_R_1
-Fra:1 Mem:85.89M (Peak 86.03M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_03
-Fra:1 Mem:86.08M (Peak 86.08M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_thumb_Claw_R
-Fra:1 Mem:86.05M (Peak 86.08M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_3_6
-Fra:1 Mem:86.07M (Peak 86.08M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Throat_5
-Fra:1 Mem:86.08M (Peak 86.08M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_UpperArm_Outer_L_1
-Fra:1 Mem:86.11M (Peak 86.11M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Knee_Cap_L_1
-Fra:1 Mem:86.14M (Peak 86.14M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Rear_R_2
-Fra:1 Mem:86.17M (Peak 86.17M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_Top_03
-Fra:1 Mem:86.18M (Peak 86.18M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_3_Under
-Fra:1 Mem:86.19M (Peak 86.19M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Collar_L_1
-Fra:1 Mem:86.22M (Peak 86.22M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_UpperArm_Outer_L_2
-Fra:1 Mem:86.25M (Peak 86.25M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_pinky_Plate_1_L
-Fra:1 Mem:86.25M (Peak 86.25M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_index_Plate_1_R
-Fra:1 Mem:86.27M (Peak 86.27M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Knee_Cap_L_2
-Fra:1 Mem:86.25M (Peak 86.27M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Rear_R_Under
-Fra:1 Mem:86.29M (Peak 86.29M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_04
-Fra:1 Mem:86.30M (Peak 86.30M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_index_Plate_2_R
-Fra:1 Mem:86.33M (Peak 86.33M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_4_1
-Fra:1 Mem:86.32M (Peak 86.33M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Collar_L_2
-Fra:1 Mem:86.38M (Peak 86.38M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_UpperArm_Outer_L_Under
-Fra:1 Mem:86.39M (Peak 86.39M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_pinky_Plate_2_L
-Fra:1 Mem:86.39M (Peak 86.39M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Knee_Cap_L_Under
-Fra:1 Mem:86.40M (Peak 86.40M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Knee_Cap_R_1
-Fra:1 Mem:86.46M (Peak 86.46M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_Top_04
-Fra:1 Mem:86.47M (Peak 86.47M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_index_Claw_R
-Fra:1 Mem:86.46M (Peak 86.47M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_4_2
-Fra:1 Mem:86.48M (Peak 86.48M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Collar_L_Under
-Fra:1 Mem:86.53M (Peak 86.53M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_UpperArm_Rear_L_1
-Fra:1 Mem:86.54M (Peak 86.54M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_pinky_Claw_L
-Fra:1 Mem:86.52M (Peak 86.54M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Front_L_1
-Fra:1 Mem:86.56M (Peak 86.56M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Knee_Cap_R_2
-Fra:1 Mem:86.58M (Peak 86.58M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_05
-Fra:1 Mem:86.59M (Peak 86.59M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_middle_Plate_1_R
-Fra:1 Mem:86.59M (Peak 86.59M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_4_3
-Fra:1 Mem:86.61M (Peak 86.61M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Hip_Guard_L_1
-Fra:1 Mem:86.65M (Peak 86.65M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_UpperArm_Rear_L_2
-Fra:1 Mem:86.65M (Peak 86.65M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shoulder_R_1
-Fra:1 Mem:86.69M (Peak 86.69M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Front_L_2
-Fra:1 Mem:86.75M (Peak 86.75M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Knee_Cap_R_Under
-Fra:1 Mem:86.78M (Peak 86.78M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_Top_05
-Fra:1 Mem:86.81M (Peak 86.81M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Hip_Guard_L_2
-Fra:1 Mem:86.80M (Peak 86.81M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_UpperArm_Rear_L_Under
-Fra:1 Mem:86.83M (Peak 86.83M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_middle_Plate_2_R
-Fra:1 Mem:86.83M (Peak 86.83M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Front_L_3
-Fra:1 Mem:86.85M (Peak 86.85M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Inner_Cables
-Fra:1 Mem:85.22M (Peak 89.33M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
-Fra:1 Mem:62.33M (Peak 89.33M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Waiting for render to start
-Fra:1 Mem:62.33M (Peak 89.33M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Scene
-Fra:1 Mem:62.33M (Peak 89.33M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Shaders
-Fra:1 Mem:62.43M (Peak 89.33M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
-Fra:1 Mem:62.43M (Peak 89.33M) | Time:00:00.05 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Procedurals
-Fra:1 Mem:62.43M (Peak 89.33M) | Time:00:00.05 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Background
-Fra:1 Mem:62.43M (Peak 89.33M) | Time:00:00.05 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Camera
-Fra:1 Mem:62.43M (Peak 89.33M) | Time:00:00.05 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Meshes Flags
-Fra:1 Mem:62.43M (Peak 89.33M) | Time:00:00.05 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Objects
-Fra:1 Mem:62.43M (Peak 89.33M) | Time:00:00.05 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
-Fra:1 Mem:62.49M (Peak 89.33M) | Time:00:00.05 | Mem:0.07M, Peak:0.07M | Scene, ViewLayer | Updating Particle Systems
-Fra:1 Mem:62.49M (Peak 89.33M) | Time:00:00.05 | Mem:0.07M, Peak:0.07M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
-Fra:1 Mem:62.49M (Peak 89.33M) | Time:00:00.05 | Mem:0.07M, Peak:0.07M | Scene, ViewLayer | Updating Meshes
-Fra:1 Mem:62.49M (Peak 89.33M) | Time:00:00.05 | Mem:0.07M, Peak:0.07M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
-Fra:1 Mem:62.49M (Peak 89.33M) | Time:00:00.05 | Mem:0.07M, Peak:0.07M | Scene, ViewLayer | Updating Mesh | Computing attributes
-Fra:1 Mem:63.82M (Peak 89.33M) | Time:00:00.05 | Mem:0.09M, Peak:0.09M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
-Fra:1 Mem:63.78M (Peak 89.33M) | Time:00:00.05 | Mem:1.37M, Peak:1.37M | Scene, ViewLayer | Updating Scene BVH | Building
-Fra:1 Mem:63.79M (Peak 89.33M) | Time:00:00.05 | Mem:1.37M, Peak:1.37M | Scene, ViewLayer | Updating Scene BVH | Building BVH
-Fra:1 Mem:63.79M (Peak 89.33M) | Time:00:00.05 | Mem:4.37M, Peak:4.37M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
-Fra:1 Mem:63.79M (Peak 89.33M) | Time:00:00.07 | Mem:7.64M, Peak:10.64M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
-Fra:1 Mem:63.79M (Peak 89.33M) | Time:00:00.07 | Mem:7.64M, Peak:10.64M | Scene, ViewLayer | Updating Mesh | Computing normals
-Fra:1 Mem:67.84M (Peak 89.33M) | Time:00:00.07 | Mem:7.64M, Peak:10.64M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
-Fra:1 Mem:67.84M (Peak 89.33M) | Time:00:00.07 | Mem:11.69M, Peak:11.69M | Scene, ViewLayer | Updating Objects Flags
-Fra:1 Mem:67.84M (Peak 89.33M) | Time:00:00.07 | Mem:11.70M, Peak:11.70M | Scene, ViewLayer | Updating Primitive Offsets
-Fra:1 Mem:67.84M (Peak 89.33M) | Time:00:00.07 | Mem:11.70M, Peak:11.70M | Scene, ViewLayer | Updating Images
-Fra:1 Mem:67.84M (Peak 89.33M) | Time:00:00.07 | Mem:11.70M, Peak:11.70M | Scene, ViewLayer | Updating Camera Volume
-Fra:1 Mem:67.84M (Peak 89.33M) | Time:00:00.07 | Mem:11.70M, Peak:11.70M | Scene, ViewLayer | Updating Lookup Tables
-Fra:1 Mem:67.84M (Peak 89.33M) | Time:00:00.07 | Mem:11.78M, Peak:11.78M | Scene, ViewLayer | Updating Lights
-Fra:1 Mem:67.84M (Peak 89.33M) | Time:00:00.07 | Mem:11.78M, Peak:11.78M | Scene, ViewLayer | Updating Lights | Computing tree
-Fra:1 Mem:67.93M (Peak 89.33M) | Time:00:00.07 | Mem:11.86M, Peak:11.86M | Scene, ViewLayer | Updating Integrator
-Fra:1 Mem:67.93M (Peak 89.33M) | Time:00:00.07 | Mem:11.86M, Peak:11.86M | Scene, ViewLayer | Updating Film
-Fra:1 Mem:67.93M (Peak 89.33M) | Time:00:00.07 | Mem:11.78M, Peak:11.86M | Scene, ViewLayer | Updating Lookup Tables
-Fra:1 Mem:67.93M (Peak 89.33M) | Time:00:00.07 | Mem:11.87M, Peak:11.87M | Scene, ViewLayer | Updating Baking
-Fra:1 Mem:67.93M (Peak 89.33M) | Time:00:00.07 | Mem:11.87M, Peak:11.87M | Scene, ViewLayer | Updating Device | Writing constant memory
-Fra:1 Mem:67.94M (Peak 89.33M) | Time:00:00.07 | Mem:11.87M, Peak:11.87M | Scene, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
-Fra:1 Mem:67.94M (Peak 89.33M) | Time:00:00.07 | Mem:11.87M, Peak:11.87M | Scene, ViewLayer | Sample 0/24
-Fra:1 Mem:105.09M (Peak 105.09M) | Time:00:00.30 | Remaining:00:05.37 | Mem:48.98M, Peak:48.98M | Scene, ViewLayer | Sample 1/24
-Fra:1 Mem:120.72M (Peak 144.16M) | Time:00:10.68 | Mem:48.98M, Peak:48.98M | Scene, ViewLayer | Sample 24/24
-Fra:1 Mem:120.72M (Peak 144.16M) | Time:00:10.68 | Mem:48.98M, Peak:48.98M | Scene, ViewLayer | Finished
+Fra:1 Mem:76.40M (Peak 76.40M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Elbow_Cap_L_1
+Fra:1 Mem:76.43M (Peak 76.43M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shoulder_R_2
+Fra:1 Mem:76.47M (Peak 76.47M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_middle_Claw_R
+Fra:1 Mem:76.47M (Peak 76.47M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Front_L_4
+Fra:1 Mem:76.49M (Peak 76.49M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Front_R_1
+Fra:1 Mem:76.52M (Peak 76.52M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_06
+Fra:1 Mem:76.54M (Peak 76.54M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_4_5
+Fra:1 Mem:76.56M (Peak 76.56M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Hip_Guard_L_Under
+Fra:1 Mem:76.66M (Peak 76.66M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Rim
+Fra:1 Mem:76.64M (Peak 76.66M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Fill
+Fra:1 Mem:76.64M (Peak 76.66M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Key
+Fra:1 Mem:76.65M (Peak 76.66M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Inner_Parts
+Fra:1 Mem:76.68M (Peak 76.68M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Elbow_Cap_L_Under
+Fra:1 Mem:76.74M (Peak 76.74M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shoulder_R_3
+Fra:1 Mem:76.95M (Peak 76.95M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_ring_Plate_1_R
+Fra:1 Mem:76.96M (Peak 76.96M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Front_L_5
+Fra:1 Mem:77.00M (Peak 77.00M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Front_R_2
+Fra:1 Mem:77.03M (Peak 77.03M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_Top_06
+Fra:1 Mem:77.25M (Peak 77.25M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_4_6
+Fra:1 Mem:77.27M (Peak 77.27M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Outer_L_1
+Fra:1 Mem:77.29M (Peak 77.29M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shoulder_R_Under
+Fra:1 Mem:79.73M (Peak 79.75M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_ring_Plate_2_R
+Fra:1 Mem:79.73M (Peak 79.75M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_Fin_1_L
+Fra:1 Mem:79.74M (Peak 79.75M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Front_L_6
+Fra:1 Mem:79.77M (Peak 79.77M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Front_R_3
+Fra:1 Mem:79.79M (Peak 79.79M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_07
+Fra:1 Mem:79.85M (Peak 79.85M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_4_Under
+Fra:1 Mem:80.01M (Peak 80.01M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Outer_L_2
+Fra:1 Mem:80.65M (Peak 80.65M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_UpperArm_Outer_R_1
+Fra:1 Mem:80.62M (Peak 80.65M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_ring_Claw_R
+Fra:1 Mem:80.63M (Peak 80.65M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_Cap_1_L
+Fra:1 Mem:80.53M (Peak 80.65M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Front_L_Under
+Fra:1 Mem:80.81M (Peak 80.81M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Front_R_4
+Fra:1 Mem:81.50M (Peak 81.50M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_Top_07
+Fra:1 Mem:81.52M (Peak 81.52M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Pelvis_Guard_1
+Fra:1 Mem:81.59M (Peak 81.59M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Outer_L_3
+Fra:1 Mem:81.66M (Peak 81.66M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_UpperArm_Outer_R_2
+Fra:1 Mem:82.72M (Peak 82.73M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_pinky_Plate_1_R
+Fra:1 Mem:82.73M (Peak 82.73M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_Fin_2_L
+Fra:1 Mem:82.74M (Peak 82.74M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Rear_L_1
+Fra:1 Mem:82.76M (Peak 82.76M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Front_R_5
+Fra:1 Mem:82.78M (Peak 82.78M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_08
+Fra:1 Mem:82.80M (Peak 82.80M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Pelvis_Guard_2
+Fra:1 Mem:82.84M (Peak 82.84M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Outer_L_4
+Fra:1 Mem:82.87M (Peak 82.87M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_UpperArm_Outer_R_Under
+Fra:1 Mem:82.89M (Peak 82.89M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_pinky_Plate_2_R
+Fra:1 Mem:82.90M (Peak 82.90M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_Cap_2_L
+Fra:1 Mem:82.93M (Peak 82.93M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Rear_L_2
+Fra:1 Mem:82.96M (Peak 82.96M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Front_R_6
+Fra:1 Mem:82.98M (Peak 82.98M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_Top_08
+Fra:1 Mem:82.98M (Peak 82.98M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Pelvis_Guard_Under
+Fra:1 Mem:83.01M (Peak 83.01M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Outer_L_Under
+Fra:1 Mem:83.04M (Peak 83.04M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_UpperArm_Rear_R_1
+Fra:1 Mem:83.05M (Peak 83.05M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_pinky_Claw_R
+Fra:1 Mem:83.06M (Peak 83.06M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_Fin_3_L
+Fra:1 Mem:83.07M (Peak 83.07M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Fin_L
+Fra:1 Mem:83.08M (Peak 83.08M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Front_R_Under
+Fra:1 Mem:83.11M (Peak 83.11M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_09
+Fra:1 Mem:83.12M (Peak 83.12M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_1_1
+Fra:1 Mem:83.15M (Peak 83.15M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_1_Keel
+Fra:1 Mem:83.21M (Peak 83.21M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Top_L
+Fra:1 Mem:83.21M (Peak 83.21M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_UpperArm_Rear_R_2
+Fra:1 Mem:83.24M (Peak 83.24M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_Cap_3_L
+Fra:1 Mem:83.11M (Peak 83.24M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Foot_L_1
+Fra:1 Mem:83.23M (Peak 83.24M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Rear_R_1
+Fra:1 Mem:83.29M (Peak 83.29M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_Top_09
+Fra:1 Mem:83.30M (Peak 83.30M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_1_2
+Fra:1 Mem:83.31M (Peak 83.31M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_1_Rib_L
+Fra:1 Mem:83.37M (Peak 83.37M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Collar_R_1
+Fra:1 Mem:83.38M (Peak 83.38M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Inner_L_1
+Fra:1 Mem:83.41M (Peak 83.41M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_UpperArm_Rear_R_Under
+Fra:1 Mem:83.42M (Peak 83.42M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Foot_L_2
+Fra:1 Mem:83.44M (Peak 83.44M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Rear_R_2
+Fra:1 Mem:83.46M (Peak 83.46M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_10
+Fra:1 Mem:83.47M (Peak 83.47M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_1_3
+Fra:1 Mem:83.36M (Peak 83.47M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_1_Under_L
+Fra:1 Mem:83.54M (Peak 83.54M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Collar_R_2
+Fra:1 Mem:83.57M (Peak 83.57M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Inner_L_2
+Fra:1 Mem:83.54M (Peak 83.57M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Elbow_Cap_R_1
+Fra:1 Mem:83.59M (Peak 83.59M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Foot_L_3
+Fra:1 Mem:83.59M (Peak 83.59M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_Fin
+Fra:1 Mem:83.63M (Peak 83.63M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_1_4
+Fra:1 Mem:83.64M (Peak 83.64M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_1_Rib_R
+Fra:1 Mem:83.71M (Peak 83.71M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Collar_R_Under
+Fra:1 Mem:83.76M (Peak 83.76M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Head_Crest
+Fra:1 Mem:83.72M (Peak 83.76M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Inner_L_3
+Fra:1 Mem:83.78M (Peak 83.78M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Elbow_Cap_R_Under
+Fra:1 Mem:83.82M (Peak 83.82M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Heel_Spur_L
+Fra:1 Mem:83.84M (Peak 83.84M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Foot_R_1
+Fra:1 Mem:83.80M (Peak 83.84M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Hip_Guard_R_1
+Fra:1 Mem:83.88M (Peak 83.88M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_1_5
+Fra:1 Mem:83.85M (Peak 83.88M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_1_Under_R
+Fra:1 Mem:83.92M (Peak 83.92M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Jaw_Chin
+Fra:1 Mem:83.92M (Peak 83.92M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Inner_L_Under
+Fra:1 Mem:83.96M (Peak 83.96M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Outer_R_1
+Fra:1 Mem:83.97M (Peak 83.97M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_in_Plate_L
+Fra:1 Mem:83.99M (Peak 83.99M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Foot_R_2
+Fra:1 Mem:84.01M (Peak 84.01M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Hip_Guard_R_2
+Fra:1 Mem:84.02M (Peak 84.02M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_2_Keel
+Fra:1 Mem:84.06M (Peak 84.06M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_1_6
+Fra:1 Mem:84.08M (Peak 84.08M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Head_Brow_L
+Fra:1 Mem:84.09M (Peak 84.09M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Fin_L
+Fra:1 Mem:84.10M (Peak 84.10M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Outer_R_2
+Fra:1 Mem:84.13M (Peak 84.13M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_in_Claw_L
+Fra:1 Mem:84.15M (Peak 84.15M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Foot_R_3
+Fra:1 Mem:84.15M (Peak 84.15M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Hip_Guard_R_3
+Fra:1 Mem:84.17M (Peak 84.17M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_2_Rib_L
+Fra:1 Mem:84.22M (Peak 84.22M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_1_Under
+Fra:1 Mem:84.25M (Peak 84.25M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Head_Cheek_L
+Fra:1 Mem:84.23M (Peak 84.25M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Hand_L_1
+Fra:1 Mem:84.29M (Peak 84.29M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Outer_R_3
+Fra:1 Mem:84.26M (Peak 84.29M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_mid_Plate_L
+Fra:1 Mem:84.31M (Peak 84.31M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Heel_Spur_R
+Fra:1 Mem:84.31M (Peak 84.31M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Hip_Guard_R_Under
+Fra:1 Mem:84.31M (Peak 84.31M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_2_1
+Fra:1 Mem:84.35M (Peak 84.35M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_2_Under_L
+Fra:1 Mem:84.35M (Peak 84.35M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Head_Fin_L
+Fra:1 Mem:84.40M (Peak 84.40M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Hand_L_2
+Fra:1 Mem:84.46M (Peak 84.46M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Outer_R_4
+Fra:1 Mem:84.48M (Peak 84.48M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_mid_Claw_L
+Fra:1 Mem:84.49M (Peak 84.49M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_in_Plate_R
+Fra:1 Mem:84.48M (Peak 84.49M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_2_2
+Fra:1 Mem:84.50M (Peak 84.50M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_2_Rib_R
+Fra:1 Mem:84.55M (Peak 84.55M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Head_Cap_L
+Fra:1 Mem:84.54M (Peak 84.55M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_thumb_Plate_1_L
+Fra:1 Mem:84.55M (Peak 84.55M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Outer_R_Under
+Fra:1 Mem:84.58M (Peak 84.58M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_Fin_1_R
+Fra:1 Mem:84.60M (Peak 84.60M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_out_Plate_L
+Fra:1 Mem:84.60M (Peak 84.60M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_in_Claw_R
+Fra:1 Mem:84.60M (Peak 84.60M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_2_3
+Fra:1 Mem:84.61M (Peak 84.61M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_2_Under_R
+Fra:1 Mem:84.64M (Peak 84.64M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Jaw_Side_L
+Fra:1 Mem:84.65M (Peak 84.65M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_thumb_Plate_2_L
+Fra:1 Mem:84.66M (Peak 84.66M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Top_R
+Fra:1 Mem:84.53M (Peak 84.66M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_Cap_1_R
+Fra:1 Mem:84.67M (Peak 84.67M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_out_Claw_L
+Fra:1 Mem:84.68M (Peak 84.68M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_mid_Plate_R
+Fra:1 Mem:84.68M (Peak 84.68M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_3_Keel
+Fra:1 Mem:84.72M (Peak 84.72M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_2_4
+Fra:1 Mem:84.76M (Peak 84.76M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Head_Brow_R
+Fra:1 Mem:84.73M (Peak 84.76M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_thumb_Claw_L
+Fra:1 Mem:84.76M (Peak 84.76M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Inner_R_1
+Fra:1 Mem:84.75M (Peak 84.76M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_Fin_2_R
+Fra:1 Mem:84.79M (Peak 84.79M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Outer_L_1
+Fra:1 Mem:84.81M (Peak 84.81M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_back_Plate_L
+Fra:1 Mem:84.85M (Peak 84.85M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_mid_Claw_R
+Fra:1 Mem:84.83M (Peak 84.85M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_3_Rib_L
+Fra:1 Mem:84.82M (Peak 84.85M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_2_5
+Fra:1 Mem:84.76M (Peak 84.85M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Head_Cheek_R
+Fra:1 Mem:84.92M (Peak 84.92M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_index_Plate_1_L
+Fra:1 Mem:84.92M (Peak 84.92M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Inner_R_2
+Fra:1 Mem:84.95M (Peak 84.95M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_Cap_2_R
+Fra:1 Mem:84.95M (Peak 84.95M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Outer_L_2
+Fra:1 Mem:84.96M (Peak 84.96M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_out_Plate_R
+Fra:1 Mem:85.06M (Peak 85.06M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_3_Under_L
+Fra:1 Mem:85.11M (Peak 85.11M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_2_6
+Fra:1 Mem:85.05M (Peak 85.11M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Head_Fin_R
+Fra:1 Mem:85.09M (Peak 85.11M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_index_Plate_2_L
+Fra:1 Mem:85.10M (Peak 85.11M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Inner_R_3
+Fra:1 Mem:85.12M (Peak 85.12M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_Fin_3_R
+Fra:1 Mem:85.11M (Peak 85.12M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Outer_L_3
+Fra:1 Mem:85.11M (Peak 85.12M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Outer_R_1
+Fra:1 Mem:85.20M (Peak 85.20M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_out_Claw_R
+Fra:1 Mem:85.19M (Peak 85.20M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_3_Rib_R
+Fra:1 Mem:85.18M (Peak 85.20M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_2_Under
+Fra:1 Mem:85.25M (Peak 85.25M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Head_Cap_R
+Fra:1 Mem:85.24M (Peak 85.25M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_index_Claw_L
+Fra:1 Mem:85.24M (Peak 85.25M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Inner_R_Under
+Fra:1 Mem:85.28M (Peak 85.28M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_Cap_3_R
+Fra:1 Mem:85.28M (Peak 85.28M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Outer_L_4
+Fra:1 Mem:85.27M (Peak 85.28M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Outer_R_2
+Fra:1 Mem:85.38M (Peak 85.38M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_back_Plate_R
+Fra:1 Mem:85.38M (Peak 85.38M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_3_1
+Fra:1 Mem:85.39M (Peak 85.39M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_3_Under_R
+Fra:1 Mem:85.28M (Peak 85.39M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Jaw_Side_R
+Fra:1 Mem:85.45M (Peak 85.45M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_middle_Plate_1_L
+Fra:1 Mem:85.45M (Peak 85.45M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Fin_R
+Fra:1 Mem:85.47M (Peak 85.47M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Outer_L_Under
+Fra:1 Mem:85.49M (Peak 85.49M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Outer_R_3
+Fra:1 Mem:85.51M (Peak 85.51M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_back_Claw_R
+Fra:1 Mem:85.52M (Peak 85.52M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_01
+Fra:1 Mem:85.54M (Peak 85.54M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_3_2
+Fra:1 Mem:85.57M (Peak 85.57M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Throat_1
+Fra:1 Mem:85.56M (Peak 85.57M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shoulder_L_1
+Fra:1 Mem:85.60M (Peak 85.60M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_middle_Plate_2_L
+Fra:1 Mem:85.60M (Peak 85.60M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Hand_R_1
+Fra:1 Mem:85.60M (Peak 85.60M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Top_L
+Fra:1 Mem:85.63M (Peak 85.63M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Outer_R_4
+Fra:1 Mem:85.66M (Peak 85.66M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_Top_01
+Fra:1 Mem:85.67M (Peak 85.67M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_3_3
+Fra:1 Mem:85.66M (Peak 85.67M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Throat_2
+Fra:1 Mem:85.68M (Peak 85.68M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shoulder_L_2
+Fra:1 Mem:85.68M (Peak 85.68M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_middle_Claw_L
+Fra:1 Mem:85.73M (Peak 85.73M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Hand_R_2
+Fra:1 Mem:85.78M (Peak 85.78M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Rear_L_1
+Fra:1 Mem:85.74M (Peak 85.78M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Outer_R_Under
+Fra:1 Mem:85.81M (Peak 85.81M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_02
+Fra:1 Mem:85.68M (Peak 85.81M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_3_4
+Fra:1 Mem:85.84M (Peak 85.84M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Throat_3
+Fra:1 Mem:85.84M (Peak 85.84M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shoulder_L_3
+Fra:1 Mem:85.84M (Peak 85.84M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_ring_Plate_1_L
+Fra:1 Mem:85.90M (Peak 85.90M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_thumb_Plate_1_R
+Fra:1 Mem:85.88M (Peak 85.90M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Rear_L_2
+Fra:1 Mem:85.88M (Peak 85.90M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Top_R
+Fra:1 Mem:85.92M (Peak 85.92M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_Top_02
+Fra:1 Mem:85.92M (Peak 85.92M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_3_5
+Fra:1 Mem:85.97M (Peak 85.97M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Throat_4
+Fra:1 Mem:85.98M (Peak 85.98M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shoulder_L_Under
+Fra:1 Mem:85.99M (Peak 85.99M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_ring_Plate_2_L
+Fra:1 Mem:85.99M (Peak 85.99M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_thumb_Plate_2_R
+Fra:1 Mem:86.00M (Peak 86.00M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Rear_L_Under
+Fra:1 Mem:86.08M (Peak 86.08M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Rear_R_1
+Fra:1 Mem:85.49M (Peak 86.08M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_03
+Fra:1 Mem:85.50M (Peak 86.08M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Throat_5
+Fra:1 Mem:83.23M (Peak 86.08M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_UpperArm_Outer_L_1
+Fra:1 Mem:83.23M (Peak 86.08M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_ring_Claw_L
+Fra:1 Mem:83.26M (Peak 86.08M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_thumb_Claw_R
+Fra:1 Mem:83.28M (Peak 86.08M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Knee_Cap_L_1
+Fra:1 Mem:83.25M (Peak 86.08M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Rear_R_2
+Fra:1 Mem:83.80M (Peak 86.08M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_Top_03
+Fra:1 Mem:83.80M (Peak 86.08M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_index_Plate_1_R
+Fra:1 Mem:83.97M (Peak 86.08M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_3_Under
+Fra:1 Mem:83.96M (Peak 86.08M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Collar_L_1
+Fra:1 Mem:84.04M (Peak 86.08M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_UpperArm_Outer_L_2
+Fra:1 Mem:84.01M (Peak 86.08M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_pinky_Plate_1_L
+Fra:1 Mem:84.20M (Peak 86.08M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Knee_Cap_L_2
+Fra:1 Mem:84.36M (Peak 86.08M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Rear_R_Under
+Fra:1 Mem:84.39M (Peak 86.08M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_04
+Fra:1 Mem:84.39M (Peak 86.08M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_index_Plate_2_R
+Fra:1 Mem:84.39M (Peak 86.08M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_4_1
+Fra:1 Mem:84.40M (Peak 86.08M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Collar_L_2
+Fra:1 Mem:84.31M (Peak 86.08M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_UpperArm_Outer_L_Under
+Fra:1 Mem:84.34M (Peak 86.08M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_pinky_Plate_2_L
+Fra:1 Mem:84.33M (Peak 86.08M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Knee_Cap_L_Under
+Fra:1 Mem:84.36M (Peak 86.08M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Knee_Cap_R_1
+Fra:1 Mem:84.39M (Peak 86.08M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_Top_04
+Fra:1 Mem:84.39M (Peak 86.08M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_index_Claw_R
+Fra:1 Mem:84.40M (Peak 86.08M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_4_2
+Fra:1 Mem:84.42M (Peak 86.08M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Collar_L_Under
+Fra:1 Mem:84.45M (Peak 86.08M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_UpperArm_Rear_L_1
+Fra:1 Mem:84.49M (Peak 86.08M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_pinky_Claw_L
+Fra:1 Mem:84.46M (Peak 86.08M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Front_L_1
+Fra:1 Mem:84.46M (Peak 86.08M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Knee_Cap_R_2
+Fra:1 Mem:84.52M (Peak 86.08M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_05
+Fra:1 Mem:84.51M (Peak 86.08M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_middle_Plate_1_R
+Fra:1 Mem:84.52M (Peak 86.08M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_4_3
+Fra:1 Mem:84.54M (Peak 86.08M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Hip_Guard_L_1
+Fra:1 Mem:84.57M (Peak 86.08M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_UpperArm_Rear_L_2
+Fra:1 Mem:84.60M (Peak 86.08M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shoulder_R_1
+Fra:1 Mem:84.57M (Peak 86.08M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Front_L_2
+Fra:1 Mem:84.64M (Peak 86.08M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Knee_Cap_R_Under
+Fra:1 Mem:84.66M (Peak 86.08M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_Top_05
+Fra:1 Mem:84.66M (Peak 86.08M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Hip_Guard_L_2
+Fra:1 Mem:84.70M (Peak 86.08M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_UpperArm_Rear_L_Under
+Fra:1 Mem:84.71M (Peak 86.08M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_middle_Plate_2_R
+Fra:1 Mem:84.72M (Peak 86.08M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Front_L_3
+Fra:1 Mem:84.70M (Peak 86.08M) | Time:00:00.04 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Inner_Cables
+Fra:1 Mem:85.22M (Peak 88.97M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:1 Mem:62.33M (Peak 88.97M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:62.33M (Peak 88.97M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:62.33M (Peak 88.97M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:62.43M (Peak 88.97M) | Time:00:00.06 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:62.43M (Peak 88.97M) | Time:00:00.06 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:62.43M (Peak 88.97M) | Time:00:00.06 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:62.43M (Peak 88.97M) | Time:00:00.06 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:62.43M (Peak 88.97M) | Time:00:00.06 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:62.43M (Peak 88.97M) | Time:00:00.06 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:62.43M (Peak 88.97M) | Time:00:00.06 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:62.49M (Peak 88.97M) | Time:00:00.06 | Mem:0.07M, Peak:0.07M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:62.49M (Peak 88.97M) | Time:00:00.06 | Mem:0.07M, Peak:0.07M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:62.49M (Peak 88.97M) | Time:00:00.06 | Mem:0.07M, Peak:0.07M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:62.49M (Peak 88.97M) | Time:00:00.06 | Mem:0.07M, Peak:0.07M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:62.49M (Peak 88.97M) | Time:00:00.06 | Mem:0.07M, Peak:0.07M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:63.82M (Peak 88.97M) | Time:00:00.06 | Mem:0.09M, Peak:0.09M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:63.78M (Peak 88.97M) | Time:00:00.06 | Mem:1.37M, Peak:1.37M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:63.79M (Peak 88.97M) | Time:00:00.06 | Mem:1.37M, Peak:1.37M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:63.79M (Peak 88.97M) | Time:00:00.06 | Mem:4.37M, Peak:4.37M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:63.79M (Peak 88.97M) | Time:00:00.07 | Mem:7.64M, Peak:10.64M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:63.79M (Peak 88.97M) | Time:00:00.07 | Mem:7.64M, Peak:10.64M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:67.84M (Peak 88.97M) | Time:00:00.08 | Mem:7.64M, Peak:10.64M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:67.84M (Peak 88.97M) | Time:00:00.08 | Mem:11.69M, Peak:11.69M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:67.84M (Peak 88.97M) | Time:00:00.08 | Mem:11.70M, Peak:11.70M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:67.84M (Peak 88.97M) | Time:00:00.08 | Mem:11.70M, Peak:11.70M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:67.84M (Peak 88.97M) | Time:00:00.08 | Mem:11.70M, Peak:11.70M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:67.84M (Peak 88.97M) | Time:00:00.08 | Mem:11.70M, Peak:11.70M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:67.84M (Peak 88.97M) | Time:00:00.08 | Mem:11.78M, Peak:11.78M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:67.84M (Peak 88.97M) | Time:00:00.08 | Mem:11.78M, Peak:11.78M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:67.93M (Peak 88.97M) | Time:00:00.08 | Mem:11.86M, Peak:11.86M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:67.93M (Peak 88.97M) | Time:00:00.08 | Mem:11.86M, Peak:11.86M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:67.93M (Peak 88.97M) | Time:00:00.08 | Mem:11.78M, Peak:11.86M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:67.93M (Peak 88.97M) | Time:00:00.08 | Mem:11.87M, Peak:11.87M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:67.93M (Peak 88.97M) | Time:00:00.08 | Mem:11.87M, Peak:11.87M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:67.94M (Peak 88.97M) | Time:00:00.08 | Mem:11.87M, Peak:11.87M | Scene, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
+Fra:1 Mem:67.94M (Peak 88.97M) | Time:00:00.08 | Mem:11.87M, Peak:11.87M | Scene, ViewLayer | Sample 0/24
+Fra:1 Mem:105.09M (Peak 105.09M) | Time:00:00.28 | Remaining:00:04.73 | Mem:48.98M, Peak:48.98M | Scene, ViewLayer | Sample 1/24
+Fra:1 Mem:120.72M (Peak 144.16M) | Time:00:08.02 | Mem:48.98M, Peak:48.98M | Scene, ViewLayer | Sample 24/24
+Fra:1 Mem:120.72M (Peak 144.16M) | Time:00:08.02 | Mem:48.98M, Peak:48.98M | Scene, ViewLayer | Finished
 Saved: '/home/runner/work/character-lab/character-lab/blend_test/Harrow_a.png'
-Time: 00:10.79 (Saving: 00:00.10)
+Time: 00:08.13 (Saving: 00:00.11)
 
 Fra:61 Mem:78.44M (Peak 78.44M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_4_4
-Fra:61 Mem:78.44M (Peak 78.44M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Elbow_Cap_L_1
-Fra:61 Mem:78.57M (Peak 78.57M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shoulder_R_2
-Fra:61 Mem:78.51M (Peak 78.57M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_middle_Claw_R
-Fra:61 Mem:78.51M (Peak 78.57M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Front_L_4
+Fra:61 Mem:78.44M (Peak 78.44M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Hip_Guard_L_3
+Fra:61 Mem:78.48M (Peak 78.48M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Elbow_Cap_L_1
+Fra:61 Mem:78.49M (Peak 78.49M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shoulder_R_2
+Fra:61 Mem:78.54M (Peak 78.54M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_middle_Claw_R
+Fra:61 Mem:78.53M (Peak 78.54M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Front_L_4
 Fra:61 Mem:78.57M (Peak 78.57M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Front_R_1
 Fra:61 Mem:78.59M (Peak 78.59M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_06
 Fra:61 Mem:78.60M (Peak 78.60M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_4_5
-Fra:61 Mem:78.60M (Peak 78.60M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Hip_Guard_L_Under
-Fra:61 Mem:78.60M (Peak 78.60M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Elbow_Cap_L_Under
-Fra:61 Mem:78.62M (Peak 78.62M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shoulder_R_3
-Fra:61 Mem:78.66M (Peak 78.66M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_ring_Plate_1_R
-Fra:61 Mem:78.67M (Peak 78.67M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Front_L_5
-Fra:61 Mem:78.72M (Peak 78.72M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Front_R_2
-Fra:61 Mem:78.74M (Peak 78.74M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_Top_06
-Fra:61 Mem:78.73M (Peak 78.74M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_4_6
-Fra:61 Mem:78.74M (Peak 78.74M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Outer_L_1
-Fra:61 Mem:78.74M (Peak 78.74M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shoulder_R_Under
-Fra:61 Mem:78.83M (Peak 78.83M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_ring_Plate_2_R
+Fra:61 Mem:78.61M (Peak 78.61M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Hip_Guard_L_Under
+Fra:61 Mem:78.63M (Peak 78.63M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Elbow_Cap_L_Under
+Fra:61 Mem:78.67M (Peak 78.67M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shoulder_R_3
+Fra:61 Mem:78.70M (Peak 78.70M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_ring_Plate_1_R
+Fra:61 Mem:78.70M (Peak 78.70M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Front_L_5
+Fra:61 Mem:78.70M (Peak 78.70M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Front_R_2
+Fra:61 Mem:78.73M (Peak 78.73M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_Top_06
+Fra:61 Mem:78.73M (Peak 78.73M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_4_6
+Fra:61 Mem:78.76M (Peak 78.76M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Outer_L_1
+Fra:61 Mem:78.78M (Peak 78.78M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shoulder_R_Under
+Fra:61 Mem:78.80M (Peak 78.80M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_ring_Plate_2_R
 Fra:61 Mem:78.83M (Peak 78.83M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_Fin_1_L
-Fra:61 Mem:78.81M (Peak 78.83M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Front_L_6
-Fra:61 Mem:78.84M (Peak 78.84M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Front_R_3
-Fra:61 Mem:78.83M (Peak 78.84M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_07
-Fra:61 Mem:78.88M (Peak 78.88M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_4_Under
-Fra:61 Mem:78.87M (Peak 78.88M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Outer_L_2
-Fra:61 Mem:78.91M (Peak 78.91M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_UpperArm_Outer_R_1
-Fra:61 Mem:78.94M (Peak 78.94M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_ring_Claw_R
-Fra:61 Mem:78.93M (Peak 78.94M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_Cap_1_L
-Fra:61 Mem:78.95M (Peak 78.95M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Front_L_Under
-Fra:61 Mem:78.96M (Peak 78.96M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Front_R_4
-Fra:61 Mem:78.99M (Peak 78.99M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_Top_07
-Fra:61 Mem:78.99M (Peak 78.99M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Pelvis_Guard_1
-Fra:61 Mem:78.96M (Peak 78.99M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_UpperArm_Outer_R_2
-Fra:61 Mem:79.10M (Peak 79.10M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Rim
-Fra:61 Mem:79.14M (Peak 79.14M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Fill
-Fra:61 Mem:79.14M (Peak 79.14M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Key
-Fra:61 Mem:79.11M (Peak 79.14M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Inner_Parts
-Fra:61 Mem:79.02M (Peak 79.14M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Rear_L_1
-Fra:61 Mem:79.19M (Peak 79.19M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Front_R_5
-Fra:61 Mem:79.17M (Peak 79.19M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_08
-Fra:61 Mem:79.21M (Peak 79.21M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Pelvis_Guard_2
-Fra:61 Mem:79.42M (Peak 79.42M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Outer_L_4
-Fra:61 Mem:79.44M (Peak 79.44M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_UpperArm_Outer_R_Under
-Fra:61 Mem:79.44M (Peak 79.44M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_pinky_Plate_2_R
-Fra:61 Mem:79.49M (Peak 79.49M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_Cap_2_L
-Fra:61 Mem:79.48M (Peak 79.49M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Rear_L_2
-Fra:61 Mem:79.49M (Peak 79.49M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Front_R_6
-Fra:61 Mem:81.77M (Peak 81.77M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Pelvis_Guard_Under
-Fra:61 Mem:81.78M (Peak 81.78M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Outer_L_Under
-Fra:61 Mem:81.83M (Peak 81.83M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_UpperArm_Rear_R_1
-Fra:61 Mem:81.85M (Peak 81.85M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_pinky_Claw_R
-Fra:61 Mem:81.83M (Peak 81.85M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_Fin_3_L
-Fra:61 Mem:81.82M (Peak 81.85M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Fin_L
-Fra:61 Mem:81.82M (Peak 81.85M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Front_R_Under
-Fra:61 Mem:81.86M (Peak 81.86M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_09
-Fra:61 Mem:81.89M (Peak 81.89M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_1_1
-Fra:61 Mem:81.92M (Peak 81.92M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_1_Keel
-Fra:61 Mem:81.92M (Peak 81.92M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Top_L
-Fra:61 Mem:81.95M (Peak 81.95M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_UpperArm_Rear_R_2
-Fra:61 Mem:81.98M (Peak 81.98M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_Cap_3_L
-Fra:61 Mem:81.95M (Peak 81.98M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Foot_L_1
-Fra:61 Mem:81.96M (Peak 81.98M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Rear_R_1
-Fra:61 Mem:81.98M (Peak 81.98M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_Top_09
-Fra:61 Mem:82.02M (Peak 82.02M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_1_2
-Fra:61 Mem:82.02M (Peak 82.02M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_1_Rib_L
-Fra:61 Mem:82.20M (Peak 82.20M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Collar_R_1
-Fra:61 Mem:82.61M (Peak 82.61M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Inner_L_1
-Fra:61 Mem:82.84M (Peak 82.84M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_UpperArm_Rear_R_Under
-Fra:61 Mem:82.85M (Peak 82.85M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Foot_L_2
-Fra:61 Mem:82.88M (Peak 82.88M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Rear_R_2
-Fra:61 Mem:82.89M (Peak 82.89M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_10
-Fra:61 Mem:82.90M (Peak 82.90M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_1_3
-Fra:61 Mem:82.94M (Peak 82.94M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_1_Under_L
-Fra:61 Mem:82.91M (Peak 82.94M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Collar_R_2
-Fra:61 Mem:82.97M (Peak 82.97M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Inner_L_2
-Fra:61 Mem:83.12M (Peak 83.12M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Elbow_Cap_R_1
-Fra:61 Mem:83.14M (Peak 83.14M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Foot_L_3
-Fra:61 Mem:83.14M (Peak 83.14M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Fin_R
-Fra:61 Mem:83.18M (Peak 83.18M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_Fin
-Fra:61 Mem:83.17M (Peak 83.18M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_1_4
-Fra:61 Mem:83.86M (Peak 83.86M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_1_Rib_R
-Fra:61 Mem:83.83M (Peak 83.86M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Collar_R_Under
-Fra:61 Mem:83.92M (Peak 83.92M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Head_Crest
-Fra:61 Mem:83.96M (Peak 83.96M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Inner_L_3
-Fra:61 Mem:83.97M (Peak 83.97M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Elbow_Cap_R_Under
-Fra:61 Mem:84.00M (Peak 84.00M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Heel_Spur_L
-Fra:61 Mem:84.03M (Peak 84.03M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Foot_R_1
-Fra:61 Mem:84.06M (Peak 84.06M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Hip_Guard_R_1
-Fra:61 Mem:84.10M (Peak 84.10M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_1_5
-Fra:61 Mem:84.10M (Peak 84.10M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_1_Under_R
-Fra:61 Mem:84.15M (Peak 84.15M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Jaw_Chin
-Fra:61 Mem:84.15M (Peak 84.15M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Inner_L_Under
-Fra:61 Mem:84.61M (Peak 84.61M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Outer_R_1
-Fra:61 Mem:84.59M (Peak 84.61M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_in_Plate_L
-Fra:61 Mem:85.04M (Peak 85.04M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Foot_R_2
-Fra:61 Mem:85.05M (Peak 85.05M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Hip_Guard_R_2
-Fra:61 Mem:85.27M (Peak 85.27M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_2_Keel
-Fra:61 Mem:85.29M (Peak 85.29M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_1_6
-Fra:61 Mem:85.31M (Peak 85.31M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Head_Brow_L
-Fra:61 Mem:85.31M (Peak 85.31M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Fin_L
+Fra:61 Mem:78.86M (Peak 78.86M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Front_L_6
+Fra:61 Mem:78.81M (Peak 78.86M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Front_R_3
+Fra:61 Mem:78.89M (Peak 78.89M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_07
+Fra:61 Mem:78.86M (Peak 78.89M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Rim
+Fra:61 Mem:78.87M (Peak 78.89M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Outer_L_2
+Fra:61 Mem:78.88M (Peak 78.89M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Fill
+Fra:61 Mem:78.88M (Peak 78.89M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Key
+Fra:61 Mem:78.87M (Peak 78.89M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Inner_Parts
+Fra:61 Mem:78.94M (Peak 78.94M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_UpperArm_Outer_R_1
+Fra:61 Mem:79.03M (Peak 79.03M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_ring_Claw_R
+Fra:61 Mem:79.00M (Peak 79.03M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_Cap_1_L
+Fra:61 Mem:79.02M (Peak 79.03M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Front_L_Under
+Fra:61 Mem:79.03M (Peak 79.03M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Front_R_4
+Fra:61 Mem:79.27M (Peak 79.27M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_Top_07
+Fra:61 Mem:79.27M (Peak 79.27M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Pelvis_Guard_1
+Fra:61 Mem:79.30M (Peak 79.30M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Outer_L_3
+Fra:61 Mem:79.32M (Peak 79.32M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_UpperArm_Outer_R_2
+Fra:61 Mem:79.32M (Peak 79.32M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_pinky_Plate_1_R
+Fra:61 Mem:79.35M (Peak 79.35M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_Fin_2_L
+Fra:61 Mem:79.41M (Peak 79.41M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Rear_L_1
+Fra:61 Mem:79.40M (Peak 79.41M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Front_R_5
+Fra:61 Mem:79.45M (Peak 79.45M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_08
+Fra:61 Mem:79.46M (Peak 79.46M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Pelvis_Guard_2
+Fra:61 Mem:79.46M (Peak 79.46M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Outer_L_4
+Fra:61 Mem:81.67M (Peak 81.69M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_UpperArm_Outer_R_Under
+Fra:61 Mem:81.66M (Peak 81.69M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_pinky_Plate_2_R
+Fra:61 Mem:81.70M (Peak 81.70M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_Cap_2_L
+Fra:61 Mem:81.69M (Peak 81.70M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Rear_L_2
+Fra:61 Mem:81.69M (Peak 81.70M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Front_R_6
+Fra:61 Mem:81.73M (Peak 81.73M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_Top_08
+Fra:61 Mem:81.72M (Peak 81.73M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Pelvis_Guard_Under
+Fra:61 Mem:81.77M (Peak 81.77M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Outer_L_Under
+Fra:61 Mem:81.79M (Peak 81.79M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_UpperArm_Rear_R_1
+Fra:61 Mem:81.80M (Peak 81.80M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_pinky_Claw_R
+Fra:61 Mem:81.81M (Peak 81.81M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_Fin_3_L
+Fra:61 Mem:81.79M (Peak 81.81M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Fin_L
+Fra:61 Mem:81.81M (Peak 81.81M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Front_R_Under
+Fra:61 Mem:81.83M (Peak 81.83M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_09
+Fra:61 Mem:81.84M (Peak 81.84M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_1_1
+Fra:61 Mem:81.90M (Peak 81.90M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_1_Keel
+Fra:61 Mem:82.08M (Peak 82.08M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Top_L
+Fra:61 Mem:82.43M (Peak 82.43M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_UpperArm_Rear_R_2
+Fra:61 Mem:82.72M (Peak 82.72M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_Cap_3_L
+Fra:61 Mem:82.74M (Peak 82.74M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Foot_L_1
+Fra:61 Mem:82.76M (Peak 82.76M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Rear_R_1
+Fra:61 Mem:82.76M (Peak 82.76M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_Top_09
+Fra:61 Mem:82.77M (Peak 82.77M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_1_2
+Fra:61 Mem:82.76M (Peak 82.77M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_1_Rib_L
+Fra:61 Mem:82.82M (Peak 82.82M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Collar_R_1
+Fra:61 Mem:83.08M (Peak 83.08M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Inner_L_1
+Fra:61 Mem:83.09M (Peak 83.09M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_UpperArm_Rear_R_Under
+Fra:61 Mem:83.00M (Peak 83.09M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Foot_L_2
+Fra:61 Mem:83.02M (Peak 83.09M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Rear_R_2
+Fra:61 Mem:83.03M (Peak 83.09M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_10
+Fra:61 Mem:83.12M (Peak 83.12M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_1_3
+Fra:61 Mem:83.13M (Peak 83.13M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_1_Under_L
+Fra:61 Mem:83.74M (Peak 83.74M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Collar_R_2
+Fra:61 Mem:83.76M (Peak 83.76M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Inner_L_2
+Fra:61 Mem:83.82M (Peak 83.82M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Elbow_Cap_R_1
+Fra:61 Mem:83.82M (Peak 83.82M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Foot_L_3
+Fra:61 Mem:83.88M (Peak 83.88M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Fin_R
+Fra:61 Mem:83.89M (Peak 83.89M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_Fin
+Fra:61 Mem:83.90M (Peak 83.90M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_1_4
+Fra:61 Mem:83.93M (Peak 83.93M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_1_Rib_R
+Fra:61 Mem:83.99M (Peak 83.99M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Collar_R_Under
+Fra:61 Mem:84.00M (Peak 84.00M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Head_Crest
+Fra:61 Mem:84.45M (Peak 84.45M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Inner_L_3
+Fra:61 Mem:84.88M (Peak 84.88M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Elbow_Cap_R_Under
+Fra:61 Mem:84.93M (Peak 84.93M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Heel_Spur_L
+Fra:61 Mem:85.10M (Peak 85.10M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Foot_R_1
+Fra:61 Mem:85.10M (Peak 85.10M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Hip_Guard_R_1
+Fra:61 Mem:85.12M (Peak 85.12M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_1_5
+Fra:61 Mem:85.15M (Peak 85.15M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_1_Under_R
+Fra:61 Mem:85.15M (Peak 85.15M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Jaw_Chin
+Fra:61 Mem:85.21M (Peak 85.21M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Inner_L_Under
+Fra:61 Mem:85.18M (Peak 85.21M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Outer_R_1
+Fra:61 Mem:85.21M (Peak 85.21M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_in_Plate_L
+Fra:61 Mem:85.22M (Peak 85.22M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Foot_R_2
+Fra:61 Mem:85.23M (Peak 85.23M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Hip_Guard_R_2
+Fra:61 Mem:85.25M (Peak 85.25M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_2_Keel
+Fra:61 Mem:85.27M (Peak 85.27M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_1_6
+Fra:61 Mem:85.29M (Peak 85.29M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Head_Brow_L
+Fra:61 Mem:85.28M (Peak 85.29M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Fin_L
 Fra:61 Mem:85.32M (Peak 85.32M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Outer_R_2
-Fra:61 Mem:85.31M (Peak 85.32M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_in_Claw_L
-Fra:61 Mem:85.34M (Peak 85.34M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Foot_R_3
+Fra:61 Mem:85.30M (Peak 85.32M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_in_Claw_L
+Fra:61 Mem:85.20M (Peak 85.32M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Foot_R_3
 Fra:61 Mem:85.34M (Peak 85.34M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Hip_Guard_R_3
-Fra:61 Mem:85.36M (Peak 85.36M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_2_Rib_L
-Fra:61 Mem:85.36M (Peak 85.36M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_1_Under
-Fra:61 Mem:85.40M (Peak 85.40M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Head_Cheek_L
+Fra:61 Mem:85.35M (Peak 85.35M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_2_Rib_L
+Fra:61 Mem:85.39M (Peak 85.39M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_1_Under
+Fra:61 Mem:85.28M (Peak 85.39M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Head_Cheek_L
 Fra:61 Mem:85.44M (Peak 85.44M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Hand_L_1
-Fra:61 Mem:85.40M (Peak 85.44M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_mid_Plate_L
-Fra:61 Mem:85.48M (Peak 85.48M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Heel_Spur_R
-Fra:61 Mem:85.47M (Peak 85.48M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Hip_Guard_R_Under
-Fra:61 Mem:85.51M (Peak 85.51M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_2_1
-Fra:61 Mem:85.48M (Peak 85.51M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_2_Under_L
-Fra:61 Mem:85.55M (Peak 85.55M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Head_Fin_L
-Fra:61 Mem:85.53M (Peak 85.55M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Hand_L_2
-Fra:61 Mem:85.54M (Peak 85.55M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Outer_R_4
-Fra:61 Mem:85.55M (Peak 85.55M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_mid_Claw_L
-Fra:61 Mem:85.56M (Peak 85.56M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_in_Plate_R
-Fra:61 Mem:85.56M (Peak 85.56M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_2_2
-Fra:61 Mem:85.58M (Peak 85.58M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_2_Rib_R
-Fra:61 Mem:85.58M (Peak 85.58M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Head_Cap_L
-Fra:61 Mem:85.61M (Peak 85.61M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_thumb_Plate_1_L
-Fra:61 Mem:85.63M (Peak 85.63M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Outer_R_Under
-Fra:61 Mem:85.67M (Peak 85.67M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_Fin_1_R
-Fra:61 Mem:85.64M (Peak 85.67M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_out_Plate_L
+Fra:61 Mem:85.41M (Peak 85.44M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Outer_R_3
+Fra:61 Mem:85.47M (Peak 85.47M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_mid_Plate_L
+Fra:61 Mem:85.46M (Peak 85.47M) | Time:00:00.02 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Heel_Spur_R
+Fra:61 Mem:85.48M (Peak 85.48M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Hip_Guard_R_Under
+Fra:61 Mem:85.50M (Peak 85.50M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_2_1
+Fra:61 Mem:85.50M (Peak 85.50M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_2_Under_L
+Fra:61 Mem:85.51M (Peak 85.51M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Head_Fin_L
+Fra:61 Mem:85.55M (Peak 85.55M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Hand_L_2
+Fra:61 Mem:85.42M (Peak 85.55M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Outer_R_4
+Fra:61 Mem:85.58M (Peak 85.58M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_mid_Claw_L
+Fra:61 Mem:85.60M (Peak 85.60M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_in_Plate_R
+Fra:61 Mem:85.57M (Peak 85.60M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_2_2
+Fra:61 Mem:85.60M (Peak 85.60M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_2_Rib_R
+Fra:61 Mem:85.61M (Peak 85.61M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Head_Cap_L
+Fra:61 Mem:85.64M (Peak 85.64M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_thumb_Plate_1_L
+Fra:61 Mem:85.63M (Peak 85.64M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Outer_R_Under
+Fra:61 Mem:85.62M (Peak 85.64M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_out_Plate_L
 Fra:61 Mem:85.67M (Peak 85.67M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_in_Claw_R
-Fra:61 Mem:85.65M (Peak 85.67M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_2_3
-Fra:61 Mem:85.68M (Peak 85.68M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_2_Under_R
-Fra:61 Mem:85.68M (Peak 85.68M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Jaw_Side_L
-Fra:61 Mem:85.71M (Peak 85.71M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_thumb_Plate_2_L
-Fra:61 Mem:85.72M (Peak 85.72M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Top_R
-Fra:61 Mem:85.72M (Peak 85.72M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_Cap_1_R
-Fra:61 Mem:85.72M (Peak 85.72M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_out_Claw_L
-Fra:61 Mem:85.74M (Peak 85.74M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_mid_Plate_R
-Fra:61 Mem:85.73M (Peak 85.74M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_3_Keel
-Fra:61 Mem:85.73M (Peak 85.74M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_2_4
+Fra:61 Mem:85.70M (Peak 85.70M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_2_3
+Fra:61 Mem:85.68M (Peak 85.70M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_2_Under_R
+Fra:61 Mem:85.71M (Peak 85.71M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Jaw_Side_L
+Fra:61 Mem:85.72M (Peak 85.72M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_thumb_Plate_2_L
+Fra:61 Mem:85.71M (Peak 85.72M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Top_R
+Fra:61 Mem:85.71M (Peak 85.72M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_Cap_1_R
+Fra:61 Mem:85.76M (Peak 85.76M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_out_Claw_L
+Fra:61 Mem:85.75M (Peak 85.76M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_mid_Plate_R
+Fra:61 Mem:85.74M (Peak 85.76M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_3_Keel
+Fra:61 Mem:85.79M (Peak 85.79M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_2_4
 Fra:61 Mem:85.79M (Peak 85.79M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Head_Brow_R
 Fra:61 Mem:85.80M (Peak 85.80M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_thumb_Claw_L
-Fra:61 Mem:85.82M (Peak 85.82M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Inner_R_1
-Fra:61 Mem:85.79M (Peak 85.82M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_Fin_2_R
-Fra:61 Mem:85.80M (Peak 85.82M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Outer_L_1
-Fra:61 Mem:85.88M (Peak 85.88M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_back_Plate_L
-Fra:61 Mem:85.87M (Peak 85.88M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_mid_Claw_R
-Fra:61 Mem:85.86M (Peak 85.88M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_3_Rib_L
-Fra:61 Mem:85.86M (Peak 85.88M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_2_5
-Fra:61 Mem:85.90M (Peak 85.90M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Head_Cheek_R
-Fra:61 Mem:85.93M (Peak 85.93M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_index_Plate_1_L
-Fra:61 Mem:85.94M (Peak 85.94M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Inner_R_2
-Fra:61 Mem:85.93M (Peak 85.94M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_Cap_2_R
-Fra:61 Mem:85.92M (Peak 85.94M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Outer_L_2
-Fra:61 Mem:86.03M (Peak 86.03M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_back_Claw_L
-Fra:61 Mem:86.00M (Peak 86.03M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_out_Plate_R
-Fra:61 Mem:86.01M (Peak 86.03M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_3_Under_L
+Fra:61 Mem:85.67M (Peak 85.80M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Inner_R_1
+Fra:61 Mem:85.82M (Peak 85.82M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_Fin_2_R
+Fra:61 Mem:85.84M (Peak 85.84M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Outer_L_1
+Fra:61 Mem:85.85M (Peak 85.85M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_back_Plate_L
+Fra:61 Mem:85.88M (Peak 85.88M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_mid_Claw_R
+Fra:61 Mem:85.91M (Peak 85.91M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_3_Rib_L
+Fra:61 Mem:85.86M (Peak 85.91M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_2_5
+Fra:61 Mem:85.93M (Peak 85.93M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Head_Cheek_R
+Fra:61 Mem:85.89M (Peak 85.93M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_index_Plate_1_L
+Fra:61 Mem:85.93M (Peak 85.93M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Inner_R_2
+Fra:61 Mem:85.96M (Peak 85.96M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_Cap_2_R
+Fra:61 Mem:85.99M (Peak 85.99M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Outer_L_2
+Fra:61 Mem:85.96M (Peak 85.99M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_back_Claw_L
+Fra:61 Mem:86.01M (Peak 86.01M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_out_Plate_R
+Fra:61 Mem:86.03M (Peak 86.03M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_3_Under_L
 Fra:61 Mem:86.03M (Peak 86.03M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_2_6
-Fra:61 Mem:86.05M (Peak 86.05M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Head_Fin_R
-Fra:61 Mem:86.05M (Peak 86.05M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_index_Plate_2_L
-Fra:61 Mem:86.03M (Peak 86.05M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Inner_R_3
-Fra:61 Mem:86.03M (Peak 86.05M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_Fin_3_R
+Fra:61 Mem:86.06M (Peak 86.06M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Head_Fin_R
+Fra:61 Mem:86.05M (Peak 86.06M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_index_Plate_2_L
+Fra:61 Mem:86.06M (Peak 86.06M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Inner_R_3
+Fra:61 Mem:86.08M (Peak 86.08M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_Fin_3_R
 Fra:61 Mem:86.08M (Peak 86.08M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Outer_L_3
-Fra:61 Mem:86.09M (Peak 86.09M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Outer_R_1
-Fra:61 Mem:86.11M (Peak 86.11M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_out_Claw_R
-Fra:61 Mem:86.13M (Peak 86.13M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_3_Rib_R
-Fra:61 Mem:86.16M (Peak 86.16M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_2_Under
-Fra:61 Mem:86.17M (Peak 86.17M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Head_Cap_R
-Fra:61 Mem:86.17M (Peak 86.17M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_index_Claw_L
-Fra:61 Mem:86.15M (Peak 86.17M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Inner_R_Under
-Fra:61 Mem:86.15M (Peak 86.17M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_Cap_3_R
-Fra:61 Mem:86.18M (Peak 86.18M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Outer_L_4
-Fra:61 Mem:86.22M (Peak 86.22M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Outer_R_2
-Fra:61 Mem:86.27M (Peak 86.27M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_back_Plate_R
-Fra:61 Mem:86.28M (Peak 86.28M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_3_1
-Fra:61 Mem:86.29M (Peak 86.29M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_3_Under_R
-Fra:61 Mem:86.31M (Peak 86.31M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Jaw_Side_R
-Fra:61 Mem:86.32M (Peak 86.32M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_middle_Plate_1_L
-Fra:61 Mem:86.30M (Peak 86.32M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Fin_R
-Fra:61 Mem:86.30M (Peak 86.32M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Outer_L_Under
-Fra:61 Mem:86.32M (Peak 86.32M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Outer_R_3
-Fra:61 Mem:86.37M (Peak 86.37M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_back_Claw_R
-Fra:61 Mem:86.38M (Peak 86.38M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_01
-Fra:61 Mem:86.36M (Peak 86.38M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_3_2
-Fra:61 Mem:86.36M (Peak 86.38M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Throat_1
-Fra:61 Mem:86.40M (Peak 86.40M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shoulder_L_1
-Fra:61 Mem:86.44M (Peak 86.44M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_middle_Plate_2_L
-Fra:61 Mem:86.43M (Peak 86.44M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Hand_R_1
-Fra:61 Mem:86.44M (Peak 86.44M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Top_L
-Fra:61 Mem:86.47M (Peak 86.47M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Outer_R_4
-Fra:61 Mem:86.45M (Peak 86.47M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_Top_01
-Fra:61 Mem:86.48M (Peak 86.48M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_3_3
-Fra:61 Mem:86.50M (Peak 86.50M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Throat_2
-Fra:61 Mem:86.51M (Peak 86.51M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shoulder_L_2
-Fra:61 Mem:86.52M (Peak 86.52M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_middle_Claw_L
-Fra:61 Mem:86.54M (Peak 86.54M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Hand_R_2
-Fra:61 Mem:86.55M (Peak 86.55M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Rear_L_1
+Fra:61 Mem:86.08M (Peak 86.08M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Outer_R_1
+Fra:61 Mem:86.15M (Peak 86.15M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_out_Claw_R
+Fra:61 Mem:86.18M (Peak 86.18M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_3_Rib_R
+Fra:61 Mem:86.15M (Peak 86.18M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_2_Under
+Fra:61 Mem:86.16M (Peak 86.18M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Head_Cap_R
+Fra:61 Mem:86.16M (Peak 86.18M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_index_Claw_L
+Fra:61 Mem:86.18M (Peak 86.18M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Inner_R_Under
+Fra:61 Mem:86.18M (Peak 86.18M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_Cap_3_R
+Fra:61 Mem:86.23M (Peak 86.23M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Outer_L_4
+Fra:61 Mem:86.24M (Peak 86.24M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Outer_R_2
+Fra:61 Mem:86.29M (Peak 86.29M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_back_Plate_R
+Fra:61 Mem:86.30M (Peak 86.30M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_3_1
+Fra:61 Mem:86.31M (Peak 86.31M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Chest_3_Under_R
+Fra:61 Mem:86.33M (Peak 86.33M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Jaw_Side_R
+Fra:61 Mem:86.34M (Peak 86.34M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_middle_Plate_1_L
+Fra:61 Mem:86.37M (Peak 86.37M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Forearm_Fin_R
+Fra:61 Mem:86.37M (Peak 86.37M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Outer_L_Under
+Fra:61 Mem:86.42M (Peak 86.42M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Outer_R_3
+Fra:61 Mem:86.41M (Peak 86.42M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_toe_back_Claw_R
+Fra:61 Mem:86.41M (Peak 86.42M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_01
+Fra:61 Mem:86.44M (Peak 86.44M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_3_2
+Fra:61 Mem:86.47M (Peak 86.47M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Throat_1
+Fra:61 Mem:86.48M (Peak 86.48M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shoulder_L_1
+Fra:61 Mem:86.46M (Peak 86.48M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_middle_Plate_2_L
+Fra:61 Mem:86.50M (Peak 86.50M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Hand_R_1
+Fra:61 Mem:86.50M (Peak 86.50M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Top_L
+Fra:61 Mem:86.51M (Peak 86.51M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_Top_01
+Fra:61 Mem:86.52M (Peak 86.52M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_3_3
+Fra:61 Mem:86.54M (Peak 86.54M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Throat_2
+Fra:61 Mem:86.53M (Peak 86.54M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shoulder_L_2
+Fra:61 Mem:86.58M (Peak 86.58M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_middle_Claw_L
+Fra:61 Mem:86.59M (Peak 86.59M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Hand_R_2
+Fra:61 Mem:86.59M (Peak 86.59M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Rear_L_1
 Fra:61 Mem:86.60M (Peak 86.60M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Outer_R_Under
-Fra:61 Mem:86.56M (Peak 86.60M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_02
-Fra:61 Mem:86.59M (Peak 86.60M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_3_4
-Fra:61 Mem:86.63M (Peak 86.63M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Throat_3
-Fra:61 Mem:86.65M (Peak 86.65M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shoulder_L_3
-Fra:61 Mem:86.63M (Peak 86.65M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_ring_Plate_1_L
-Fra:61 Mem:86.64M (Peak 86.65M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_thumb_Plate_1_R
-Fra:61 Mem:86.66M (Peak 86.66M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Rear_L_2
-Fra:61 Mem:86.67M (Peak 86.67M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Top_R
-Fra:61 Mem:86.70M (Peak 86.70M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_Top_02
-Fra:61 Mem:86.70M (Peak 86.70M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_3_5
-Fra:61 Mem:86.68M (Peak 86.70M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Throat_4
-Fra:61 Mem:86.70M (Peak 86.70M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shoulder_L_Under
-Fra:61 Mem:86.79M (Peak 86.79M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_ring_Plate_2_L
-Fra:61 Mem:86.73M (Peak 86.79M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_thumb_Plate_2_R
-Fra:61 Mem:86.76M (Peak 86.79M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Rear_L_Under
-Fra:61 Mem:86.76M (Peak 86.79M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Rear_R_1
-Fra:61 Mem:86.79M (Peak 86.79M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_03
-Fra:61 Mem:86.82M (Peak 86.82M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_thumb_Claw_R
-Fra:61 Mem:86.78M (Peak 86.82M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_3_6
-Fra:61 Mem:86.79M (Peak 86.82M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Throat_5
-Fra:61 Mem:86.82M (Peak 86.82M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_UpperArm_Outer_L_1
-Fra:61 Mem:86.87M (Peak 86.87M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_ring_Claw_L
-Fra:61 Mem:86.85M (Peak 86.87M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Knee_Cap_L_1
-Fra:61 Mem:86.89M (Peak 86.89M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Rear_R_2
-Fra:61 Mem:86.87M (Peak 86.89M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_Top_03
-Fra:61 Mem:86.91M (Peak 86.91M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_3_Under
-Fra:61 Mem:86.89M (Peak 86.91M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Collar_L_1
-Fra:61 Mem:86.94M (Peak 86.94M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_UpperArm_Outer_L_2
-Fra:61 Mem:86.95M (Peak 86.95M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_pinky_Plate_1_L
-Fra:61 Mem:86.94M (Peak 86.95M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_index_Plate_1_R
-Fra:61 Mem:86.94M (Peak 86.95M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Knee_Cap_L_2
-Fra:61 Mem:86.94M (Peak 86.95M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_04
-Fra:61 Mem:87.04M (Peak 87.04M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_index_Plate_2_R
-Fra:61 Mem:87.04M (Peak 87.04M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_4_1
-Fra:61 Mem:87.02M (Peak 87.04M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Collar_L_2
-Fra:61 Mem:87.06M (Peak 87.06M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_UpperArm_Outer_L_Under
-Fra:61 Mem:87.08M (Peak 87.08M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_pinky_Plate_2_L
-Fra:61 Mem:87.08M (Peak 87.08M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Knee_Cap_L_Under
-Fra:61 Mem:87.12M (Peak 87.12M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Knee_Cap_R_1
-Fra:61 Mem:87.10M (Peak 87.12M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_Top_04
-Fra:61 Mem:87.13M (Peak 87.13M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_index_Claw_R
-Fra:61 Mem:87.13M (Peak 87.13M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_4_2
-Fra:61 Mem:86.99M (Peak 87.13M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Collar_L_Under
-Fra:61 Mem:87.16M (Peak 87.16M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_UpperArm_Rear_L_1
-Fra:61 Mem:87.18M (Peak 87.18M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_pinky_Claw_L
-Fra:61 Mem:87.18M (Peak 87.18M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Front_L_1
-Fra:61 Mem:87.20M (Peak 87.20M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Knee_Cap_R_2
-Fra:61 Mem:87.18M (Peak 87.20M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_05
-Fra:61 Mem:87.23M (Peak 87.23M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_middle_Plate_1_R
-Fra:61 Mem:87.19M (Peak 87.23M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Hip_Guard_L_1
-Fra:61 Mem:87.27M (Peak 87.27M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_UpperArm_Rear_L_2
-Fra:61 Mem:87.30M (Peak 87.30M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shoulder_R_1
-Fra:61 Mem:87.28M (Peak 87.30M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Front_L_2
-Fra:61 Mem:87.29M (Peak 87.30M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Knee_Cap_R_Under
-Fra:61 Mem:87.34M (Peak 87.34M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_Top_05
-Fra:61 Mem:87.35M (Peak 87.35M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Hip_Guard_L_2
-Fra:61 Mem:87.33M (Peak 87.35M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_UpperArm_Rear_L_Under
-Fra:61 Mem:87.38M (Peak 87.38M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_middle_Plate_2_R
-Fra:61 Mem:87.39M (Peak 87.39M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Front_L_3
-Fra:61 Mem:87.38M (Peak 87.39M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Inner_Cables
-Fra:61 Mem:85.22M (Peak 89.78M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
-Fra:61 Mem:62.33M (Peak 89.78M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Waiting for render to start
-Fra:61 Mem:62.33M (Peak 89.78M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Scene
-Fra:61 Mem:62.33M (Peak 89.78M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Shaders
-Fra:61 Mem:62.43M (Peak 89.78M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
-Fra:61 Mem:62.43M (Peak 89.78M) | Time:00:00.05 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Procedurals
-Fra:61 Mem:62.43M (Peak 89.78M) | Time:00:00.05 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Background
-Fra:61 Mem:62.43M (Peak 89.78M) | Time:00:00.05 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Camera
-Fra:61 Mem:62.43M (Peak 89.78M) | Time:00:00.05 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Meshes Flags
-Fra:61 Mem:62.43M (Peak 89.78M) | Time:00:00.05 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Objects
-Fra:61 Mem:62.43M (Peak 89.78M) | Time:00:00.05 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
-Fra:61 Mem:62.49M (Peak 89.78M) | Time:00:00.05 | Mem:0.07M, Peak:0.07M | Scene, ViewLayer | Updating Particle Systems
-Fra:61 Mem:62.49M (Peak 89.78M) | Time:00:00.05 | Mem:0.07M, Peak:0.07M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
-Fra:61 Mem:62.49M (Peak 89.78M) | Time:00:00.05 | Mem:0.07M, Peak:0.07M | Scene, ViewLayer | Updating Meshes
-Fra:61 Mem:62.49M (Peak 89.78M) | Time:00:00.05 | Mem:0.07M, Peak:0.07M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
-Fra:61 Mem:62.49M (Peak 89.78M) | Time:00:00.05 | Mem:0.07M, Peak:0.07M | Scene, ViewLayer | Updating Mesh | Computing attributes
-Fra:61 Mem:63.82M (Peak 89.78M) | Time:00:00.05 | Mem:0.09M, Peak:0.09M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
-Fra:61 Mem:63.78M (Peak 89.78M) | Time:00:00.05 | Mem:1.37M, Peak:1.37M | Scene, ViewLayer | Updating Scene BVH | Building
-Fra:61 Mem:63.79M (Peak 89.78M) | Time:00:00.05 | Mem:1.37M, Peak:1.37M | Scene, ViewLayer | Updating Scene BVH | Building BVH
-Fra:61 Mem:63.79M (Peak 89.78M) | Time:00:00.05 | Mem:4.37M, Peak:4.37M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
-Fra:61 Mem:63.79M (Peak 89.78M) | Time:00:00.06 | Mem:7.64M, Peak:10.64M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
-Fra:61 Mem:63.79M (Peak 89.78M) | Time:00:00.06 | Mem:7.64M, Peak:10.64M | Scene, ViewLayer | Updating Mesh | Computing normals
-Fra:61 Mem:67.84M (Peak 89.78M) | Time:00:00.06 | Mem:7.64M, Peak:10.64M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
-Fra:61 Mem:67.84M (Peak 89.78M) | Time:00:00.06 | Mem:11.69M, Peak:11.69M | Scene, ViewLayer | Updating Objects Flags
-Fra:61 Mem:67.84M (Peak 89.78M) | Time:00:00.06 | Mem:11.70M, Peak:11.70M | Scene, ViewLayer | Updating Primitive Offsets
-Fra:61 Mem:67.84M (Peak 89.78M) | Time:00:00.06 | Mem:11.70M, Peak:11.70M | Scene, ViewLayer | Updating Images
-Fra:61 Mem:67.84M (Peak 89.78M) | Time:00:00.06 | Mem:11.70M, Peak:11.70M | Scene, ViewLayer | Updating Camera Volume
-Fra:61 Mem:67.84M (Peak 89.78M) | Time:00:00.06 | Mem:11.70M, Peak:11.70M | Scene, ViewLayer | Updating Lookup Tables
-Fra:61 Mem:67.84M (Peak 89.78M) | Time:00:00.06 | Mem:11.78M, Peak:11.78M | Scene, ViewLayer | Updating Lights
-Fra:61 Mem:67.84M (Peak 89.78M) | Time:00:00.06 | Mem:11.78M, Peak:11.78M | Scene, ViewLayer | Updating Lights | Computing tree
-Fra:61 Mem:67.93M (Peak 89.78M) | Time:00:00.06 | Mem:11.86M, Peak:11.86M | Scene, ViewLayer | Updating Integrator
-Fra:61 Mem:67.93M (Peak 89.78M) | Time:00:00.06 | Mem:11.86M, Peak:11.86M | Scene, ViewLayer | Updating Film
-Fra:61 Mem:67.93M (Peak 89.78M) | Time:00:00.06 | Mem:11.78M, Peak:11.86M | Scene, ViewLayer | Updating Lookup Tables
-Fra:61 Mem:67.93M (Peak 89.78M) | Time:00:00.06 | Mem:11.87M, Peak:11.87M | Scene, ViewLayer | Updating Baking
-Fra:61 Mem:67.93M (Peak 89.78M) | Time:00:00.06 | Mem:11.87M, Peak:11.87M | Scene, ViewLayer | Updating Device | Writing constant memory
-Fra:61 Mem:67.94M (Peak 89.78M) | Time:00:00.06 | Mem:11.87M, Peak:11.87M | Scene, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
-Fra:61 Mem:67.94M (Peak 89.78M) | Time:00:00.06 | Mem:11.87M, Peak:11.87M | Scene, ViewLayer | Sample 0/24
-Fra:61 Mem:105.09M (Peak 105.09M) | Time:00:00.29 | Remaining:00:05.24 | Mem:48.98M, Peak:48.98M | Scene, ViewLayer | Sample 1/24
-Fra:61 Mem:120.72M (Peak 144.16M) | Time:00:09.87 | Mem:48.98M, Peak:48.98M | Scene, ViewLayer | Sample 24/24
-Fra:61 Mem:120.72M (Peak 144.16M) | Time:00:09.87 | Mem:48.98M, Peak:48.98M | Scene, ViewLayer | Finished
+Fra:61 Mem:86.64M (Peak 86.64M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_02
+Fra:61 Mem:86.64M (Peak 86.64M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_3_4
+Fra:61 Mem:86.67M (Peak 86.67M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Throat_3
+Fra:61 Mem:86.67M (Peak 86.67M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shoulder_L_3
+Fra:61 Mem:86.69M (Peak 86.69M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_ring_Plate_1_L
+Fra:61 Mem:86.71M (Peak 86.71M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_thumb_Plate_1_R
+Fra:61 Mem:86.70M (Peak 86.71M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Rear_L_2
+Fra:61 Mem:86.71M (Peak 86.71M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Top_R
+Fra:61 Mem:86.75M (Peak 86.75M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_Top_02
+Fra:61 Mem:86.73M (Peak 86.75M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_3_5
+Fra:61 Mem:86.76M (Peak 86.76M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Throat_4
+Fra:61 Mem:86.77M (Peak 86.77M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shoulder_L_Under
+Fra:61 Mem:86.75M (Peak 86.77M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_ring_Plate_2_L
+Fra:61 Mem:86.83M (Peak 86.83M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_thumb_Plate_2_R
+Fra:61 Mem:86.82M (Peak 86.83M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Rear_L_Under
+Fra:61 Mem:86.83M (Peak 86.83M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Rear_R_1
+Fra:61 Mem:86.84M (Peak 86.84M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_03
+Fra:61 Mem:86.84M (Peak 86.84M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Throat_5
+Fra:61 Mem:86.87M (Peak 86.87M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_UpperArm_Outer_L_1
+Fra:61 Mem:86.89M (Peak 86.89M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_ring_Claw_L
+Fra:61 Mem:86.90M (Peak 86.90M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_thumb_Claw_R
+Fra:61 Mem:86.89M (Peak 86.90M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Knee_Cap_L_1
+Fra:61 Mem:86.88M (Peak 86.90M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Rear_R_2
+Fra:61 Mem:86.95M (Peak 86.95M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_Top_03
+Fra:61 Mem:86.93M (Peak 86.95M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_index_Plate_1_R
+Fra:61 Mem:86.94M (Peak 86.95M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_3_Under
+Fra:61 Mem:86.96M (Peak 86.96M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Collar_L_1
+Fra:61 Mem:86.99M (Peak 86.99M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_UpperArm_Outer_L_2
+Fra:61 Mem:87.01M (Peak 87.01M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_pinky_Plate_1_L
+Fra:61 Mem:87.01M (Peak 87.01M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Knee_Cap_L_2
+Fra:61 Mem:87.00M (Peak 87.01M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Thigh_Rear_R_Under
+Fra:61 Mem:87.05M (Peak 87.05M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_04
+Fra:61 Mem:87.05M (Peak 87.05M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_index_Plate_2_R
+Fra:61 Mem:87.06M (Peak 87.06M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_4_1
+Fra:61 Mem:87.07M (Peak 87.07M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Collar_L_2
+Fra:61 Mem:87.10M (Peak 87.10M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_UpperArm_Outer_L_Under
+Fra:61 Mem:87.12M (Peak 87.12M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_pinky_Plate_2_L
+Fra:61 Mem:87.11M (Peak 87.12M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Knee_Cap_L_Under
+Fra:61 Mem:87.15M (Peak 87.15M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Knee_Cap_R_1
+Fra:61 Mem:87.16M (Peak 87.16M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_Top_04
+Fra:61 Mem:87.17M (Peak 87.17M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_index_Claw_R
+Fra:61 Mem:87.15M (Peak 87.17M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_4_2
+Fra:61 Mem:87.18M (Peak 87.18M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Collar_L_Under
+Fra:61 Mem:87.21M (Peak 87.21M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_UpperArm_Rear_L_1
+Fra:61 Mem:87.23M (Peak 87.23M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_pinky_Claw_L
+Fra:61 Mem:87.21M (Peak 87.23M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Front_L_1
+Fra:61 Mem:87.20M (Peak 87.23M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Knee_Cap_R_2
+Fra:61 Mem:87.24M (Peak 87.24M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_05
+Fra:61 Mem:87.25M (Peak 87.25M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_middle_Plate_1_R
+Fra:61 Mem:87.28M (Peak 87.28M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Back_4_3
+Fra:61 Mem:87.30M (Peak 87.30M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Hip_Guard_L_1
+Fra:61 Mem:87.32M (Peak 87.32M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_UpperArm_Rear_L_2
+Fra:61 Mem:87.18M (Peak 87.32M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shoulder_R_1
+Fra:61 Mem:87.18M (Peak 87.32M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Front_L_2
+Fra:61 Mem:87.37M (Peak 87.37M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Knee_Cap_R_Under
+Fra:61 Mem:87.46M (Peak 87.46M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Tail_Top_05
+Fra:61 Mem:87.45M (Peak 87.46M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Hip_Guard_L_2
+Fra:61 Mem:87.48M (Peak 87.48M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_UpperArm_Rear_L_Under
+Fra:61 Mem:87.50M (Peak 87.50M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_middle_Plate_2_R
+Fra:61 Mem:87.48M (Peak 87.50M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Armor_Shin_Front_L_3
+Fra:61 Mem:87.52M (Peak 87.52M) | Time:00:00.03 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Inner_Cables
+Fra:61 Mem:85.22M (Peak 89.86M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:61 Mem:62.33M (Peak 89.86M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Waiting for render to start
+Fra:61 Mem:62.33M (Peak 89.86M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Scene
+Fra:61 Mem:62.33M (Peak 89.86M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Shaders
+Fra:61 Mem:62.43M (Peak 89.86M) | Time:00:00.05 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:61 Mem:62.43M (Peak 89.86M) | Time:00:00.05 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Procedurals
+Fra:61 Mem:62.43M (Peak 89.86M) | Time:00:00.05 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Background
+Fra:61 Mem:62.43M (Peak 89.86M) | Time:00:00.05 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Camera
+Fra:61 Mem:62.43M (Peak 89.86M) | Time:00:00.05 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Meshes Flags
+Fra:61 Mem:62.43M (Peak 89.86M) | Time:00:00.05 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Objects
+Fra:61 Mem:62.43M (Peak 89.86M) | Time:00:00.05 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:61 Mem:62.49M (Peak 89.86M) | Time:00:00.05 | Mem:0.07M, Peak:0.07M | Scene, ViewLayer | Updating Particle Systems
+Fra:61 Mem:62.49M (Peak 89.86M) | Time:00:00.05 | Mem:0.07M, Peak:0.07M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:61 Mem:62.49M (Peak 89.86M) | Time:00:00.05 | Mem:0.07M, Peak:0.07M | Scene, ViewLayer | Updating Meshes
+Fra:61 Mem:62.49M (Peak 89.86M) | Time:00:00.05 | Mem:0.07M, Peak:0.07M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:61 Mem:62.49M (Peak 89.86M) | Time:00:00.05 | Mem:0.07M, Peak:0.07M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:61 Mem:63.82M (Peak 89.86M) | Time:00:00.05 | Mem:0.09M, Peak:0.09M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:61 Mem:63.78M (Peak 89.86M) | Time:00:00.05 | Mem:1.37M, Peak:1.37M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:61 Mem:63.79M (Peak 89.86M) | Time:00:00.05 | Mem:1.37M, Peak:1.37M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:61 Mem:63.79M (Peak 89.86M) | Time:00:00.05 | Mem:4.37M, Peak:4.37M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:61 Mem:63.79M (Peak 89.86M) | Time:00:00.07 | Mem:7.64M, Peak:10.64M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:61 Mem:63.79M (Peak 89.86M) | Time:00:00.07 | Mem:7.64M, Peak:10.64M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:61 Mem:67.84M (Peak 89.86M) | Time:00:00.07 | Mem:7.64M, Peak:10.64M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:61 Mem:67.84M (Peak 89.86M) | Time:00:00.07 | Mem:11.69M, Peak:11.69M | Scene, ViewLayer | Updating Objects Flags
+Fra:61 Mem:67.84M (Peak 89.86M) | Time:00:00.07 | Mem:11.70M, Peak:11.70M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:61 Mem:67.84M (Peak 89.86M) | Time:00:00.07 | Mem:11.70M, Peak:11.70M | Scene, ViewLayer | Updating Images
+Fra:61 Mem:67.84M (Peak 89.86M) | Time:00:00.07 | Mem:11.70M, Peak:11.70M | Scene, ViewLayer | Updating Camera Volume
+Fra:61 Mem:67.84M (Peak 89.86M) | Time:00:00.07 | Mem:11.70M, Peak:11.70M | Scene, ViewLayer | Updating Lookup Tables
+Fra:61 Mem:67.84M (Peak 89.86M) | Time:00:00.07 | Mem:11.78M, Peak:11.78M | Scene, ViewLayer | Updating Lights
+Fra:61 Mem:67.84M (Peak 89.86M) | Time:00:00.07 | Mem:11.78M, Peak:11.78M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:61 Mem:67.93M (Peak 89.86M) | Time:00:00.07 | Mem:11.86M, Peak:11.86M | Scene, ViewLayer | Updating Integrator
+Fra:61 Mem:67.93M (Peak 89.86M) | Time:00:00.07 | Mem:11.86M, Peak:11.86M | Scene, ViewLayer | Updating Film
+Fra:61 Mem:67.93M (Peak 89.86M) | Time:00:00.07 | Mem:11.78M, Peak:11.86M | Scene, ViewLayer | Updating Lookup Tables
+Fra:61 Mem:67.93M (Peak 89.86M) | Time:00:00.07 | Mem:11.87M, Peak:11.87M | Scene, ViewLayer | Updating Baking
+Fra:61 Mem:67.93M (Peak 89.86M) | Time:00:00.07 | Mem:11.87M, Peak:11.87M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:61 Mem:67.94M (Peak 89.86M) | Time:00:00.07 | Mem:11.87M, Peak:11.87M | Scene, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
+Fra:61 Mem:67.94M (Peak 89.86M) | Time:00:00.07 | Mem:11.87M, Peak:11.87M | Scene, ViewLayer | Sample 0/24
+Fra:61 Mem:105.09M (Peak 105.09M) | Time:00:00.33 | Remaining:00:06.00 | Mem:48.98M, Peak:48.98M | Scene, ViewLayer | Sample 1/24
+Fra:61 Mem:120.72M (Peak 144.16M) | Time:00:08.90 | Mem:48.98M, Peak:48.98M | Scene, ViewLayer | Sample 24/24
+Fra:61 Mem:120.72M (Peak 144.16M) | Time:00:08.90 | Mem:48.98M, Peak:48.98M | Scene, ViewLayer | Finished
 Saved: '/home/runner/work/character-lab/character-lab/blend_test/Harrow_b.png'
-Time: 00:09.91 (Saving: 00:00.04)
+Time: 00:08.95 (Saving: 00:00.04)
 
 FBX version: 7400
 import: rig scale (0.009999999776482582, 0.009999999776482582, 0.009999999776482582) parent None meshes 259
+bones set free: ['neck_02', 'head', 'upperarm_L', 'lowerarm_L', 'hand_L', 'thumb_02_L', 'thumb_03_L', 'index_02_L', 'index_03_L', 'middle_02_L', 'middle_03_L', 'ring_02_L', 'ring_03_L', 'pinky_02_L', 'pinky_03_L', 'upperarm_R', 'lowerarm_R', 'hand_R', 'thumb_02_R', 'thumb_03_R', 'index_02_R', 'index_03_R', 'middle_02_R', 'middle_03_R', 'ring_02_R', 'ring_03_R', 'pinky_02_R', 'pinky_03_R', 'calf_L', 'foot_L', 'toe_in_02_L', 'toe_mid_02_L', 'toe_out_02_L', 'toe_back_02_L', 'calf_R', 'foot_R', 'toe_in_02_R', 'toe_mid_02_R', 'toe_out_02_R', 'toe_back_02_R']
 motion differs from the FBX by at most 0.000002 m
 Info: Deleted 5 data-block(s)
 Info: Saved as "harrow.blend"

@@ -173,7 +173,7 @@ FBX export starting... '/home/runner/work/character-lab/character-lab/blend_test
 (bpy.data.armatures['Auroch_Rig'], 'POSE')
 (bpy.data.armatures['Auroch_Rig'], 'POSE')
 (bpy.data.armatures['Auroch_Rig'], 'POSE')
-export finished in 1.8846 sec.
+export finished in 1.7349 sec.
 exported /home/runner/work/character-lab/character-lab/blend_test/SK_Auroch.fbx
 Blender 4.5.0 (hash 8cb6b388974a built 2025-07-15 01:36:28)
 Read blend: "/home/runner/work/character-lab/character-lab/characters/mechanical/auroch/source/auroch.blend"

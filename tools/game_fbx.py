@@ -162,14 +162,14 @@ B = bpy.data.materials.get('Recess')
 limit = sum(tris(plain(o)) for o in extra)
 for e, o, b in sorted(up, key=lambda x: -x[0] * max(x[1].dimensions)):  # more loops where the shape gains most
     more = tris(b) - tris(flat[o])
-    if e > .0022 and total + limit + more < budget * 1.5:  # about a third of it goes again below
+    if e > .0017 * size and total + limit + more < budget * 1.5:  # about a third of it goes again below
         flat[o], total = b, total + more
 loose = {}
 for o in extra:
     homes = owner(o)
     me = plain(o)
     if homes:
-        settle(me, homes)
+        settle(me, homes, .0019 if group(o) == 'Lights' else .0006)  # lights over the dark openings
     loose[o] = (me, homes)
 for o in plates:
     for V, floors, both in recess(o, [o]):

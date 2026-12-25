@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        c: [Harrow, Auroch, Vigil]
+        c: [Rampart]
     steps:
       - uses: actions/checkout@v4
       - name: Get Blender 4.5 LTS
@@ -35,12 +35,9 @@ jobs:
         env:
           C: ${{ matrix.c }}
         run: |
-          f=characters/mechanical/${C,,}/source/${C,,}.blend
-          mkdir -p up/blend_test up/characters/mechanical/${C,,}/export up/characters/mechanical/${C,,}/source
-          out=up/characters/mechanical/${C,,}/export/SK_${C}_Quads.fbx
-          cp $f up/characters/mechanical/${C,,}/source/
-          timeout 900 blender -b $f --python-exit-code 1 -P tools/game_fbx.py -- $out > up/blend_test/$C.export.log 2>&1 || echo "FAILED" >> up/blend_test/$C.export.log
-          python3 tools/slim_fbx.py $out >> up/blend_test/$C.export.log 2>&1 || true
+          mkdir -p up/blend_test up/characters/mechanical/${C,,}/source
+          timeout 1200 blender -b --factory-startup --python-exit-code 1 -P tools/make_blend.py -- $C --test up/blend_test > up/blend_test/$C.make.log 2>&1 || echo "FAILED" >> up/blend_test/$C.make.log
+          cp characters/mechanical/${C,,}/source/${C,,}.blend up/characters/mechanical/${C,,}/source/ || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:

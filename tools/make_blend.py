@@ -126,6 +126,7 @@ for mat in {x.material for o in meshes for x in o.material_slots if x.material}:
         p.inputs['Emission Strength'].default_value = 4
     if had and images:
         p.inputs['Roughness'].default_value = .5 if 'Armor' in mat.name else .6
+        p.inputs['Metallic'].default_value = .85 if 'Metal' in mat.name else 0
         for i, (key, im) in enumerate(images.items()):
             n = t.nodes.new('ShaderNodeTexImage'); n.image = im; n.location = (-420, 300 - 300 * i)
             if key == 'color':

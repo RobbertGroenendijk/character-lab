@@ -106,6 +106,10 @@ for key, suffix in (('color', 'BaseColor'), ('normal', 'Normal'), ('glow', 'Emis
             im.colorspace_settings.name = 'Non-Color'
         im.pack()
         images[key] = im
+palette = os.path.join(folder, 'T_%s_Machinery.png' % name)  # machine parts have a small texture of their own
+palette = bpy.data.images.load(palette) if os.path.exists(palette) else None
+if palette:
+    palette.pack()
 for mat in {x.material for o in meshes for x in o.material_slots if x.material}:
     old = next((n for n in mat.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'), None)
     color = tuple(old.inputs['Base Color'].default_value)
@@ -127,7 +131,8 @@ for mat in {x.material for o in meshes for x in o.material_slots if x.material}:
     if had and images:
         p.inputs['Roughness'].default_value = .5 if 'Armor' in mat.name else .6
         p.inputs['Metallic'].default_value = .85 if 'Metal' in mat.name else 0
-        for i, (key, im) in enumerate(images.items()):
+        mine = {'color': palette} if palette and 'Machinery' in mat.name else images
+        for i, (key, im) in enumerate(mine.items()):
             n = t.nodes.new('ShaderNodeTexImage'); n.image = im; n.location = (-420, 300 - 300 * i)
             if key == 'color':
                 t.links.new(n.outputs['Color'], p.inputs['Base Color'])
@@ -140,7 +145,7 @@ for mat in {x.material for o in meshes for x in o.material_slots if x.material}:
                 p.inputs['Emission Strength'].default_value = 3
     mat.diffuse_color = color
 for im in list(bpy.data.images):
-    if im.users == 0 or (images and im not in images.values() and im.type == 'IMAGE'):
+    if im.users == 0 or (images and im not in images.values() and im != palette and im.type == 'IMAGE'):
         bpy.data.images.remove(im)
 
 # ---------------------------------------------------------------- collections

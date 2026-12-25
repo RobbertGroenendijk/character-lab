@@ -131,6 +131,20 @@ python3 tools/slim_fbx.py characters/mechanical/vigil/export/SK_Vigil_Quads.fbx
 
 `tools/make_blend.py` turns a finished FBX into a `.blend` as it is; the rigs come from there.
 
+## Rampart
+
+Rampart (283,000 triangles) has its own hard-surface kit. `tools/mech/hard.py` draws plates as polygons on a body volume and
+gives them chamfers, sloping borders, seams, raised panels and recessed openings; it also makes pistons, joint discs and cables.
+`tools/mech/paint.py` bakes contact shadows, bolts, engraved lines and wear into one colour and one normal map for the plates.
+All machine parts share a small palette texture. The design is in `characters/mechanical/rampart/build/`:
+
+```
+python3 characters/mechanical/rampart/build/build.py             # full, about two minutes
+python3 characters/mechanical/rampart/build/build.py --preview   # plain colours, seconds
+```
+
+In Unreal, tick **Flip Green Channel** on `T_Rampart_Normal`, and set Metallic to about 0.85 on `M_Machinery_Metal`.
+
 ## Unreal
 
 Import `SK_<Name>.fbx` as a skeletal mesh with a new skeleton, and turn on **Convert Scene Unit** for files from Blender, which

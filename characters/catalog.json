@@ -40,5 +40,11 @@
     "Title": "Vigil (Blender)",
     "Fbx": "mechanical/vigil/export/SK_Vigil_Quads.fbx",
     "DefaultClip": "Idle"
+  },
+  {
+    "Name": "Rampart",
+    "Title": "Rampart",
+    "Fbx": "mechanical/rampart/export/SK_Rampart.fbx",
+    "DefaultClip": "Idle"
   }
 ]

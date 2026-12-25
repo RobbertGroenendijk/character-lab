@@ -164,6 +164,7 @@ function standard(m) {
     name: m.name, color: m.color, map: m.map, normalMap: m.normalMap, vertexColors: m.vertexColors,
     emissive: m.emissive, emissiveIntensity: m.emissiveIntensity, emissiveMap: m.emissiveMap,
     transparent: m.transparent, opacity: m.opacity, side: m.side,
+    metalness: /metal/i.test(m.name) ? 0.85 : 0, // FBX has no field for it, so it goes by the name
     roughness: m.shininess ? THREE.MathUtils.clamp(1 - Math.sqrt(m.shininess) / 10, 0.05, 1) : 0.8,
   });
 }

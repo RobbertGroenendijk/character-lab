@@ -95,6 +95,18 @@ characters and publishes the viewer. A file that fails the check stops the publi
 
 GitHub refuses files over 100 MB. If a source scene gets close, move that file type to Git LFS.
 
+## Blender files
+
+Every character has a `.blend` in its `source` folder (Blender 4.5 or newer). The ones for Harrow, Auroch and Vigil are
+made from their FBX:
+
+```
+blender -b --factory-startup -P tools/make_blend.py -- Vigil
+```
+
+This overwrites `source/vigil.blend`, so save your own edits under another name. To get an FBX for Unreal out of an
+edited file, use `tools/export_from_blender.py`.
+
 ## Unreal
 
 Import `SK_<Name>.fbx` as a skeletal mesh with a new skeleton, and turn on **Convert Scene Unit** for files from Blender, which

@@ -225,8 +225,27 @@ class Pile:
         self.M += [self.mats.index(mat)] * len(F)
 
 
+def needed(pts, tolerance=.0007):
+    """Leave out the points that a straight piece of line does not need."""
+    keep, todo = {0, len(pts) - 1}, [(0, len(pts) - 1)]
+    while todo:
+        a, b = todo.pop()
+        if b - a < 2:
+            continue
+        p, q = pts[a][0], pts[b][0]
+        d = q - p
+        far = [(x[0] - p - d * max(0, min(1, (x[0] - p).dot(d) / max(d.dot(d), 1e-12)))).length for x in pts[a + 1:b]]
+        if max(far) > tolerance:
+            k = a + 1 + far.index(max(far))
+            keep.add(k)
+            todo += [(a, k), (k, b)]
+    return [pts[i] for i in sorted(keep)]
+
+
 def line(pile, pts, r, mat, closed=False):
-    """A thin square tube, half sunk into the surface."""
+    """A thin flat ribbon just above the surface: one quad per straight piece."""
+    if not closed:
+        pts = needed(pts) if len(pts) > 2 else pts
     n = len(pts)
     if n < 2:
         return
@@ -235,14 +254,13 @@ def line(pile, pts, r, mat, closed=False):
         a = pts[(i - 1) % n if closed else max(i - 1, 0)][0]
         b = pts[(i + 1) % n if closed else min(i + 1, n - 1)][0]
         t = (b - a).normalized() if (b - a).length > 1e-7 else Vector((1, 0, 0))
-        s = no.cross(t).normalized()
-        V += [p - s * r - no * .002, p - s * r + no * .0005, p + s * r + no * .0005, p + s * r - no * .002]
+        s = t.cross(no).normalized()
+        V += [p - s * r + no * .0009, p + s * r + no * .0009]
     for i in range(n if closed else n - 1):
         j = (i + 1) % n
-        F += [[i * 4 + a, j * 4 + a, j * 4 + (a + 1) % 4, i * 4 + (a + 1) % 4] for a in range(4)]
-    if not closed:
-        F += [[0, 1, 2, 3], [(n - 1) * 4 + a for a in (3, 2, 1, 0)]]
-    pile.put(V, F, mat)
+        F.append([i * 2, i * 2 + 1, j * 2 + 1, j * 2])
+    a = (V[F[0][1]] - V[F[0][0]]).cross(V[F[0][3]] - V[F[0][0]])
+    pile.put(V, F if a.dot(pts[0][1]) > 0 else [f[::-1] for f in F], mat)
 
 
 def steps(pts, gap=.012):
@@ -257,7 +275,7 @@ def print_on(pile, lay, k, mat, up):
     """A flat shape on the surface, split up so that it follows the curve."""
     q = k['pts']
     if len(q) == 4:
-        nu, nv = max(1, round(math.dist(q[0], q[1]) / .010)), max(1, round(math.dist(q[1], q[2]) / .010))
+        nu, nv = max(1, round(math.dist(q[0], q[1]) / .022)), max(1, round(math.dist(q[1], q[2]) / .022))
         g = [[[(q[0][i] * (1 - u) + q[1][i] * u) * (1 - v) + (q[3][i] * (1 - u) + q[2][i] * u) * v for i in (0, 1)] for u in [a / nu for a in range(nu + 1)]] for v in [b / nv for b in range(nv + 1)]]
         P = [lay(k, x) for row in g for x in row]
         F = [[b * (nu + 1) + a, b * (nu + 1) + a + 1, (b + 1) * (nu + 1) + a + 1, (b + 1) * (nu + 1) + a] for b in range(nv) for a in range(nu)]
@@ -346,7 +364,7 @@ for p in sorted(parts, key=lambda p: p['group'] != 'Cutters'):
                 r = max(.0007, k['w'] * .55)
                 if k['kind'] == 'ring':
                     (cx, cy), (rad, _) = k['pts']
-                    P = [lay(k, (cx + rad * math.cos(a), cy + rad * math.sin(a))) for a in [i * math.tau / 24 for i in range(24)]]
+                    P = [lay(k, (cx + rad * math.cos(a), cy + rad * math.sin(a))) for a in [i * math.tau / 12 for i in range(12)]]
                     if all(P):
                         line(lines[both], P, r, 'Glow' if k['color'] and k['color'][0] > .9 else 'Line', True)
                     continue
@@ -363,8 +381,8 @@ for p in sorted(parts, key=lambda p: p['group'] != 'Cutters'):
                     c, n = x
                     s = n.orthogonal().normalized()
                     t = n.cross(s)
-                    ring = [c + n * .0007 + (s * math.cos(a) + t * math.sin(a)) * k['w'] for a in [i * math.tau / 8 for i in range(8)]]
-                    lines[both].put(ring + [c + n * .0007], [[8, i, i + 1, (i + 2) % 8] for i in (0, 2, 4, 6)], 'Line')
+                    ring = [c + n * .0007 + (s * math.cos(a) + t * math.sin(a)) * k['w'] for a in [i * math.tau / 6 for i in range(6)]]
+                    lines[both].put(ring, [[0, 1, 2, 3], [0, 3, 4, 5]], 'Line')
             elif k['kind'] == 'fill':
                 c = k['color']
                 key = 'Print' if not c or max(c) < .1 else 'Paint_Gold' if c[1] > .3 else 'Paint_Red'

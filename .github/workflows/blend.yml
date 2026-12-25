@@ -36,9 +36,12 @@ jobs:
           C: ${{ matrix.c }}
         run: |
           f=characters/mechanical/${C,,}/source/${C,,}.blend
-          mkdir -p up/blend_test up/characters/mechanical/${C,,}/export
+          mkdir -p up/blend_test up/characters/mechanical/${C,,}/export up/characters/mechanical/${C,,}/source
           out=up/characters/mechanical/${C,,}/export/SK_${C}_Quads.fbx
-          timeout 900 blender -b $f --python-exit-code 1 -P tools/export_from_blender.py -- $out --budget 98000 --viewer > up/blend_test/$C.export.log 2>&1 || echo "FAILED" >> up/blend_test/$C.export.log
+          timeout 1000 blender -b $f --python-exit-code 1 -P tools/model_blend.py -- blend_test/$C.json --test up/blend_test/out > up/blend_test/$C.log 2>&1 || echo "FAILED" >> up/blend_test/$C.log
+          cp $f up/characters/mechanical/${C,,}/source/
+          timeout 900 blender -b $f --python-exit-code 1 -P tools/game_fbx.py -- $out > up/blend_test/$C.export.log 2>&1 || echo "FAILED" >> up/blend_test/$C.export.log
+          python3 tools/slim_fbx.py $out >> up/blend_test/$C.export.log 2>&1 || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:

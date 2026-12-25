@@ -15,6 +15,7 @@ tools/
   validate_fbx.py         checks skeleton, skin weights and names
   build_site.py           assembles the site
   export_from_blender.py  .blend to FBX with the right settings
+  game_fbx.py             .blend to a light FBX for the engine
 ```
 
 ## Run the viewer
@@ -119,11 +120,12 @@ FBX with quads for Houdini or Unreal. Modifiers are applied in the FBX only; `--
 blender -b characters/mechanical/vigil/source/vigil.blend -P tools/export_from_blender.py -- SK_Vigil.fbx --level 1
 ```
 
-The `SK_<Name>_Quads.fbx` files in the viewer are made like this. `--budget` stays under a number of triangles and gives the
-large plates the most, `--viewer` names the parts for the armour button, and `slim_fbx.py` removes empty links:
+The `SK_<Name>_Quads.fbx` files in the viewer are the light version for the engine, made by `game_fbx.py`. It gives every plate
+an even density, more only where the shape needs it, removes faces that can never be seen, and lays panel lines and openings
+on the plates as flat dark shapes. In the .blend file the openings are still real cut-outs. `slim_fbx.py` then removes empty links.
 
 ```
-blender -b characters/mechanical/vigil/source/vigil.blend -P tools/export_from_blender.py -- characters/mechanical/vigil/export/SK_Vigil_Quads.fbx --budget 98000 --viewer
+blender -b characters/mechanical/vigil/source/vigil.blend -P tools/game_fbx.py -- characters/mechanical/vigil/export/SK_Vigil_Quads.fbx
 python3 tools/slim_fbx.py characters/mechanical/vigil/export/SK_Vigil_Quads.fbx
 ```
 

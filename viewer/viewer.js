@@ -173,7 +173,7 @@ function clear() {
   model.mixer.stopAllAction();
   scene.remove(model.group, model.overlay.group);
   const drop = (m) => { for (const v of Object.values(m)) if (v?.isTexture) v.dispose(); m.dispose(); };
-  for (const mesh of model.meshes) { mesh.geometry.dispose(); mesh.skeleton.dispose(); each(mesh.userData.shaded, drop); }
+  for (const mesh of model.meshes) { mesh.userData.wire?.geometry.dispose(); mesh.geometry.dispose(); mesh.skeleton.dispose(); each(mesh.userData.shaded, drop); }
   model.overlay.group.traverse((o) => { o.geometry?.dispose(); o.material?.dispose(); });
   model = null;
 }
@@ -358,7 +358,21 @@ function select(bone) {
 }
 
 // ---------------------------------------------------------------- views
-const wire = new THREE.MeshBasicMaterial({ wireframe: true, transparent: true, opacity: 0.3 });
+// The wireframe sits on a dark body, so only the lines on the near side show.
+const wire = new THREE.MeshBasicMaterial({ wireframe: true, transparent: true, opacity: 0.55 });
+const solid = new THREE.MeshStandardMaterial({ color: '#3a3b3e', roughness: 0.9, polygonOffset: true, polygonOffsetFactor: 1.5, polygonOffsetUnits: 2 });
+function wireOver(mesh) {
+  if (!mesh.userData.wire) {
+    const g = mesh.geometry, plain = new THREE.BufferGeometry();
+    for (const k of ['position', 'skinIndex', 'skinWeight']) plain.setAttribute(k, g.attributes[k]);
+    plain.setIndex(g.index);
+    const w = mesh.userData.wire = new THREE.SkinnedMesh(plain, wire);
+    w.bind(mesh.skeleton, mesh.bindMatrix);
+    w.frustumCulled = false;
+    mesh.add(w);
+  }
+  return mesh.userData.wire;
+}
 const ghost = new THREE.MeshStandardMaterial({ color: '#ffffff', transparent: true, opacity: 0.35, depthWrite: false, roughness: 1 });
 const heat = new THREE.MeshBasicMaterial({ vertexColors: true });
 
@@ -389,7 +403,8 @@ function setView(next) {
     if (view === 'weights') g.setAttribute('color', weightColors(mesh));
     else if (mesh.userData.colors) g.setAttribute('color', mesh.userData.colors);
     else g.deleteAttribute('color');
-    const m = { wire, bones: ghost, weights: heat }[view];
+    const m = { wire: solid, bones: ghost, weights: heat }[view];
+    if (view === 'wire' || mesh.userData.wire) wireOver(mesh).visible = view === 'wire';
     // A mesh with several materials needs one entry per material slot.
     mesh.material = !m ? mesh.userData.shaded : Array.isArray(mesh.userData.shaded) ? mesh.userData.shaded.map(() => m) : m;
     mesh.castShadow = view !== 'wire';

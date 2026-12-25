@@ -461,10 +461,16 @@ def from_kit(path):
 
     def tubes(self, *a, **k):  # cables stay separate tubes here; melting them together is a modifier
         for Q, R, mat, W, core in self.strands:
-            step = max(1, int(len(Q) / 14)) if not core else 2
-            i = sorted({*range(0, len(Q), step), len(Q) - 1})
-            self.cables.tube(Q[i], R[i], mat, [W[k] for k in i], 12 if core else 8)
+            i = kit.keep_points(np.c_[Q, R], .014 if core else .008)  # rings only where the cable bends
+            self.cables.tube(Q[i], R[i], mat, [W[k] for k in i], 10 if core else 6)
     kit.Mech.fuse = tubes
+    full = kit.Shape.tube
+
+    def lean(self, P, R, mat, W, sides=6, up=None):  # rings only where a cable bends or changes thickness
+        P, R = np.asarray(P, float), np.broadcast_to(R, len(P))
+        i = kit.keep_points(np.c_[P, R * 1.5], .010)
+        full(self, P[i], R[i], mat, [W[k] for k in i], min(sides, 6), up)
+    kit.Shape.tube = lean
     m = load(path).m
     m.scatter()
     bone = [b['name'] for b in m.bones]

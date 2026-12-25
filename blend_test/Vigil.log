@@ -1,4 +1,4 @@
-Info: Deleted 120 data-block(s)
+Info: Deleted 119 data-block(s)
   cut Mask Cut-outs middle EXACT False False area 1.01
 built Mask in 0.1 s
   cut Cheek Cut-outs EXACT False False area 1.01
@@ -53,7 +53,7 @@ built Leg_Cables in 0.0 s
 built Thigh in 0.1 s
 built Knee in 0.0 s
   cut Shin Cut-outs EXACT False False area 1.01
-built Shin in 0.1 s
+built Shin in 0.0 s
   cut Calf Cut-outs EXACT False False area 1.00
 built Calf in 0.0 s
 built Ankle_Cuff in 0.0 s
@@ -84,682 +84,681 @@ all parts built
 Blender 4.5.0 (hash 8cb6b388974a built 2025-07-15 01:36:28)
 Read blend: "/home/runner/work/character-lab/character-lab/characters/mechanical/vigil/source/vigil.blend"
 Read blend: "/home/runner/work/character-lab/character-lab/characters/mechanical/vigil/source/vigil.blend"
-Fra:1 Mem:89.26M (Peak 113.39M) | Time:00:00.67 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Mask
-Fra:1 Mem:89.26M (Peak 113.39M) | Time:00:00.67 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Cheek
-Fra:1 Mem:89.71M (Peak 113.39M) | Time:00:00.67 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Jaw
-Fra:1 Mem:89.88M (Peak 113.39M) | Time:00:00.67 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Ear
-Fra:1 Mem:89.89M (Peak 113.39M) | Time:00:00.67 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Collar
-Fra:1 Mem:94.79M (Peak 113.39M) | Time:00:00.67 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Rim
-Fra:1 Mem:94.78M (Peak 113.39M) | Time:00:00.67 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Fill
-Fra:1 Mem:94.78M (Peak 113.39M) | Time:00:00.67 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Key
-Fra:1 Mem:94.78M (Peak 113.39M) | Time:00:00.67 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Forearm_Lights
-Fra:1 Mem:94.77M (Peak 113.39M) | Time:00:00.67 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shin_Lights
-Fra:1 Mem:94.77M (Peak 113.39M) | Time:00:00.67 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Light_Bars
-Fra:1 Mem:93.72M (Peak 113.39M) | Time:00:00.67 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Wing
-Fra:1 Mem:93.75M (Peak 113.39M) | Time:00:00.67 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Back_Lights
-Fra:1 Mem:93.75M (Peak 113.39M) | Time:00:00.67 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Underwing_Lights
-Fra:1 Mem:93.76M (Peak 113.39M) | Time:00:00.67 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Eye_Light
-Fra:1 Mem:94.75M (Peak 113.39M) | Time:00:00.67 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Knuckles
-Fra:1 Mem:95.51M (Peak 113.39M) | Time:00:00.68 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Underwing
-Fra:1 Mem:94.75M (Peak 113.39M) | Time:00:00.68 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Sternum
-Fra:1 Mem:96.78M (Peak 113.39M) | Time:00:00.68 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shield
-Fra:1 Mem:96.13M (Peak 113.39M) | Time:00:00.68 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Abdomen
-Fra:1 Mem:94.70M (Peak 113.39M) | Time:00:00.68 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Flank
-Fra:1 Mem:94.69M (Peak 113.39M) | Time:00:00.68 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Lat
-Fra:1 Mem:94.95M (Peak 113.39M) | Time:00:00.68 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Fingers
-Fra:1 Mem:97.00M (Peak 113.39M) | Time:00:00.68 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Wrist
-Fra:1 Mem:97.06M (Peak 113.39M) | Time:00:00.68 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Palm
-Fra:1 Mem:97.07M (Peak 113.39M) | Time:00:00.68 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Wrist_Joint
-Fra:1 Mem:97.64M (Peak 113.39M) | Time:00:00.68 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Back
-Fra:1 Mem:97.30M (Peak 113.39M) | Time:00:00.68 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Loin
-Fra:1 Mem:98.57M (Peak 113.39M) | Time:00:00.68 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Groin
-Fra:1 Mem:99.32M (Peak 113.39M) | Time:00:00.68 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder_Cables
-Fra:1 Mem:99.50M (Peak 113.39M) | Time:00:00.68 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder_Joint
-Fra:1 Mem:99.55M (Peak 113.39M) | Time:00:00.68 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Arm_Core
-Fra:1 Mem:99.74M (Peak 113.39M) | Time:00:00.68 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Rump
-Fra:1 Mem:100.24M (Peak 113.39M) | Time:00:00.68 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Tread
-Fra:1 Mem:100.41M (Peak 113.39M) | Time:00:00.68 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Sole
-Fra:1 Mem:99.94M (Peak 113.39M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Light_Frame
-Fra:1 Mem:100.37M (Peak 113.39M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Leg_Cables
-Fra:1 Mem:100.58M (Peak 113.39M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Ankle_Joint
-Fra:1 Mem:101.14M (Peak 113.39M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Leg_Joints
-Fra:1 Mem:100.85M (Peak 113.39M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Spine
-Fra:1 Mem:100.86M (Peak 113.39M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Belt
-Fra:1 Mem:101.00M (Peak 113.39M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Belt_Buckle
-Fra:1 Mem:101.14M (Peak 113.39M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Belt_Bolts
-Fra:1 Mem:101.17M (Peak 113.39M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Leg_Core
-Fra:1 Mem:101.70M (Peak 113.39M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Knee
-Fra:1 Mem:103.26M (Peak 113.39M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Torso_Machinery
-Fra:1 Mem:104.67M (Peak 113.39M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Torso_Cables
-Fra:1 Mem:104.01M (Peak 113.39M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shin
-Fra:1 Mem:104.52M (Peak 113.39M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Calf
-Fra:1 Mem:104.53M (Peak 113.39M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Ankle_Cuff
-Fra:1 Mem:108.95M (Peak 113.39M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Boot
-Fra:1 Mem:108.43M (Peak 113.39M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Torso
-Fra:1 Mem:109.36M (Peak 113.39M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Collar_Lens
-Fra:1 Mem:110.41M (Peak 113.39M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Light_Bed
-Fra:1 Mem:110.50M (Peak 113.39M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Neck
-Fra:1 Mem:111.21M (Peak 113.39M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Head_Core
-Fra:1 Mem:111.08M (Peak 113.39M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Eye_Housing
-Fra:1 Mem:111.01M (Peak 113.39M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder
-Fra:1 Mem:111.52M (Peak 113.39M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder_Low
-Fra:1 Mem:112.69M (Peak 113.39M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Channel_Parts
-Fra:1 Mem:116.08M (Peak 116.08M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Forearm_Details
-Fra:1 Mem:116.25M (Peak 116.25M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Upper_Arm_Details
-Fra:1 Mem:116.87M (Peak 116.87M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder_Low_Details
-Fra:1 Mem:116.88M (Peak 116.88M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder_Details
-Fra:1 Mem:116.95M (Peak 116.95M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Boot_Details
-Fra:1 Mem:114.90M (Peak 116.95M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Upper_Arm
-Fra:1 Mem:114.47M (Peak 116.95M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Upper_Arm_Bolt
-Fra:1 Mem:114.79M (Peak 116.95M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Forearm
-Fra:1 Mem:117.92M (Peak 117.92M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Ankle_Cuff_Details
-Fra:1 Mem:117.99M (Peak 117.99M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Calf_Details
-Fra:1 Mem:118.51M (Peak 118.51M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shin_Details
-Fra:1 Mem:118.57M (Peak 118.57M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Knee_Details
-Fra:1 Mem:118.65M (Peak 118.65M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Thigh_Details
-Fra:1 Mem:120.67M (Peak 120.67M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Belt_Buckle_Details
-Fra:1 Mem:120.69M (Peak 120.69M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Rump_Details
-Fra:1 Mem:120.70M (Peak 120.70M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Groin_Details
-Fra:1 Mem:120.84M (Peak 120.84M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Loin_Details
-Fra:1 Mem:120.84M (Peak 120.84M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Back_Details
-Fra:1 Mem:120.90M (Peak 120.90M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Lat_Details
-Fra:1 Mem:120.90M (Peak 120.90M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Flank_Details
-Fra:1 Mem:120.91M (Peak 120.91M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Abdomen_Details
-Fra:1 Mem:120.92M (Peak 120.92M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shield_Details
-Fra:1 Mem:120.92M (Peak 120.92M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Sternum_Details
-Fra:1 Mem:121.13M (Peak 121.13M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Wing_Details
-Fra:1 Mem:121.17M (Peak 121.17M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Collar_Details_Middle
-Fra:1 Mem:121.17M (Peak 121.17M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Collar_Details
-Fra:1 Mem:121.20M (Peak 121.20M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Cheek_Details
-Fra:1 Mem:121.23M (Peak 121.23M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Mask_Details
-Fra:1 Mem:121.24M (Peak 121.24M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Hand_Buttons
-Fra:1 Mem:119.14M (Peak 121.24M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Elbow_Bolt
-Fra:1 Mem:120.12M (Peak 121.24M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Hand_Plate
-Fra:1 Mem:118.00M (Peak 121.24M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Finger_Plates
-Fra:1 Mem:117.00M (Peak 121.24M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
-Fra:1 Mem:66.57M (Peak 121.24M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Waiting for render to start
-Fra:1 Mem:66.57M (Peak 121.24M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Scene
-Fra:1 Mem:66.57M (Peak 121.24M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Shaders
-Fra:1 Mem:66.66M (Peak 121.24M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
-Fra:1 Mem:66.66M (Peak 121.24M) | Time:00:00.72 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Procedurals
-Fra:1 Mem:66.66M (Peak 121.24M) | Time:00:00.72 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Background
-Fra:1 Mem:66.66M (Peak 121.24M) | Time:00:00.72 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Camera
-Fra:1 Mem:66.66M (Peak 121.24M) | Time:00:00.72 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Meshes Flags
-Fra:1 Mem:66.66M (Peak 121.24M) | Time:00:00.72 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Objects
-Fra:1 Mem:66.66M (Peak 121.24M) | Time:00:00.72 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
-Fra:1 Mem:66.68M (Peak 121.24M) | Time:00:00.72 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Particle Systems
-Fra:1 Mem:66.68M (Peak 121.24M) | Time:00:00.72 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
-Fra:1 Mem:66.68M (Peak 121.24M) | Time:00:00.72 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Meshes
-Fra:1 Mem:66.68M (Peak 121.24M) | Time:00:00.72 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
-Fra:1 Mem:66.68M (Peak 121.24M) | Time:00:00.72 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Mesh | Computing attributes
-Fra:1 Mem:69.46M (Peak 121.24M) | Time:00:00.72 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
-Fra:1 Mem:69.45M (Peak 121.24M) | Time:00:00.73 | Mem:2.79M, Peak:2.79M | Scene, ViewLayer | Updating Scene BVH | Building
-Fra:1 Mem:69.45M (Peak 121.24M) | Time:00:00.73 | Mem:2.79M, Peak:2.79M | Scene, ViewLayer | Updating Scene BVH | Building BVH
-Fra:1 Mem:69.45M (Peak 121.24M) | Time:00:00.73 | Mem:15.18M, Peak:15.18M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
-Fra:1 Mem:69.45M (Peak 121.24M) | Time:00:00.78 | Mem:29.96M, Peak:42.35M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
-Fra:1 Mem:69.45M (Peak 121.24M) | Time:00:00.78 | Mem:29.96M, Peak:42.35M | Scene, ViewLayer | Updating Mesh | Computing normals
-Fra:1 Mem:81.16M (Peak 121.24M) | Time:00:00.78 | Mem:29.96M, Peak:42.35M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
-Fra:1 Mem:81.16M (Peak 121.24M) | Time:00:00.78 | Mem:41.67M, Peak:42.35M | Scene, ViewLayer | Updating Objects Flags
-Fra:1 Mem:81.16M (Peak 121.24M) | Time:00:00.78 | Mem:41.67M, Peak:42.35M | Scene, ViewLayer | Updating Primitive Offsets
-Fra:1 Mem:81.16M (Peak 121.24M) | Time:00:00.78 | Mem:41.67M, Peak:42.35M | Scene, ViewLayer | Updating Images
-Fra:1 Mem:81.16M (Peak 121.24M) | Time:00:00.78 | Mem:41.67M, Peak:42.35M | Scene, ViewLayer | Updating Camera Volume
-Fra:1 Mem:81.16M (Peak 121.24M) | Time:00:00.78 | Mem:41.67M, Peak:42.35M | Scene, ViewLayer | Updating Lookup Tables
-Fra:1 Mem:81.16M (Peak 121.24M) | Time:00:00.78 | Mem:41.75M, Peak:42.35M | Scene, ViewLayer | Updating Lights
-Fra:1 Mem:81.16M (Peak 121.24M) | Time:00:00.78 | Mem:41.75M, Peak:42.35M | Scene, ViewLayer | Updating Lights | Computing tree
-Fra:1 Mem:81.65M (Peak 121.24M) | Time:00:00.79 | Mem:42.24M, Peak:42.35M | Scene, ViewLayer | Updating Integrator
-Fra:1 Mem:81.65M (Peak 121.24M) | Time:00:00.79 | Mem:42.24M, Peak:42.35M | Scene, ViewLayer | Updating Film
-Fra:1 Mem:81.65M (Peak 121.24M) | Time:00:00.79 | Mem:42.16M, Peak:42.35M | Scene, ViewLayer | Updating Lookup Tables
-Fra:1 Mem:81.65M (Peak 121.24M) | Time:00:00.79 | Mem:42.24M, Peak:42.35M | Scene, ViewLayer | Updating Baking
-Fra:1 Mem:81.65M (Peak 121.24M) | Time:00:00.79 | Mem:42.24M, Peak:42.35M | Scene, ViewLayer | Updating Device | Writing constant memory
-Fra:1 Mem:81.66M (Peak 121.24M) | Time:00:00.79 | Mem:42.24M, Peak:42.35M | Scene, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
-Fra:1 Mem:81.66M (Peak 121.24M) | Time:00:00.79 | Mem:42.24M, Peak:42.35M | Scene, ViewLayer | Sample 0/32
-Fra:1 Mem:134.03M (Peak 134.03M) | Time:00:00.95 | Remaining:00:04.87 | Mem:94.57M, Peak:94.57M | Scene, ViewLayer | Sample 1/32
-Fra:1 Mem:156.06M (Peak 189.12M) | Time:00:10.60 | Mem:94.57M, Peak:94.57M | Scene, ViewLayer | Sample 32/32
-Fra:1 Mem:156.06M (Peak 189.12M) | Time:00:10.61 | Mem:94.57M, Peak:94.57M | Scene, ViewLayer | Finished
-Saved: '/home/runner/work/character-lab/character-lab/blend_test/out/Vigil_full.png'
-Time: 00:10.72 (Saving: 00:00.11)
+Fra:1 Mem:85.87M (Peak 120.59M) | Time:00:00.84 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Mask
+Fra:1 Mem:85.87M (Peak 120.59M) | Time:00:00.84 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Jaw
+Fra:1 Mem:86.44M (Peak 120.59M) | Time:00:00.84 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Rim
+Fra:1 Mem:86.44M (Peak 120.59M) | Time:00:00.84 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Fill
+Fra:1 Mem:86.44M (Peak 120.59M) | Time:00:00.84 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Key
+Fra:1 Mem:86.44M (Peak 120.59M) | Time:00:00.84 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Forearm_Lights
+Fra:1 Mem:86.48M (Peak 120.59M) | Time:00:00.84 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shin_Lights
+Fra:1 Mem:86.48M (Peak 120.59M) | Time:00:00.84 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Light_Bars
+Fra:1 Mem:87.35M (Peak 120.59M) | Time:00:00.84 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Back_Lights
+Fra:1 Mem:87.45M (Peak 120.59M) | Time:00:00.84 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Underwing_Lights
+Fra:1 Mem:87.46M (Peak 120.59M) | Time:00:00.84 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Eye_Light
+Fra:1 Mem:89.14M (Peak 120.59M) | Time:00:00.84 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Knuckles
+Fra:1 Mem:90.32M (Peak 120.59M) | Time:00:00.84 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Ear
+Fra:1 Mem:90.57M (Peak 120.59M) | Time:00:00.84 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Collar
+Fra:1 Mem:90.97M (Peak 120.59M) | Time:00:00.84 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Fingers
+Fra:1 Mem:92.89M (Peak 120.59M) | Time:00:00.85 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Wrist
+Fra:1 Mem:92.94M (Peak 120.59M) | Time:00:00.85 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Palm
+Fra:1 Mem:93.24M (Peak 120.59M) | Time:00:00.85 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Wrist_Joint
+Fra:1 Mem:93.58M (Peak 120.59M) | Time:00:00.85 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder_Cables
+Fra:1 Mem:93.60M (Peak 120.59M) | Time:00:00.85 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder_Joint
+Fra:1 Mem:92.63M (Peak 120.59M) | Time:00:00.85 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Arm_Core
+Fra:1 Mem:92.64M (Peak 120.59M) | Time:00:00.85 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Wing
+Fra:1 Mem:91.11M (Peak 120.59M) | Time:00:00.85 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Underwing
+Fra:1 Mem:92.94M (Peak 120.59M) | Time:00:00.85 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Tread
+Fra:1 Mem:93.01M (Peak 120.59M) | Time:00:00.85 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Sole
+Fra:1 Mem:94.63M (Peak 120.59M) | Time:00:00.85 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Leg_Cables
+Fra:1 Mem:94.10M (Peak 120.59M) | Time:00:00.85 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Ankle_Joint
+Fra:1 Mem:94.05M (Peak 120.59M) | Time:00:00.85 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Sternum
+Fra:1 Mem:94.50M (Peak 120.59M) | Time:00:00.85 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Leg_Joints
+Fra:1 Mem:94.04M (Peak 120.59M) | Time:00:00.85 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shield
+Fra:1 Mem:94.31M (Peak 120.59M) | Time:00:00.85 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Leg_Core
+Fra:1 Mem:96.09M (Peak 120.59M) | Time:00:00.85 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Torso_Machinery
+Fra:1 Mem:95.84M (Peak 120.59M) | Time:00:00.85 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Abdomen
+Fra:1 Mem:95.87M (Peak 120.59M) | Time:00:00.85 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Flank
+Fra:1 Mem:95.93M (Peak 120.59M) | Time:00:00.85 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Lat
+Fra:1 Mem:96.71M (Peak 120.59M) | Time:00:00.85 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Torso_Cables
+Fra:1 Mem:98.65M (Peak 120.59M) | Time:00:00.85 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Torso
+Fra:1 Mem:99.72M (Peak 120.59M) | Time:00:00.85 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Collar_Lens
+Fra:1 Mem:99.85M (Peak 120.59M) | Time:00:00.85 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Light_Bed
+Fra:1 Mem:99.85M (Peak 120.59M) | Time:00:00.85 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Neck
+Fra:1 Mem:101.10M (Peak 120.59M) | Time:00:00.85 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Head_Core
+Fra:1 Mem:101.36M (Peak 120.59M) | Time:00:00.85 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Eye_Housing
+Fra:1 Mem:100.29M (Peak 120.59M) | Time:00:00.85 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Back
+Fra:1 Mem:100.75M (Peak 120.59M) | Time:00:00.86 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Channel_Parts
+Fra:1 Mem:101.60M (Peak 120.59M) | Time:00:00.86 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Loin
+Fra:1 Mem:101.86M (Peak 120.59M) | Time:00:00.86 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Forearm_Details
+Fra:1 Mem:101.92M (Peak 120.59M) | Time:00:00.86 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Upper_Arm_Details
+Fra:1 Mem:102.02M (Peak 120.59M) | Time:00:00.86 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder_Low_Details
+Fra:1 Mem:102.03M (Peak 120.59M) | Time:00:00.86 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder_Details
+Fra:1 Mem:102.04M (Peak 120.59M) | Time:00:00.86 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Boot_Details
+Fra:1 Mem:102.08M (Peak 120.59M) | Time:00:00.86 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Ankle_Cuff_Details
+Fra:1 Mem:102.09M (Peak 120.59M) | Time:00:00.86 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Calf_Details
+Fra:1 Mem:100.70M (Peak 120.59M) | Time:00:00.86 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shin_Details
+Fra:1 Mem:100.69M (Peak 120.59M) | Time:00:00.86 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Knee_Details
+Fra:1 Mem:100.71M (Peak 120.59M) | Time:00:00.86 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Thigh_Details
+Fra:1 Mem:100.63M (Peak 120.59M) | Time:00:00.86 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Groin
+Fra:1 Mem:100.66M (Peak 120.59M) | Time:00:00.86 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Belt_Buckle_Details
+Fra:1 Mem:100.66M (Peak 120.59M) | Time:00:00.86 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Rump_Details
+Fra:1 Mem:100.66M (Peak 120.59M) | Time:00:00.86 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Groin_Details
+Fra:1 Mem:100.71M (Peak 120.59M) | Time:00:00.86 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Loin_Details
+Fra:1 Mem:100.71M (Peak 120.59M) | Time:00:00.86 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Back_Details
+Fra:1 Mem:100.73M (Peak 120.59M) | Time:00:00.86 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Lat_Details
+Fra:1 Mem:100.73M (Peak 120.59M) | Time:00:00.86 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Flank_Details
+Fra:1 Mem:100.74M (Peak 120.59M) | Time:00:00.86 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Abdomen_Details
+Fra:1 Mem:100.74M (Peak 120.59M) | Time:00:00.86 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shield_Details
+Fra:1 Mem:100.75M (Peak 120.59M) | Time:00:00.86 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Sternum_Details
+Fra:1 Mem:100.80M (Peak 120.59M) | Time:00:00.86 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Wing_Details
+Fra:1 Mem:100.82M (Peak 120.59M) | Time:00:00.86 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Collar_Details_Middle
+Fra:1 Mem:100.82M (Peak 120.59M) | Time:00:00.86 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Collar_Details
+Fra:1 Mem:100.83M (Peak 120.59M) | Time:00:00.86 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Cheek_Details
+Fra:1 Mem:100.98M (Peak 120.59M) | Time:00:00.86 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Mask_Details
+Fra:1 Mem:100.98M (Peak 120.59M) | Time:00:00.86 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Hand_Buttons
+Fra:1 Mem:101.08M (Peak 120.59M) | Time:00:00.86 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Rump
+Fra:1 Mem:101.16M (Peak 120.59M) | Time:00:00.86 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Light_Frame
+Fra:1 Mem:100.99M (Peak 120.59M) | Time:00:00.86 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Finger_Plates
+Fra:1 Mem:102.60M (Peak 120.59M) | Time:00:00.86 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Hand_Plate
+Fra:1 Mem:103.05M (Peak 120.59M) | Time:00:00.86 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Elbow_Bolt
+Fra:1 Mem:102.62M (Peak 120.59M) | Time:00:00.86 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Spine
+Fra:1 Mem:102.62M (Peak 120.59M) | Time:00:00.86 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Forearm
+Fra:1 Mem:103.12M (Peak 120.59M) | Time:00:00.86 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Belt
+Fra:1 Mem:104.50M (Peak 120.59M) | Time:00:00.86 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Belt_Buckle
+Fra:1 Mem:104.51M (Peak 120.59M) | Time:00:00.86 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Belt_Bolts
+Fra:1 Mem:105.74M (Peak 120.59M) | Time:00:00.86 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Thigh
+Fra:1 Mem:105.54M (Peak 120.59M) | Time:00:00.86 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Knee
+Fra:1 Mem:105.49M (Peak 120.59M) | Time:00:00.86 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shin
+Fra:1 Mem:108.06M (Peak 120.59M) | Time:00:00.87 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Calf
+Fra:1 Mem:106.01M (Peak 120.59M) | Time:00:00.87 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Upper_Arm_Bolt
+Fra:1 Mem:106.72M (Peak 120.59M) | Time:00:00.87 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Upper_Arm
+Fra:1 Mem:105.98M (Peak 120.59M) | Time:00:00.87 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Ankle_Cuff
+Fra:1 Mem:105.99M (Peak 120.59M) | Time:00:00.87 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Boot
+Fra:1 Mem:111.80M (Peak 120.59M) | Time:00:00.87 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder
+Fra:1 Mem:110.28M (Peak 120.59M) | Time:00:00.87 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder_Low
+Fra:1 Mem:112.09M (Peak 120.59M) | Time:00:00.88 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:1 Mem:63.77M (Peak 120.59M) | Time:00:00.89 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:63.77M (Peak 120.59M) | Time:00:00.89 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:63.77M (Peak 120.59M) | Time:00:00.89 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:63.86M (Peak 120.59M) | Time:00:00.89 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:63.86M (Peak 120.59M) | Time:00:00.89 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:63.86M (Peak 120.59M) | Time:00:00.89 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:63.86M (Peak 120.59M) | Time:00:00.89 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:63.86M (Peak 120.59M) | Time:00:00.89 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:63.86M (Peak 120.59M) | Time:00:00.89 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:63.86M (Peak 120.59M) | Time:00:00.89 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:63.88M (Peak 120.59M) | Time:00:00.89 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:63.88M (Peak 120.59M) | Time:00:00.89 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:63.88M (Peak 120.59M) | Time:00:00.89 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:63.88M (Peak 120.59M) | Time:00:00.89 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:63.88M (Peak 120.59M) | Time:00:00.89 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:66.55M (Peak 120.59M) | Time:00:00.89 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:66.53M (Peak 120.59M) | Time:00:00.89 | Mem:2.69M, Peak:2.69M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:66.54M (Peak 120.59M) | Time:00:00.89 | Mem:2.69M, Peak:2.69M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:66.54M (Peak 120.59M) | Time:00:00.89 | Mem:14.43M, Peak:14.43M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:66.54M (Peak 120.59M) | Time:00:00.95 | Mem:28.43M, Peak:40.18M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:66.54M (Peak 120.59M) | Time:00:00.95 | Mem:28.43M, Peak:40.18M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:77.71M (Peak 120.59M) | Time:00:00.95 | Mem:28.43M, Peak:40.18M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:77.71M (Peak 120.59M) | Time:00:00.95 | Mem:39.61M, Peak:40.18M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:77.71M (Peak 120.59M) | Time:00:00.95 | Mem:39.61M, Peak:40.18M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:77.71M (Peak 120.59M) | Time:00:00.95 | Mem:39.61M, Peak:40.18M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:77.71M (Peak 120.59M) | Time:00:00.95 | Mem:39.61M, Peak:40.18M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:77.71M (Peak 120.59M) | Time:00:00.95 | Mem:39.61M, Peak:40.18M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:77.71M (Peak 120.59M) | Time:00:00.95 | Mem:39.69M, Peak:40.18M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:77.71M (Peak 120.59M) | Time:00:00.95 | Mem:39.69M, Peak:40.18M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:78.19M (Peak 120.59M) | Time:00:00.96 | Mem:40.17M, Peak:40.18M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:78.19M (Peak 120.59M) | Time:00:00.96 | Mem:40.17M, Peak:40.18M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:78.20M (Peak 120.59M) | Time:00:00.96 | Mem:40.09M, Peak:40.18M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:78.20M (Peak 120.59M) | Time:00:00.96 | Mem:40.17M, Peak:40.18M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:78.20M (Peak 120.59M) | Time:00:00.96 | Mem:40.17M, Peak:40.18M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:78.20M (Peak 120.59M) | Time:00:00.96 | Mem:40.17M, Peak:40.18M | Scene, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
+Fra:1 Mem:78.20M (Peak 120.59M) | Time:00:00.96 | Mem:40.17M, Peak:40.18M | Scene, ViewLayer | Sample 0/32
+Fra:1 Mem:130.57M (Peak 130.57M) | Time:00:01.18 | Remaining:00:06.80 | Mem:92.50M, Peak:92.50M | Scene, ViewLayer | Sample 1/32
+Fra:1 Mem:152.61M (Peak 185.66M) | Time:00:10.18 | Mem:92.50M, Peak:92.50M | Scene, ViewLayer | Sample 32/32
+Fra:1 Mem:152.61M (Peak 185.66M) | Time:00:10.18 | Mem:92.50M, Peak:92.50M | Scene, ViewLayer | Finished
+Saved: '/home/runner/work/character-lab/character-lab/up/blend_test/out/Vigil_full.png'
+Time: 00:10.29 (Saving: 00:00.11)
 
-Fra:1 Mem:89.27M (Peak 123.75M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Mask
-Fra:1 Mem:89.27M (Peak 123.75M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Jaw
-Fra:1 Mem:89.50M (Peak 123.75M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Ear
-Fra:1 Mem:89.96M (Peak 123.75M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Rim
-Fra:1 Mem:89.96M (Peak 123.75M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Fill
-Fra:1 Mem:89.96M (Peak 123.75M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Key
-Fra:1 Mem:89.96M (Peak 123.75M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Forearm_Lights
-Fra:1 Mem:89.99M (Peak 123.75M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shin_Lights
-Fra:1 Mem:89.92M (Peak 123.75M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Light_Bars
-Fra:1 Mem:89.91M (Peak 123.75M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Collar
-Fra:1 Mem:89.98M (Peak 123.75M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Wing
-Fra:1 Mem:90.44M (Peak 123.75M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Back_Lights
-Fra:1 Mem:90.44M (Peak 123.75M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Underwing_Lights
-Fra:1 Mem:90.44M (Peak 123.75M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Eye_Light
-Fra:1 Mem:92.71M (Peak 123.75M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Knuckles
-Fra:1 Mem:95.70M (Peak 123.75M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Fingers
-Fra:1 Mem:96.81M (Peak 123.75M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Wrist
-Fra:1 Mem:96.86M (Peak 123.75M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Palm
-Fra:1 Mem:97.56M (Peak 123.75M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Wrist_Joint
-Fra:1 Mem:98.42M (Peak 123.75M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder_Cables
-Fra:1 Mem:98.63M (Peak 123.75M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder_Joint
-Fra:1 Mem:99.18M (Peak 123.75M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Arm_Core
-Fra:1 Mem:97.70M (Peak 123.75M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Underwing
-Fra:1 Mem:95.15M (Peak 123.75M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Sternum
-Fra:1 Mem:95.05M (Peak 123.75M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shield
-Fra:1 Mem:95.94M (Peak 123.75M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Tread
-Fra:1 Mem:96.53M (Peak 123.75M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Sole
-Fra:1 Mem:97.78M (Peak 123.75M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Leg_Cables
-Fra:1 Mem:97.90M (Peak 123.75M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Ankle_Joint
-Fra:1 Mem:97.93M (Peak 123.75M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Leg_Joints
-Fra:1 Mem:97.97M (Peak 123.75M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Abdomen
-Fra:1 Mem:97.68M (Peak 123.75M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Leg_Core
-Fra:1 Mem:97.74M (Peak 123.75M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Flank
-Fra:1 Mem:97.62M (Peak 123.75M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Lat
-Fra:1 Mem:100.17M (Peak 123.75M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Torso_Machinery
-Fra:1 Mem:101.20M (Peak 123.75M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Torso_Cables
-Fra:1 Mem:101.66M (Peak 123.75M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Back
-Fra:1 Mem:101.63M (Peak 123.75M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Loin
-Fra:1 Mem:101.01M (Peak 123.75M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Groin
-Fra:1 Mem:104.19M (Peak 123.75M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Torso
-Fra:1 Mem:103.92M (Peak 123.75M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Rump
-Fra:1 Mem:104.04M (Peak 123.75M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Collar_Lens
-Fra:1 Mem:104.75M (Peak 123.75M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Light_Bed
-Fra:1 Mem:104.89M (Peak 123.75M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Neck
-Fra:1 Mem:104.60M (Peak 123.75M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Light_Frame
-Fra:1 Mem:104.72M (Peak 123.75M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Head_Core
-Fra:1 Mem:105.24M (Peak 123.75M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Eye_Housing
-Fra:1 Mem:104.93M (Peak 123.75M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Spine
-Fra:1 Mem:105.06M (Peak 123.75M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Channel_Parts
-Fra:1 Mem:105.11M (Peak 123.75M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Belt
-Fra:1 Mem:104.90M (Peak 123.75M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Belt_Buckle
-Fra:1 Mem:105.06M (Peak 123.75M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Belt_Bolts
-Fra:1 Mem:105.26M (Peak 123.75M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Thigh
-Fra:1 Mem:105.13M (Peak 123.75M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Knee
-Fra:1 Mem:105.40M (Peak 123.75M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Forearm_Details
-Fra:1 Mem:106.57M (Peak 123.75M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Upper_Arm_Details
-Fra:1 Mem:107.46M (Peak 123.75M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder_Low_Details
-Fra:1 Mem:107.51M (Peak 123.75M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder_Details
-Fra:1 Mem:107.59M (Peak 123.75M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Boot_Details
-Fra:1 Mem:108.58M (Peak 123.75M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Ankle_Cuff_Details
-Fra:1 Mem:108.62M (Peak 123.75M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Calf_Details
-Fra:1 Mem:109.42M (Peak 123.75M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shin_Details
-Fra:1 Mem:109.57M (Peak 123.75M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Knee_Details
-Fra:1 Mem:109.90M (Peak 123.75M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Thigh_Details
-Fra:1 Mem:108.96M (Peak 123.75M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shin
-Fra:1 Mem:109.26M (Peak 123.75M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Calf
-Fra:1 Mem:109.26M (Peak 123.75M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Ankle_Cuff
-Fra:1 Mem:109.41M (Peak 123.75M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Belt_Buckle_Details
-Fra:1 Mem:109.41M (Peak 123.75M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Rump_Details
-Fra:1 Mem:110.07M (Peak 123.75M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Groin_Details
-Fra:1 Mem:110.08M (Peak 123.75M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Loin_Details
-Fra:1 Mem:110.09M (Peak 123.75M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Back_Details
-Fra:1 Mem:110.25M (Peak 123.75M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Lat_Details
-Fra:1 Mem:110.35M (Peak 123.75M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Flank_Details
-Fra:1 Mem:110.36M (Peak 123.75M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Abdomen_Details
-Fra:1 Mem:110.43M (Peak 123.75M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shield_Details
-Fra:1 Mem:110.44M (Peak 123.75M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Sternum_Details
-Fra:1 Mem:110.46M (Peak 123.75M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Wing_Details
-Fra:1 Mem:110.52M (Peak 123.75M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Collar_Details_Middle
-Fra:1 Mem:110.53M (Peak 123.75M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Collar_Details
-Fra:1 Mem:110.62M (Peak 123.75M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Cheek_Details
-Fra:1 Mem:110.89M (Peak 123.75M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Mask_Details
-Fra:1 Mem:110.90M (Peak 123.75M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Hand_Buttons
-Fra:1 Mem:113.35M (Peak 123.75M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Finger_Plates
-Fra:1 Mem:114.98M (Peak 123.75M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Hand_Plate
-Fra:1 Mem:114.10M (Peak 123.75M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Elbow_Bolt
-Fra:1 Mem:114.11M (Peak 123.75M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Boot
-Fra:1 Mem:114.57M (Peak 123.75M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Forearm
-Fra:1 Mem:111.30M (Peak 123.75M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder
-Fra:1 Mem:117.87M (Peak 123.75M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder_Low
-Fra:1 Mem:116.98M (Peak 123.75M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Upper_Arm
-Fra:1 Mem:118.38M (Peak 123.75M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Upper_Arm_Bolt
-Fra:1 Mem:117.00M (Peak 123.75M) | Time:00:00.73 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
-Fra:1 Mem:66.57M (Peak 123.75M) | Time:00:00.74 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Waiting for render to start
-Fra:1 Mem:66.57M (Peak 123.75M) | Time:00:00.74 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Scene
-Fra:1 Mem:66.57M (Peak 123.75M) | Time:00:00.74 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Shaders
-Fra:1 Mem:66.66M (Peak 123.75M) | Time:00:00.74 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
-Fra:1 Mem:66.66M (Peak 123.75M) | Time:00:00.74 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Procedurals
-Fra:1 Mem:66.66M (Peak 123.75M) | Time:00:00.74 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Background
-Fra:1 Mem:66.66M (Peak 123.75M) | Time:00:00.74 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Camera
-Fra:1 Mem:66.66M (Peak 123.75M) | Time:00:00.74 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Meshes Flags
-Fra:1 Mem:66.66M (Peak 123.75M) | Time:00:00.74 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Objects
-Fra:1 Mem:66.66M (Peak 123.75M) | Time:00:00.74 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
-Fra:1 Mem:66.68M (Peak 123.75M) | Time:00:00.74 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Particle Systems
-Fra:1 Mem:66.68M (Peak 123.75M) | Time:00:00.74 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
-Fra:1 Mem:66.68M (Peak 123.75M) | Time:00:00.74 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Meshes
-Fra:1 Mem:66.68M (Peak 123.75M) | Time:00:00.74 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
-Fra:1 Mem:66.68M (Peak 123.75M) | Time:00:00.74 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Mesh | Computing attributes
-Fra:1 Mem:69.46M (Peak 123.75M) | Time:00:00.74 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
-Fra:1 Mem:69.45M (Peak 123.75M) | Time:00:00.74 | Mem:2.79M, Peak:2.79M | Scene, ViewLayer | Updating Scene BVH | Building
-Fra:1 Mem:69.45M (Peak 123.75M) | Time:00:00.74 | Mem:2.79M, Peak:2.79M | Scene, ViewLayer | Updating Scene BVH | Building BVH
-Fra:1 Mem:69.45M (Peak 123.75M) | Time:00:00.74 | Mem:15.18M, Peak:15.18M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
-Fra:1 Mem:69.45M (Peak 123.75M) | Time:00:00.78 | Mem:29.96M, Peak:42.35M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
-Fra:1 Mem:69.45M (Peak 123.75M) | Time:00:00.78 | Mem:29.96M, Peak:42.35M | Scene, ViewLayer | Updating Mesh | Computing normals
-Fra:1 Mem:81.16M (Peak 123.75M) | Time:00:00.78 | Mem:29.96M, Peak:42.35M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
-Fra:1 Mem:81.16M (Peak 123.75M) | Time:00:00.78 | Mem:41.67M, Peak:42.35M | Scene, ViewLayer | Updating Objects Flags
-Fra:1 Mem:81.16M (Peak 123.75M) | Time:00:00.78 | Mem:41.67M, Peak:42.35M | Scene, ViewLayer | Updating Primitive Offsets
-Fra:1 Mem:81.16M (Peak 123.75M) | Time:00:00.78 | Mem:41.67M, Peak:42.35M | Scene, ViewLayer | Updating Images
-Fra:1 Mem:81.16M (Peak 123.75M) | Time:00:00.78 | Mem:41.67M, Peak:42.35M | Scene, ViewLayer | Updating Camera Volume
-Fra:1 Mem:81.16M (Peak 123.75M) | Time:00:00.78 | Mem:41.67M, Peak:42.35M | Scene, ViewLayer | Updating Lookup Tables
-Fra:1 Mem:81.16M (Peak 123.75M) | Time:00:00.78 | Mem:41.75M, Peak:42.35M | Scene, ViewLayer | Updating Lights
-Fra:1 Mem:81.16M (Peak 123.75M) | Time:00:00.78 | Mem:41.75M, Peak:42.35M | Scene, ViewLayer | Updating Lights | Computing tree
-Fra:1 Mem:81.65M (Peak 123.75M) | Time:00:00.79 | Mem:42.24M, Peak:42.35M | Scene, ViewLayer | Updating Integrator
-Fra:1 Mem:81.65M (Peak 123.75M) | Time:00:00.79 | Mem:42.24M, Peak:42.35M | Scene, ViewLayer | Updating Film
-Fra:1 Mem:81.65M (Peak 123.75M) | Time:00:00.79 | Mem:42.16M, Peak:42.35M | Scene, ViewLayer | Updating Lookup Tables
-Fra:1 Mem:81.65M (Peak 123.75M) | Time:00:00.79 | Mem:42.24M, Peak:42.35M | Scene, ViewLayer | Updating Baking
-Fra:1 Mem:81.65M (Peak 123.75M) | Time:00:00.79 | Mem:42.24M, Peak:42.35M | Scene, ViewLayer | Updating Device | Writing constant memory
-Fra:1 Mem:81.66M (Peak 123.75M) | Time:00:00.79 | Mem:42.24M, Peak:42.35M | Scene, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
-Fra:1 Mem:81.66M (Peak 123.75M) | Time:00:00.79 | Mem:42.24M, Peak:42.35M | Scene, ViewLayer | Sample 0/32
-Fra:1 Mem:134.03M (Peak 134.03M) | Time:00:01.23 | Remaining:00:13.76 | Mem:94.57M, Peak:94.57M | Scene, ViewLayer | Sample 1/32
-Fra:1 Mem:156.06M (Peak 189.12M) | Time:00:17.93 | Mem:94.57M, Peak:94.57M | Scene, ViewLayer | Sample 32/32
-Fra:1 Mem:156.06M (Peak 189.12M) | Time:00:17.93 | Mem:94.57M, Peak:94.57M | Scene, ViewLayer | Finished
-Saved: '/home/runner/work/character-lab/character-lab/blend_test/out/Vigil_bust.png'
-Time: 00:18.00 (Saving: 00:00.06)
+Fra:1 Mem:85.87M (Peak 118.41M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Mask
+Fra:1 Mem:85.87M (Peak 118.41M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Jaw
+Fra:1 Mem:86.00M (Peak 118.41M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Ear
+Fra:1 Mem:86.41M (Peak 118.41M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Rim
+Fra:1 Mem:86.41M (Peak 118.41M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Fill
+Fra:1 Mem:86.41M (Peak 118.41M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Key
+Fra:1 Mem:86.41M (Peak 118.41M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Forearm_Lights
+Fra:1 Mem:86.41M (Peak 118.41M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shin_Lights
+Fra:1 Mem:86.46M (Peak 118.41M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Light_Bars
+Fra:1 Mem:86.40M (Peak 118.41M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Collar
+Fra:1 Mem:86.74M (Peak 118.41M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Back_Lights
+Fra:1 Mem:86.74M (Peak 118.41M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Underwing_Lights
+Fra:1 Mem:86.74M (Peak 118.41M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Eye_Light
+Fra:1 Mem:89.33M (Peak 118.41M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Knuckles
+Fra:1 Mem:91.97M (Peak 118.41M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Fingers
+Fra:1 Mem:90.30M (Peak 118.41M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Wing
+Fra:1 Mem:90.94M (Peak 118.41M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Underwing
+Fra:1 Mem:92.32M (Peak 118.41M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Wrist
+Fra:1 Mem:93.12M (Peak 118.41M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Palm
+Fra:1 Mem:93.14M (Peak 118.41M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Wrist_Joint
+Fra:1 Mem:91.48M (Peak 118.41M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder_Cables
+Fra:1 Mem:91.86M (Peak 118.41M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Sternum
+Fra:1 Mem:91.93M (Peak 118.41M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder_Joint
+Fra:1 Mem:92.12M (Peak 118.41M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Arm_Core
+Fra:1 Mem:94.27M (Peak 118.41M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Tread
+Fra:1 Mem:94.55M (Peak 118.41M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Sole
+Fra:1 Mem:94.16M (Peak 118.41M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shield
+Fra:1 Mem:94.44M (Peak 118.41M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Leg_Cables
+Fra:1 Mem:94.45M (Peak 118.41M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Abdomen
+Fra:1 Mem:94.59M (Peak 118.41M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Ankle_Joint
+Fra:1 Mem:94.75M (Peak 118.41M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Leg_Joints
+Fra:1 Mem:95.25M (Peak 118.41M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Leg_Core
+Fra:1 Mem:96.78M (Peak 118.41M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Flank
+Fra:1 Mem:95.28M (Peak 118.41M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Lat
+Fra:1 Mem:95.52M (Peak 118.41M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Torso_Machinery
+Fra:1 Mem:97.13M (Peak 118.41M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Back
+Fra:1 Mem:97.15M (Peak 118.41M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Loin
+Fra:1 Mem:97.30M (Peak 118.41M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Torso_Cables
+Fra:1 Mem:98.08M (Peak 118.41M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Groin
+Fra:1 Mem:98.13M (Peak 118.41M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Rump
+Fra:1 Mem:98.18M (Peak 118.41M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Light_Frame
+Fra:1 Mem:100.14M (Peak 118.41M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Torso
+Fra:1 Mem:100.49M (Peak 118.41M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Spine
+Fra:1 Mem:101.24M (Peak 118.41M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Collar_Lens
+Fra:1 Mem:101.26M (Peak 118.41M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Light_Bed
+Fra:1 Mem:101.32M (Peak 118.41M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Neck
+Fra:1 Mem:102.09M (Peak 118.41M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Head_Core
+Fra:1 Mem:102.19M (Peak 118.41M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Belt
+Fra:1 Mem:102.01M (Peak 118.41M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Eye_Housing
+Fra:1 Mem:102.69M (Peak 118.41M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Channel_Parts
+Fra:1 Mem:103.12M (Peak 118.41M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Belt_Buckle
+Fra:1 Mem:103.05M (Peak 118.41M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Forearm_Details
+Fra:1 Mem:103.08M (Peak 118.41M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Belt_Bolts
+Fra:1 Mem:103.09M (Peak 118.41M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Upper_Arm_Details
+Fra:1 Mem:103.15M (Peak 118.41M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder_Low_Details
+Fra:1 Mem:103.16M (Peak 118.41M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder_Details
+Fra:1 Mem:103.20M (Peak 118.41M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Boot_Details
+Fra:1 Mem:103.38M (Peak 118.41M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Ankle_Cuff_Details
+Fra:1 Mem:103.45M (Peak 118.41M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Calf_Details
+Fra:1 Mem:103.51M (Peak 118.41M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shin_Details
+Fra:1 Mem:103.52M (Peak 118.41M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Knee_Details
+Fra:1 Mem:103.52M (Peak 118.41M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Thigh_Details
+Fra:1 Mem:103.17M (Peak 118.41M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Belt_Buckle_Details
+Fra:1 Mem:103.16M (Peak 118.41M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Thigh
+Fra:1 Mem:103.22M (Peak 118.41M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Rump_Details
+Fra:1 Mem:103.23M (Peak 118.41M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Groin_Details
+Fra:1 Mem:103.08M (Peak 118.41M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Loin_Details
+Fra:1 Mem:103.07M (Peak 118.41M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Knee
+Fra:1 Mem:103.07M (Peak 118.41M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Back_Details
+Fra:1 Mem:103.09M (Peak 118.41M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Lat_Details
+Fra:1 Mem:103.08M (Peak 118.41M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Flank_Details
+Fra:1 Mem:103.08M (Peak 118.41M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Abdomen_Details
+Fra:1 Mem:103.08M (Peak 118.41M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shield_Details
+Fra:1 Mem:103.02M (Peak 118.41M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Sternum_Details
+Fra:1 Mem:102.38M (Peak 118.41M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Wing_Details
+Fra:1 Mem:102.40M (Peak 118.41M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Collar_Details_Middle
+Fra:1 Mem:102.33M (Peak 118.41M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Collar_Details
+Fra:1 Mem:102.34M (Peak 118.41M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Cheek_Details
+Fra:1 Mem:102.34M (Peak 118.41M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shin
+Fra:1 Mem:102.42M (Peak 118.41M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Mask_Details
+Fra:1 Mem:102.44M (Peak 118.41M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Hand_Buttons
+Fra:1 Mem:105.12M (Peak 118.41M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Finger_Plates
+Fra:1 Mem:107.30M (Peak 118.41M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Hand_Plate
+Fra:1 Mem:107.31M (Peak 118.41M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Elbow_Bolt
+Fra:1 Mem:106.59M (Peak 118.41M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Calf
+Fra:1 Mem:107.50M (Peak 118.41M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Forearm
+Fra:1 Mem:106.04M (Peak 118.41M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Ankle_Cuff
+Fra:1 Mem:111.64M (Peak 118.41M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Boot
+Fra:1 Mem:111.60M (Peak 118.41M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder
+Fra:1 Mem:110.37M (Peak 118.41M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder_Low
+Fra:1 Mem:110.37M (Peak 118.41M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Upper_Arm_Bolt
+Fra:1 Mem:112.09M (Peak 118.41M) | Time:00:00.73 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:1 Mem:63.77M (Peak 118.41M) | Time:00:00.74 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:63.77M (Peak 118.41M) | Time:00:00.74 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:63.77M (Peak 118.41M) | Time:00:00.74 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:63.86M (Peak 118.41M) | Time:00:00.74 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:63.86M (Peak 118.41M) | Time:00:00.74 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:63.86M (Peak 118.41M) | Time:00:00.74 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:63.86M (Peak 118.41M) | Time:00:00.74 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:63.86M (Peak 118.41M) | Time:00:00.74 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:63.86M (Peak 118.41M) | Time:00:00.74 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:63.86M (Peak 118.41M) | Time:00:00.74 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:63.88M (Peak 118.41M) | Time:00:00.74 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:63.88M (Peak 118.41M) | Time:00:00.74 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:63.88M (Peak 118.41M) | Time:00:00.74 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:63.88M (Peak 118.41M) | Time:00:00.74 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:63.88M (Peak 118.41M) | Time:00:00.74 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:66.55M (Peak 118.41M) | Time:00:00.74 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:66.53M (Peak 118.41M) | Time:00:00.74 | Mem:2.69M, Peak:2.69M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:66.54M (Peak 118.41M) | Time:00:00.74 | Mem:2.69M, Peak:2.69M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:66.54M (Peak 118.41M) | Time:00:00.74 | Mem:14.43M, Peak:14.43M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:66.54M (Peak 118.41M) | Time:00:00.77 | Mem:28.43M, Peak:40.18M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:66.54M (Peak 118.41M) | Time:00:00.77 | Mem:28.43M, Peak:40.18M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:77.71M (Peak 118.41M) | Time:00:00.77 | Mem:28.43M, Peak:40.18M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:77.71M (Peak 118.41M) | Time:00:00.77 | Mem:39.61M, Peak:40.18M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:77.71M (Peak 118.41M) | Time:00:00.77 | Mem:39.61M, Peak:40.18M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:77.71M (Peak 118.41M) | Time:00:00.77 | Mem:39.61M, Peak:40.18M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:77.71M (Peak 118.41M) | Time:00:00.77 | Mem:39.61M, Peak:40.18M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:77.71M (Peak 118.41M) | Time:00:00.77 | Mem:39.61M, Peak:40.18M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:77.71M (Peak 118.41M) | Time:00:00.77 | Mem:39.69M, Peak:40.18M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:77.71M (Peak 118.41M) | Time:00:00.77 | Mem:39.69M, Peak:40.18M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:78.19M (Peak 118.41M) | Time:00:00.78 | Mem:40.17M, Peak:40.18M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:78.19M (Peak 118.41M) | Time:00:00.78 | Mem:40.17M, Peak:40.18M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:78.20M (Peak 118.41M) | Time:00:00.78 | Mem:40.09M, Peak:40.18M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:78.20M (Peak 118.41M) | Time:00:00.78 | Mem:40.17M, Peak:40.18M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:78.20M (Peak 118.41M) | Time:00:00.78 | Mem:40.17M, Peak:40.18M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:78.20M (Peak 118.41M) | Time:00:00.78 | Mem:40.17M, Peak:40.18M | Scene, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
+Fra:1 Mem:78.20M (Peak 118.41M) | Time:00:00.78 | Mem:40.17M, Peak:40.18M | Scene, ViewLayer | Sample 0/32
+Fra:1 Mem:130.57M (Peak 130.57M) | Time:00:01.23 | Remaining:00:14.04 | Mem:92.50M, Peak:92.50M | Scene, ViewLayer | Sample 1/32
+Fra:1 Mem:152.61M (Peak 185.66M) | Time:00:18.08 | Mem:92.50M, Peak:92.50M | Scene, ViewLayer | Sample 32/32
+Fra:1 Mem:152.61M (Peak 185.66M) | Time:00:18.08 | Mem:92.50M, Peak:92.50M | Scene, ViewLayer | Finished
+Saved: '/home/runner/work/character-lab/character-lab/up/blend_test/out/Vigil_bust.png'
+Time: 00:18.14 (Saving: 00:00.06)
 
-Fra:1 Mem:89.27M (Peak 124.46M) | Time:00:00.68 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Mask
-Fra:1 Mem:89.27M (Peak 124.46M) | Time:00:00.68 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Jaw
-Fra:1 Mem:89.39M (Peak 124.46M) | Time:00:00.68 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Ear
-Fra:1 Mem:89.90M (Peak 124.46M) | Time:00:00.68 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Rim
-Fra:1 Mem:89.91M (Peak 124.46M) | Time:00:00.68 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Fill
-Fra:1 Mem:89.91M (Peak 124.46M) | Time:00:00.68 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Key
-Fra:1 Mem:89.91M (Peak 124.46M) | Time:00:00.68 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Forearm_Lights
-Fra:1 Mem:89.91M (Peak 124.46M) | Time:00:00.68 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Wing
-Fra:1 Mem:89.98M (Peak 124.46M) | Time:00:00.68 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shin_Lights
-Fra:1 Mem:90.00M (Peak 124.46M) | Time:00:00.68 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Light_Bars
-Fra:1 Mem:90.44M (Peak 124.46M) | Time:00:00.68 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Back_Lights
-Fra:1 Mem:90.44M (Peak 124.46M) | Time:00:00.68 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Underwing_Lights
-Fra:1 Mem:90.58M (Peak 124.46M) | Time:00:00.68 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Eye_Light
-Fra:1 Mem:92.73M (Peak 124.46M) | Time:00:00.68 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Knuckles
-Fra:1 Mem:95.71M (Peak 124.46M) | Time:00:00.68 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Fingers
-Fra:1 Mem:96.81M (Peak 124.46M) | Time:00:00.68 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Wrist
-Fra:1 Mem:95.95M (Peak 124.46M) | Time:00:00.68 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Underwing
-Fra:1 Mem:95.78M (Peak 124.46M) | Time:00:00.68 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Sternum
-Fra:1 Mem:94.38M (Peak 124.46M) | Time:00:00.68 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shield
-Fra:1 Mem:95.60M (Peak 124.46M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Abdomen
-Fra:1 Mem:95.76M (Peak 124.46M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Flank
-Fra:1 Mem:95.54M (Peak 124.46M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Lat
-Fra:1 Mem:96.88M (Peak 124.46M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Palm
-Fra:1 Mem:97.05M (Peak 124.46M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Wrist_Joint
-Fra:1 Mem:97.23M (Peak 124.46M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder_Cables
-Fra:1 Mem:97.72M (Peak 124.46M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder_Joint
-Fra:1 Mem:97.96M (Peak 124.46M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Arm_Core
-Fra:1 Mem:98.75M (Peak 124.46M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Back
-Fra:1 Mem:98.21M (Peak 124.46M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Loin
-Fra:1 Mem:98.45M (Peak 124.46M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Tread
-Fra:1 Mem:98.94M (Peak 124.46M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Sole
-Fra:1 Mem:99.90M (Peak 124.46M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Groin
-Fra:1 Mem:100.13M (Peak 124.46M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Leg_Cables
-Fra:1 Mem:100.19M (Peak 124.46M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Ankle_Joint
-Fra:1 Mem:100.85M (Peak 124.46M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Leg_Joints
-Fra:1 Mem:101.19M (Peak 124.46M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Leg_Core
-Fra:1 Mem:101.07M (Peak 124.46M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Rump
-Fra:1 Mem:101.33M (Peak 124.46M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Light_Frame
-Fra:1 Mem:100.94M (Peak 124.46M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Spine
-Fra:1 Mem:101.07M (Peak 124.46M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Belt
-Fra:1 Mem:102.78M (Peak 124.46M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Belt_Buckle
-Fra:1 Mem:102.91M (Peak 124.46M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Belt_Bolts
-Fra:1 Mem:103.48M (Peak 124.46M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Torso_Machinery
-Fra:1 Mem:103.03M (Peak 124.46M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Thigh
-Fra:1 Mem:103.25M (Peak 124.46M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Knee
-Fra:1 Mem:102.93M (Peak 124.46M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shin
-Fra:1 Mem:103.93M (Peak 124.46M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Torso_Cables
-Fra:1 Mem:108.27M (Peak 124.46M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Calf
-Fra:1 Mem:108.03M (Peak 124.46M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Ankle_Cuff
-Fra:1 Mem:110.76M (Peak 124.46M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Torso
-Fra:1 Mem:111.01M (Peak 124.46M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Collar_Lens
-Fra:1 Mem:111.56M (Peak 124.46M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Light_Bed
-Fra:1 Mem:111.56M (Peak 124.46M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Neck
-Fra:1 Mem:110.64M (Peak 124.46M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Boot
-Fra:1 Mem:112.07M (Peak 124.46M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Head_Core
-Fra:1 Mem:112.48M (Peak 124.46M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Eye_Housing
-Fra:1 Mem:111.57M (Peak 124.46M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder
-Fra:1 Mem:109.75M (Peak 124.46M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Channel_Parts
-Fra:1 Mem:110.13M (Peak 124.46M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder_Low
-Fra:1 Mem:113.42M (Peak 124.46M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Forearm_Details
-Fra:1 Mem:113.39M (Peak 124.46M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Upper_Arm_Details
-Fra:1 Mem:114.10M (Peak 124.46M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder_Low_Details
-Fra:1 Mem:114.11M (Peak 124.46M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder_Details
-Fra:1 Mem:114.92M (Peak 124.46M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Boot_Details
-Fra:1 Mem:114.32M (Peak 124.46M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Ankle_Cuff_Details
-Fra:1 Mem:114.40M (Peak 124.46M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Calf_Details
-Fra:1 Mem:115.07M (Peak 124.46M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Upper_Arm
-Fra:1 Mem:115.51M (Peak 124.46M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shin_Details
-Fra:1 Mem:115.70M (Peak 124.46M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Knee_Details
-Fra:1 Mem:115.85M (Peak 124.46M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Thigh_Details
-Fra:1 Mem:115.53M (Peak 124.46M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Upper_Arm_Bolt
-Fra:1 Mem:115.61M (Peak 124.46M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Forearm
-Fra:1 Mem:115.20M (Peak 124.46M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Belt_Buckle_Details
-Fra:1 Mem:115.57M (Peak 124.46M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Rump_Details
-Fra:1 Mem:115.57M (Peak 124.46M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Groin_Details
-Fra:1 Mem:115.94M (Peak 124.46M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Loin_Details
-Fra:1 Mem:115.99M (Peak 124.46M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Back_Details
-Fra:1 Mem:116.07M (Peak 124.46M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Lat_Details
-Fra:1 Mem:116.07M (Peak 124.46M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Flank_Details
-Fra:1 Mem:116.79M (Peak 124.46M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Abdomen_Details
-Fra:1 Mem:116.95M (Peak 124.46M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shield_Details
-Fra:1 Mem:116.97M (Peak 124.46M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Sternum_Details
-Fra:1 Mem:116.99M (Peak 124.46M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Wing_Details
-Fra:1 Mem:117.37M (Peak 124.46M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Collar_Details_Middle
-Fra:1 Mem:117.39M (Peak 124.46M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Collar_Details
-Fra:1 Mem:117.68M (Peak 124.46M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Cheek_Details
-Fra:1 Mem:117.72M (Peak 124.46M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Mask_Details
-Fra:1 Mem:117.41M (Peak 124.46M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Hand_Buttons
-Fra:1 Mem:120.02M (Peak 124.46M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Finger_Plates
-Fra:1 Mem:119.69M (Peak 124.46M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Hand_Plate
-Fra:1 Mem:119.56M (Peak 124.46M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Elbow_Bolt
-Fra:1 Mem:117.00M (Peak 124.46M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
-Fra:1 Mem:66.57M (Peak 124.46M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Waiting for render to start
-Fra:1 Mem:66.57M (Peak 124.46M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Scene
-Fra:1 Mem:66.57M (Peak 124.46M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Shaders
-Fra:1 Mem:66.66M (Peak 124.46M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
-Fra:1 Mem:66.66M (Peak 124.46M) | Time:00:00.72 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Procedurals
-Fra:1 Mem:66.66M (Peak 124.46M) | Time:00:00.72 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Background
-Fra:1 Mem:66.66M (Peak 124.46M) | Time:00:00.72 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Camera
-Fra:1 Mem:66.66M (Peak 124.46M) | Time:00:00.72 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Meshes Flags
-Fra:1 Mem:66.66M (Peak 124.46M) | Time:00:00.72 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Objects
-Fra:1 Mem:66.66M (Peak 124.46M) | Time:00:00.72 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
-Fra:1 Mem:66.68M (Peak 124.46M) | Time:00:00.72 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Particle Systems
-Fra:1 Mem:66.68M (Peak 124.46M) | Time:00:00.72 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
-Fra:1 Mem:66.68M (Peak 124.46M) | Time:00:00.72 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Meshes
-Fra:1 Mem:66.68M (Peak 124.46M) | Time:00:00.72 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
-Fra:1 Mem:66.68M (Peak 124.46M) | Time:00:00.72 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Mesh | Computing attributes
-Fra:1 Mem:69.46M (Peak 124.46M) | Time:00:00.72 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
-Fra:1 Mem:69.45M (Peak 124.46M) | Time:00:00.72 | Mem:2.79M, Peak:2.79M | Scene, ViewLayer | Updating Scene BVH | Building
-Fra:1 Mem:69.45M (Peak 124.46M) | Time:00:00.72 | Mem:2.79M, Peak:2.79M | Scene, ViewLayer | Updating Scene BVH | Building BVH
-Fra:1 Mem:69.45M (Peak 124.46M) | Time:00:00.72 | Mem:15.18M, Peak:15.18M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
-Fra:1 Mem:69.45M (Peak 124.46M) | Time:00:00.76 | Mem:29.96M, Peak:42.35M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
-Fra:1 Mem:69.45M (Peak 124.46M) | Time:00:00.76 | Mem:29.96M, Peak:42.35M | Scene, ViewLayer | Updating Mesh | Computing normals
-Fra:1 Mem:81.16M (Peak 124.46M) | Time:00:00.76 | Mem:29.96M, Peak:42.35M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
-Fra:1 Mem:81.16M (Peak 124.46M) | Time:00:00.76 | Mem:41.67M, Peak:42.35M | Scene, ViewLayer | Updating Objects Flags
-Fra:1 Mem:81.16M (Peak 124.46M) | Time:00:00.76 | Mem:41.67M, Peak:42.35M | Scene, ViewLayer | Updating Primitive Offsets
-Fra:1 Mem:81.16M (Peak 124.46M) | Time:00:00.76 | Mem:41.67M, Peak:42.35M | Scene, ViewLayer | Updating Images
-Fra:1 Mem:81.16M (Peak 124.46M) | Time:00:00.76 | Mem:41.67M, Peak:42.35M | Scene, ViewLayer | Updating Camera Volume
-Fra:1 Mem:81.16M (Peak 124.46M) | Time:00:00.76 | Mem:41.67M, Peak:42.35M | Scene, ViewLayer | Updating Lookup Tables
-Fra:1 Mem:81.16M (Peak 124.46M) | Time:00:00.76 | Mem:41.75M, Peak:42.35M | Scene, ViewLayer | Updating Lights
-Fra:1 Mem:81.16M (Peak 124.46M) | Time:00:00.76 | Mem:41.75M, Peak:42.35M | Scene, ViewLayer | Updating Lights | Computing tree
-Fra:1 Mem:81.65M (Peak 124.46M) | Time:00:00.77 | Mem:42.24M, Peak:42.35M | Scene, ViewLayer | Updating Integrator
-Fra:1 Mem:81.65M (Peak 124.46M) | Time:00:00.77 | Mem:42.24M, Peak:42.35M | Scene, ViewLayer | Updating Film
-Fra:1 Mem:81.65M (Peak 124.46M) | Time:00:00.77 | Mem:42.16M, Peak:42.35M | Scene, ViewLayer | Updating Lookup Tables
-Fra:1 Mem:81.65M (Peak 124.46M) | Time:00:00.77 | Mem:42.24M, Peak:42.35M | Scene, ViewLayer | Updating Baking
-Fra:1 Mem:81.65M (Peak 124.46M) | Time:00:00.77 | Mem:42.24M, Peak:42.35M | Scene, ViewLayer | Updating Device | Writing constant memory
-Fra:1 Mem:81.66M (Peak 124.46M) | Time:00:00.77 | Mem:42.24M, Peak:42.35M | Scene, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
-Fra:1 Mem:81.66M (Peak 124.46M) | Time:00:00.77 | Mem:42.24M, Peak:42.35M | Scene, ViewLayer | Sample 0/32
-Fra:1 Mem:134.03M (Peak 134.03M) | Time:00:01.03 | Remaining:00:07.99 | Mem:94.57M, Peak:94.57M | Scene, ViewLayer | Sample 1/32
-Fra:1 Mem:156.06M (Peak 189.12M) | Time:00:12.42 | Mem:94.57M, Peak:94.57M | Scene, ViewLayer | Sample 32/32
-Fra:1 Mem:156.06M (Peak 189.12M) | Time:00:12.42 | Mem:94.57M, Peak:94.57M | Scene, ViewLayer | Finished
-Saved: '/home/runner/work/character-lab/character-lab/blend_test/out/Vigil_back.png'
-Time: 00:12.48 (Saving: 00:00.06)
+Fra:1 Mem:85.87M (Peak 115.34M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Mask
+Fra:1 Mem:85.87M (Peak 115.34M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Jaw
+Fra:1 Mem:86.00M (Peak 115.34M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Ear
+Fra:1 Mem:86.38M (Peak 115.34M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Collar
+Fra:1 Mem:86.38M (Peak 115.34M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Rim
+Fra:1 Mem:86.39M (Peak 115.34M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Fill
+Fra:1 Mem:86.40M (Peak 115.34M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Key
+Fra:1 Mem:86.42M (Peak 115.34M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Forearm_Lights
+Fra:1 Mem:86.42M (Peak 115.34M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shin_Lights
+Fra:1 Mem:86.42M (Peak 115.34M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Light_Bars
+Fra:1 Mem:86.76M (Peak 115.34M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Back_Lights
+Fra:1 Mem:86.98M (Peak 115.34M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Underwing_Lights
+Fra:1 Mem:87.09M (Peak 115.34M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Eye_Light
+Fra:1 Mem:88.71M (Peak 115.34M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Knuckles
+Fra:1 Mem:91.19M (Peak 115.34M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Wing
+Fra:1 Mem:90.32M (Peak 115.34M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Underwing
+Fra:1 Mem:90.33M (Peak 115.34M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Fingers
+Fra:1 Mem:92.98M (Peak 115.34M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Wrist
+Fra:1 Mem:93.14M (Peak 115.34M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Palm
+Fra:1 Mem:93.33M (Peak 115.34M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Wrist_Joint
+Fra:1 Mem:93.66M (Peak 115.34M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder_Cables
+Fra:1 Mem:93.79M (Peak 115.34M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder_Joint
+Fra:1 Mem:94.12M (Peak 115.34M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Arm_Core
+Fra:1 Mem:94.76M (Peak 115.34M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Sternum
+Fra:1 Mem:93.05M (Peak 115.34M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shield
+Fra:1 Mem:93.97M (Peak 115.34M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Tread
+Fra:1 Mem:94.09M (Peak 115.34M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Sole
+Fra:1 Mem:94.95M (Peak 115.34M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Leg_Cables
+Fra:1 Mem:95.05M (Peak 115.34M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Ankle_Joint
+Fra:1 Mem:95.87M (Peak 115.34M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Leg_Joints
+Fra:1 Mem:95.90M (Peak 115.34M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Abdomen
+Fra:1 Mem:95.27M (Peak 115.34M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Flank
+Fra:1 Mem:93.71M (Peak 115.34M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Leg_Core
+Fra:1 Mem:94.16M (Peak 115.34M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Lat
+Fra:1 Mem:96.55M (Peak 115.34M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Torso_Machinery
+Fra:1 Mem:97.30M (Peak 115.34M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Back
+Fra:1 Mem:97.93M (Peak 115.34M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Torso_Cables
+Fra:1 Mem:97.97M (Peak 115.34M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Loin
+Fra:1 Mem:100.87M (Peak 115.34M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Torso
+Fra:1 Mem:101.13M (Peak 115.34M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Collar_Lens
+Fra:1 Mem:101.18M (Peak 115.34M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Light_Bed
+Fra:1 Mem:101.18M (Peak 115.34M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Neck
+Fra:1 Mem:101.80M (Peak 115.34M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Head_Core
+Fra:1 Mem:102.29M (Peak 115.34M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Eye_Housing
+Fra:1 Mem:101.76M (Peak 115.34M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Groin
+Fra:1 Mem:100.73M (Peak 115.34M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Channel_Parts
+Fra:1 Mem:100.65M (Peak 115.34M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Rump
+Fra:1 Mem:101.44M (Peak 115.34M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Light_Frame
+Fra:1 Mem:100.99M (Peak 115.34M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Forearm_Details
+Fra:1 Mem:101.15M (Peak 115.34M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Upper_Arm_Details
+Fra:1 Mem:101.19M (Peak 115.34M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder_Low_Details
+Fra:1 Mem:101.19M (Peak 115.34M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder_Details
+Fra:1 Mem:101.22M (Peak 115.34M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Boot_Details
+Fra:1 Mem:101.33M (Peak 115.34M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Ankle_Cuff_Details
+Fra:1 Mem:101.35M (Peak 115.34M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Calf_Details
+Fra:1 Mem:101.53M (Peak 115.34M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shin_Details
+Fra:1 Mem:101.55M (Peak 115.34M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Knee_Details
+Fra:1 Mem:101.70M (Peak 115.34M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Thigh_Details
+Fra:1 Mem:101.81M (Peak 115.34M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Belt_Buckle_Details
+Fra:1 Mem:101.86M (Peak 115.34M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Rump_Details
+Fra:1 Mem:101.87M (Peak 115.34M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Groin_Details
+Fra:1 Mem:101.88M (Peak 115.34M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Loin_Details
+Fra:1 Mem:101.88M (Peak 115.34M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Back_Details
+Fra:1 Mem:101.97M (Peak 115.34M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Lat_Details
+Fra:1 Mem:101.98M (Peak 115.34M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Flank_Details
+Fra:1 Mem:101.99M (Peak 115.34M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Abdomen_Details
+Fra:1 Mem:101.99M (Peak 115.34M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shield_Details
+Fra:1 Mem:101.85M (Peak 115.34M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Sternum_Details
+Fra:1 Mem:101.85M (Peak 115.34M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Wing_Details
+Fra:1 Mem:102.01M (Peak 115.34M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Collar_Details_Middle
+Fra:1 Mem:102.02M (Peak 115.34M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Collar_Details
+Fra:1 Mem:102.04M (Peak 115.34M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Cheek_Details
+Fra:1 Mem:102.05M (Peak 115.34M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Mask_Details
+Fra:1 Mem:102.06M (Peak 115.34M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Hand_Buttons
+Fra:1 Mem:102.09M (Peak 115.34M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Spine
+Fra:1 Mem:102.41M (Peak 115.34M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Belt
+Fra:1 Mem:101.98M (Peak 115.34M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Finger_Plates
+Fra:1 Mem:102.41M (Peak 115.34M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Belt_Buckle
+Fra:1 Mem:102.78M (Peak 115.34M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Belt_Bolts
+Fra:1 Mem:102.82M (Peak 115.34M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Thigh
+Fra:1 Mem:103.33M (Peak 115.34M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Knee
+Fra:1 Mem:103.44M (Peak 115.34M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Hand_Plate
+Fra:1 Mem:103.47M (Peak 115.34M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Elbow_Bolt
+Fra:1 Mem:103.68M (Peak 115.34M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Forearm
+Fra:1 Mem:105.09M (Peak 115.34M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shin
+Fra:1 Mem:105.11M (Peak 115.34M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Calf
+Fra:1 Mem:110.12M (Peak 115.34M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Ankle_Cuff
+Fra:1 Mem:108.88M (Peak 115.34M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Boot
+Fra:1 Mem:110.62M (Peak 115.34M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Upper_Arm_Bolt
+Fra:1 Mem:111.17M (Peak 115.34M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Upper_Arm
+Fra:1 Mem:113.93M (Peak 115.34M) | Time:00:00.73 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder
+Fra:1 Mem:113.17M (Peak 115.34M) | Time:00:00.73 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder_Low
+Fra:1 Mem:112.09M (Peak 115.34M) | Time:00:00.73 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:1 Mem:63.77M (Peak 115.34M) | Time:00:00.74 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:63.77M (Peak 115.34M) | Time:00:00.74 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:63.77M (Peak 115.34M) | Time:00:00.74 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:63.86M (Peak 115.34M) | Time:00:00.74 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:63.86M (Peak 115.34M) | Time:00:00.74 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:63.86M (Peak 115.34M) | Time:00:00.74 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:63.86M (Peak 115.34M) | Time:00:00.74 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:63.86M (Peak 115.34M) | Time:00:00.74 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:63.86M (Peak 115.34M) | Time:00:00.74 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:63.86M (Peak 115.34M) | Time:00:00.74 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:63.88M (Peak 115.34M) | Time:00:00.74 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:63.88M (Peak 115.34M) | Time:00:00.74 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:63.88M (Peak 115.34M) | Time:00:00.74 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:63.88M (Peak 115.34M) | Time:00:00.74 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:63.88M (Peak 115.34M) | Time:00:00.74 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:66.55M (Peak 115.34M) | Time:00:00.74 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:66.54M (Peak 115.34M) | Time:00:00.74 | Mem:2.69M, Peak:2.69M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:66.54M (Peak 115.34M) | Time:00:00.74 | Mem:2.69M, Peak:2.69M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:66.54M (Peak 115.34M) | Time:00:00.74 | Mem:14.43M, Peak:14.43M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:66.54M (Peak 115.34M) | Time:00:00.78 | Mem:28.43M, Peak:40.18M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:66.54M (Peak 115.34M) | Time:00:00.78 | Mem:28.43M, Peak:40.18M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:77.71M (Peak 115.34M) | Time:00:00.78 | Mem:28.43M, Peak:40.18M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:77.71M (Peak 115.34M) | Time:00:00.78 | Mem:39.61M, Peak:40.18M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:77.71M (Peak 115.34M) | Time:00:00.78 | Mem:39.61M, Peak:40.18M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:77.71M (Peak 115.34M) | Time:00:00.78 | Mem:39.61M, Peak:40.18M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:77.71M (Peak 115.34M) | Time:00:00.78 | Mem:39.61M, Peak:40.18M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:77.71M (Peak 115.34M) | Time:00:00.78 | Mem:39.61M, Peak:40.18M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:77.71M (Peak 115.34M) | Time:00:00.78 | Mem:39.69M, Peak:40.18M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:77.71M (Peak 115.34M) | Time:00:00.78 | Mem:39.69M, Peak:40.18M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:78.19M (Peak 115.34M) | Time:00:00.79 | Mem:40.17M, Peak:40.18M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:78.19M (Peak 115.34M) | Time:00:00.79 | Mem:40.17M, Peak:40.18M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:78.20M (Peak 115.34M) | Time:00:00.79 | Mem:40.09M, Peak:40.18M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:78.20M (Peak 115.34M) | Time:00:00.79 | Mem:40.17M, Peak:40.18M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:78.20M (Peak 115.34M) | Time:00:00.79 | Mem:40.17M, Peak:40.18M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:78.20M (Peak 115.34M) | Time:00:00.79 | Mem:40.17M, Peak:40.18M | Scene, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
+Fra:1 Mem:78.20M (Peak 115.34M) | Time:00:00.79 | Mem:40.17M, Peak:40.18M | Scene, ViewLayer | Sample 0/32
+Fra:1 Mem:130.57M (Peak 130.57M) | Time:00:01.05 | Remaining:00:08.07 | Mem:92.50M, Peak:92.50M | Scene, ViewLayer | Sample 1/32
+Fra:1 Mem:152.61M (Peak 185.66M) | Time:00:12.45 | Mem:92.50M, Peak:92.50M | Scene, ViewLayer | Sample 32/32
+Fra:1 Mem:152.61M (Peak 185.66M) | Time:00:12.45 | Mem:92.50M, Peak:92.50M | Scene, ViewLayer | Finished
+Saved: '/home/runner/work/character-lab/character-lab/up/blend_test/out/Vigil_back.png'
+Time: 00:12.51 (Saving: 00:00.05)
 
-Fra:1 Mem:89.27M (Peak 125.63M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Mask
-Fra:1 Mem:89.27M (Peak 125.63M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Jaw
-Fra:1 Mem:89.39M (Peak 125.63M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Ear
-Fra:1 Mem:89.87M (Peak 125.63M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Rim
-Fra:1 Mem:89.91M (Peak 125.63M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Collar
-Fra:1 Mem:89.91M (Peak 125.63M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Fill
-Fra:1 Mem:89.92M (Peak 125.63M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Key
-Fra:1 Mem:89.92M (Peak 125.63M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Forearm_Lights
-Fra:1 Mem:89.94M (Peak 125.63M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shin_Lights
-Fra:1 Mem:89.94M (Peak 125.63M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Light_Bars
-Fra:1 Mem:90.70M (Peak 125.63M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Back_Lights
-Fra:1 Mem:90.72M (Peak 125.63M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Underwing_Lights
-Fra:1 Mem:91.06M (Peak 125.63M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Eye_Light
-Fra:1 Mem:93.21M (Peak 125.63M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Knuckles
-Fra:1 Mem:93.49M (Peak 125.63M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Fingers
-Fra:1 Mem:93.93M (Peak 125.63M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Wing
-Fra:1 Mem:94.13M (Peak 125.63M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Underwing
-Fra:1 Mem:94.22M (Peak 125.63M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Wrist
-Fra:1 Mem:94.22M (Peak 125.63M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Sternum
-Fra:1 Mem:94.41M (Peak 125.63M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shield
-Fra:1 Mem:94.41M (Peak 125.63M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Palm
-Fra:1 Mem:94.22M (Peak 125.63M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Wrist_Joint
-Fra:1 Mem:94.64M (Peak 125.63M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder_Cables
-Fra:1 Mem:94.85M (Peak 125.63M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder_Joint
-Fra:1 Mem:95.54M (Peak 125.63M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Arm_Core
-Fra:1 Mem:96.21M (Peak 125.63M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Abdomen
-Fra:1 Mem:96.47M (Peak 125.63M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Tread
-Fra:1 Mem:96.50M (Peak 125.63M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Flank
-Fra:1 Mem:96.55M (Peak 125.63M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Lat
-Fra:1 Mem:96.23M (Peak 125.63M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Sole
-Fra:1 Mem:98.55M (Peak 125.63M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Leg_Cables
-Fra:1 Mem:99.20M (Peak 125.63M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Ankle_Joint
-Fra:1 Mem:99.45M (Peak 125.63M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Leg_Joints
-Fra:1 Mem:100.07M (Peak 125.63M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Leg_Core
-Fra:1 Mem:100.61M (Peak 125.63M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Back
-Fra:1 Mem:100.55M (Peak 125.63M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Torso_Machinery
-Fra:1 Mem:101.15M (Peak 125.63M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Loin
-Fra:1 Mem:100.61M (Peak 125.63M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Groin
-Fra:1 Mem:101.57M (Peak 125.63M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Torso_Cables
-Fra:1 Mem:103.49M (Peak 125.63M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Rump
-Fra:1 Mem:103.91M (Peak 125.63M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Light_Frame
-Fra:1 Mem:103.19M (Peak 125.63M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Torso
-Fra:1 Mem:103.13M (Peak 125.63M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Spine
-Fra:1 Mem:104.45M (Peak 125.63M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Collar_Lens
-Fra:1 Mem:104.59M (Peak 125.63M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Light_Bed
-Fra:1 Mem:104.60M (Peak 125.63M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Neck
-Fra:1 Mem:104.93M (Peak 125.63M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Belt
-Fra:1 Mem:104.49M (Peak 125.63M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Head_Core
-Fra:1 Mem:104.59M (Peak 125.63M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Belt_Buckle
-Fra:1 Mem:104.95M (Peak 125.63M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Eye_Housing
-Fra:1 Mem:104.94M (Peak 125.63M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Belt_Bolts
-Fra:1 Mem:104.77M (Peak 125.63M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Thigh
-Fra:1 Mem:105.42M (Peak 125.63M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Knee
-Fra:1 Mem:105.42M (Peak 125.63M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Channel_Parts
-Fra:1 Mem:107.37M (Peak 125.63M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shin
-Fra:1 Mem:107.34M (Peak 125.63M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Forearm_Details
-Fra:1 Mem:107.35M (Peak 125.63M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Calf
-Fra:1 Mem:107.79M (Peak 125.63M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Upper_Arm_Details
-Fra:1 Mem:108.13M (Peak 125.63M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder_Low_Details
-Fra:1 Mem:108.26M (Peak 125.63M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder_Details
-Fra:1 Mem:108.57M (Peak 125.63M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Boot_Details
-Fra:1 Mem:109.58M (Peak 125.63M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Ankle_Cuff
-Fra:1 Mem:109.67M (Peak 125.63M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Boot
-Fra:1 Mem:109.64M (Peak 125.63M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Ankle_Cuff_Details
-Fra:1 Mem:109.50M (Peak 125.63M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Calf_Details
-Fra:1 Mem:110.49M (Peak 125.63M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shin_Details
-Fra:1 Mem:110.57M (Peak 125.63M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Knee_Details
-Fra:1 Mem:110.65M (Peak 125.63M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Thigh_Details
-Fra:1 Mem:112.94M (Peak 125.63M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Belt_Buckle_Details
-Fra:1 Mem:113.08M (Peak 125.63M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Rump_Details
-Fra:1 Mem:113.17M (Peak 125.63M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Groin_Details
-Fra:1 Mem:113.30M (Peak 125.63M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Loin_Details
-Fra:1 Mem:113.30M (Peak 125.63M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Back_Details
-Fra:1 Mem:113.77M (Peak 125.63M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Lat_Details
-Fra:1 Mem:113.77M (Peak 125.63M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Flank_Details
-Fra:1 Mem:113.39M (Peak 125.63M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Abdomen_Details
-Fra:1 Mem:113.60M (Peak 125.63M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shield_Details
-Fra:1 Mem:113.61M (Peak 125.63M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Sternum_Details
-Fra:1 Mem:114.00M (Peak 125.63M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Wing_Details
-Fra:1 Mem:114.06M (Peak 125.63M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Collar_Details_Middle
-Fra:1 Mem:113.97M (Peak 125.63M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Collar_Details
-Fra:1 Mem:113.26M (Peak 125.63M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Cheek_Details
-Fra:1 Mem:113.85M (Peak 125.63M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Mask_Details
-Fra:1 Mem:113.87M (Peak 125.63M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Hand_Buttons
-Fra:1 Mem:115.31M (Peak 125.63M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Finger_Plates
-Fra:1 Mem:114.51M (Peak 125.63M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder
-Fra:1 Mem:114.96M (Peak 125.63M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Hand_Plate
-Fra:1 Mem:114.94M (Peak 125.63M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Elbow_Bolt
-Fra:1 Mem:114.07M (Peak 125.63M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Forearm
-Fra:1 Mem:115.18M (Peak 125.63M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder_Low
-Fra:1 Mem:115.29M (Peak 125.63M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Upper_Arm
-Fra:1 Mem:122.56M (Peak 125.63M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Upper_Arm_Bolt
-Fra:1 Mem:117.00M (Peak 125.63M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
-Fra:1 Mem:66.57M (Peak 125.63M) | Time:00:00.73 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Waiting for render to start
-Fra:1 Mem:66.57M (Peak 125.63M) | Time:00:00.73 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Scene
-Fra:1 Mem:66.57M (Peak 125.63M) | Time:00:00.73 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Shaders
-Fra:1 Mem:66.66M (Peak 125.63M) | Time:00:00.73 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
-Fra:1 Mem:66.66M (Peak 125.63M) | Time:00:00.73 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Procedurals
-Fra:1 Mem:66.66M (Peak 125.63M) | Time:00:00.73 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Background
-Fra:1 Mem:66.66M (Peak 125.63M) | Time:00:00.73 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Camera
-Fra:1 Mem:66.66M (Peak 125.63M) | Time:00:00.73 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Meshes Flags
-Fra:1 Mem:66.66M (Peak 125.63M) | Time:00:00.73 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Objects
-Fra:1 Mem:66.66M (Peak 125.63M) | Time:00:00.73 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
-Fra:1 Mem:66.68M (Peak 125.63M) | Time:00:00.73 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Particle Systems
-Fra:1 Mem:66.68M (Peak 125.63M) | Time:00:00.73 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
-Fra:1 Mem:66.68M (Peak 125.63M) | Time:00:00.73 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Meshes
-Fra:1 Mem:66.68M (Peak 125.63M) | Time:00:00.73 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
-Fra:1 Mem:66.68M (Peak 125.63M) | Time:00:00.73 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Mesh | Computing attributes
-Fra:1 Mem:69.46M (Peak 125.63M) | Time:00:00.73 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
-Fra:1 Mem:69.45M (Peak 125.63M) | Time:00:00.73 | Mem:2.79M, Peak:2.79M | Scene, ViewLayer | Updating Scene BVH | Building
-Fra:1 Mem:69.45M (Peak 125.63M) | Time:00:00.73 | Mem:2.79M, Peak:2.79M | Scene, ViewLayer | Updating Scene BVH | Building BVH
-Fra:1 Mem:69.45M (Peak 125.63M) | Time:00:00.73 | Mem:15.18M, Peak:15.18M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
-Fra:1 Mem:69.45M (Peak 125.63M) | Time:00:00.77 | Mem:29.96M, Peak:42.35M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
-Fra:1 Mem:69.45M (Peak 125.63M) | Time:00:00.77 | Mem:29.96M, Peak:42.35M | Scene, ViewLayer | Updating Mesh | Computing normals
-Fra:1 Mem:81.16M (Peak 125.63M) | Time:00:00.77 | Mem:29.96M, Peak:42.35M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
-Fra:1 Mem:81.16M (Peak 125.63M) | Time:00:00.77 | Mem:41.67M, Peak:42.35M | Scene, ViewLayer | Updating Objects Flags
-Fra:1 Mem:81.16M (Peak 125.63M) | Time:00:00.77 | Mem:41.67M, Peak:42.35M | Scene, ViewLayer | Updating Primitive Offsets
-Fra:1 Mem:81.16M (Peak 125.63M) | Time:00:00.77 | Mem:41.67M, Peak:42.35M | Scene, ViewLayer | Updating Images
-Fra:1 Mem:81.16M (Peak 125.63M) | Time:00:00.77 | Mem:41.67M, Peak:42.35M | Scene, ViewLayer | Updating Camera Volume
-Fra:1 Mem:81.16M (Peak 125.63M) | Time:00:00.77 | Mem:41.67M, Peak:42.35M | Scene, ViewLayer | Updating Lookup Tables
-Fra:1 Mem:81.16M (Peak 125.63M) | Time:00:00.77 | Mem:41.75M, Peak:42.35M | Scene, ViewLayer | Updating Lights
-Fra:1 Mem:81.16M (Peak 125.63M) | Time:00:00.77 | Mem:41.75M, Peak:42.35M | Scene, ViewLayer | Updating Lights | Computing tree
-Fra:1 Mem:81.65M (Peak 125.63M) | Time:00:00.78 | Mem:42.24M, Peak:42.35M | Scene, ViewLayer | Updating Integrator
-Fra:1 Mem:81.65M (Peak 125.63M) | Time:00:00.78 | Mem:42.24M, Peak:42.35M | Scene, ViewLayer | Updating Film
-Fra:1 Mem:81.65M (Peak 125.63M) | Time:00:00.78 | Mem:42.16M, Peak:42.35M | Scene, ViewLayer | Updating Lookup Tables
-Fra:1 Mem:81.65M (Peak 125.63M) | Time:00:00.78 | Mem:42.24M, Peak:42.35M | Scene, ViewLayer | Updating Baking
-Fra:1 Mem:81.65M (Peak 125.63M) | Time:00:00.78 | Mem:42.24M, Peak:42.35M | Scene, ViewLayer | Updating Device | Writing constant memory
-Fra:1 Mem:81.66M (Peak 125.63M) | Time:00:00.78 | Mem:42.24M, Peak:42.35M | Scene, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
-Fra:1 Mem:81.66M (Peak 125.63M) | Time:00:00.78 | Mem:42.24M, Peak:42.35M | Scene, ViewLayer | Sample 0/32
-Fra:1 Mem:134.03M (Peak 134.03M) | Time:00:01.05 | Remaining:00:08.23 | Mem:94.57M, Peak:94.57M | Scene, ViewLayer | Sample 1/32
-Fra:1 Mem:156.06M (Peak 189.12M) | Time:00:12.57 | Mem:94.57M, Peak:94.57M | Scene, ViewLayer | Sample 32/32
-Fra:1 Mem:156.06M (Peak 189.12M) | Time:00:12.57 | Mem:94.57M, Peak:94.57M | Scene, ViewLayer | Finished
-Saved: '/home/runner/work/character-lab/character-lab/blend_test/out/Vigil_legs.png'
+Fra:1 Mem:85.87M (Peak 116.13M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Mask
+Fra:1 Mem:85.87M (Peak 116.13M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Jaw
+Fra:1 Mem:85.99M (Peak 116.13M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Ear
+Fra:1 Mem:86.16M (Peak 116.13M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Collar
+Fra:1 Mem:86.39M (Peak 116.13M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Rim
+Fra:1 Mem:86.39M (Peak 116.13M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Fill
+Fra:1 Mem:86.39M (Peak 116.13M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Key
+Fra:1 Mem:86.39M (Peak 116.13M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Forearm_Lights
+Fra:1 Mem:86.42M (Peak 116.13M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shin_Lights
+Fra:1 Mem:86.42M (Peak 116.13M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Light_Bars
+Fra:1 Mem:86.86M (Peak 116.13M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Back_Lights
+Fra:1 Mem:86.86M (Peak 116.13M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Underwing_Lights
+Fra:1 Mem:86.87M (Peak 116.13M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Eye_Light
+Fra:1 Mem:89.25M (Peak 116.13M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Knuckles
+Fra:1 Mem:91.43M (Peak 116.13M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Wing
+Fra:1 Mem:90.67M (Peak 116.13M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Underwing
+Fra:1 Mem:90.39M (Peak 116.13M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Fingers
+Fra:1 Mem:93.24M (Peak 116.13M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Wrist
+Fra:1 Mem:93.32M (Peak 116.13M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Palm
+Fra:1 Mem:93.36M (Peak 116.13M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Wrist_Joint
+Fra:1 Mem:93.71M (Peak 116.13M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder_Cables
+Fra:1 Mem:93.20M (Peak 116.13M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder_Joint
+Fra:1 Mem:94.66M (Peak 116.13M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Arm_Core
+Fra:1 Mem:94.78M (Peak 116.13M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Sternum
+Fra:1 Mem:93.55M (Peak 116.13M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Tread
+Fra:1 Mem:93.84M (Peak 116.13M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Sole
+Fra:1 Mem:94.22M (Peak 116.13M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shield
+Fra:1 Mem:95.31M (Peak 116.13M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Leg_Cables
+Fra:1 Mem:95.47M (Peak 116.13M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Ankle_Joint
+Fra:1 Mem:93.80M (Peak 116.13M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Abdomen
+Fra:1 Mem:93.81M (Peak 116.13M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Flank
+Fra:1 Mem:93.61M (Peak 116.13M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Leg_Joints
+Fra:1 Mem:94.40M (Peak 116.13M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Leg_Core
+Fra:1 Mem:95.91M (Peak 116.13M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Lat
+Fra:1 Mem:95.78M (Peak 116.13M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Torso_Machinery
+Fra:1 Mem:96.62M (Peak 116.13M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Back
+Fra:1 Mem:96.73M (Peak 116.13M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Loin
+Fra:1 Mem:98.23M (Peak 116.13M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Torso_Cables
+Fra:1 Mem:99.80M (Peak 116.13M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Groin
+Fra:1 Mem:101.26M (Peak 116.13M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Torso
+Fra:1 Mem:100.71M (Peak 116.13M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Rump
+Fra:1 Mem:99.95M (Peak 116.13M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Collar_Lens
+Fra:1 Mem:100.02M (Peak 116.13M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Light_Frame
+Fra:1 Mem:99.99M (Peak 116.13M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Spine
+Fra:1 Mem:100.11M (Peak 116.13M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Light_Bed
+Fra:1 Mem:100.18M (Peak 116.13M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Neck
+Fra:1 Mem:101.43M (Peak 116.13M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Head_Core
+Fra:1 Mem:101.62M (Peak 116.13M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Eye_Housing
+Fra:1 Mem:102.13M (Peak 116.13M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Belt
+Fra:1 Mem:102.09M (Peak 116.13M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Channel_Parts
+Fra:1 Mem:101.02M (Peak 116.13M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Belt_Buckle
+Fra:1 Mem:101.03M (Peak 116.13M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Belt_Bolts
+Fra:1 Mem:101.12M (Peak 116.13M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Thigh
+Fra:1 Mem:102.35M (Peak 116.13M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Knee
+Fra:1 Mem:103.08M (Peak 116.13M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Forearm_Details
+Fra:1 Mem:103.45M (Peak 116.13M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Upper_Arm_Details
+Fra:1 Mem:103.61M (Peak 116.13M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder_Low_Details
+Fra:1 Mem:103.63M (Peak 116.13M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder_Details
+Fra:1 Mem:103.65M (Peak 116.13M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Boot_Details
+Fra:1 Mem:103.86M (Peak 116.13M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Ankle_Cuff_Details
+Fra:1 Mem:103.89M (Peak 116.13M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Calf_Details
+Fra:1 Mem:104.07M (Peak 116.13M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shin_Details
+Fra:1 Mem:104.09M (Peak 116.13M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Knee_Details
+Fra:1 Mem:104.16M (Peak 116.13M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Thigh_Details
+Fra:1 Mem:104.65M (Peak 116.13M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Belt_Buckle_Details
+Fra:1 Mem:104.66M (Peak 116.13M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Rump_Details
+Fra:1 Mem:104.66M (Peak 116.13M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Groin_Details
+Fra:1 Mem:104.69M (Peak 116.13M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Loin_Details
+Fra:1 Mem:104.69M (Peak 116.13M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Back_Details
+Fra:1 Mem:104.70M (Peak 116.13M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Lat_Details
+Fra:1 Mem:104.96M (Peak 116.13M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Flank_Details
+Fra:1 Mem:105.25M (Peak 116.13M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Abdomen_Details
+Fra:1 Mem:105.69M (Peak 116.13M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shield_Details
+Fra:1 Mem:105.76M (Peak 116.13M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Sternum_Details
+Fra:1 Mem:105.76M (Peak 116.13M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Wing_Details
+Fra:1 Mem:105.74M (Peak 116.13M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Collar_Details_Middle
+Fra:1 Mem:105.76M (Peak 116.13M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Collar_Details
+Fra:1 Mem:105.79M (Peak 116.13M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Cheek_Details
+Fra:1 Mem:105.79M (Peak 116.13M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Mask_Details
+Fra:1 Mem:105.79M (Peak 116.13M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Hand_Buttons
+Fra:1 Mem:105.73M (Peak 116.13M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shin
+Fra:1 Mem:105.86M (Peak 116.13M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Calf
+Fra:1 Mem:106.01M (Peak 116.13M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Finger_Plates
+Fra:1 Mem:108.55M (Peak 116.13M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Hand_Plate
+Fra:1 Mem:108.19M (Peak 116.13M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Elbow_Bolt
+Fra:1 Mem:108.67M (Peak 116.13M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Forearm
+Fra:1 Mem:108.94M (Peak 116.13M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Ankle_Cuff
+Fra:1 Mem:110.04M (Peak 116.13M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Boot
+Fra:1 Mem:108.83M (Peak 116.13M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder
+Fra:1 Mem:112.82M (Peak 116.13M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder_Low
+Fra:1 Mem:113.30M (Peak 116.13M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Upper_Arm
+Fra:1 Mem:113.30M (Peak 116.13M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Upper_Arm_Bolt
+Fra:1 Mem:112.09M (Peak 116.13M) | Time:00:00.73 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:1 Mem:63.77M (Peak 116.13M) | Time:00:00.74 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:63.77M (Peak 116.13M) | Time:00:00.74 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:63.77M (Peak 116.13M) | Time:00:00.74 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:63.86M (Peak 116.13M) | Time:00:00.74 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:63.86M (Peak 116.13M) | Time:00:00.74 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:63.86M (Peak 116.13M) | Time:00:00.74 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:63.86M (Peak 116.13M) | Time:00:00.74 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:63.86M (Peak 116.13M) | Time:00:00.74 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:63.86M (Peak 116.13M) | Time:00:00.74 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:63.86M (Peak 116.13M) | Time:00:00.74 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:63.88M (Peak 116.13M) | Time:00:00.74 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:63.88M (Peak 116.13M) | Time:00:00.74 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:63.88M (Peak 116.13M) | Time:00:00.74 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:63.88M (Peak 116.13M) | Time:00:00.74 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:63.88M (Peak 116.13M) | Time:00:00.74 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:66.55M (Peak 116.13M) | Time:00:00.74 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:66.54M (Peak 116.13M) | Time:00:00.74 | Mem:2.69M, Peak:2.69M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:66.54M (Peak 116.13M) | Time:00:00.74 | Mem:2.69M, Peak:2.69M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:66.54M (Peak 116.13M) | Time:00:00.74 | Mem:14.43M, Peak:14.43M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:66.54M (Peak 116.13M) | Time:00:00.77 | Mem:28.43M, Peak:40.18M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:66.54M (Peak 116.13M) | Time:00:00.77 | Mem:28.43M, Peak:40.18M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:77.71M (Peak 116.13M) | Time:00:00.78 | Mem:28.43M, Peak:40.18M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:77.71M (Peak 116.13M) | Time:00:00.78 | Mem:39.61M, Peak:40.18M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:77.71M (Peak 116.13M) | Time:00:00.78 | Mem:39.61M, Peak:40.18M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:77.71M (Peak 116.13M) | Time:00:00.78 | Mem:39.61M, Peak:40.18M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:77.71M (Peak 116.13M) | Time:00:00.78 | Mem:39.61M, Peak:40.18M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:77.71M (Peak 116.13M) | Time:00:00.78 | Mem:39.61M, Peak:40.18M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:77.71M (Peak 116.13M) | Time:00:00.78 | Mem:39.69M, Peak:40.18M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:77.71M (Peak 116.13M) | Time:00:00.78 | Mem:39.69M, Peak:40.18M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:78.19M (Peak 116.13M) | Time:00:00.78 | Mem:40.17M, Peak:40.18M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:78.19M (Peak 116.13M) | Time:00:00.78 | Mem:40.17M, Peak:40.18M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:78.20M (Peak 116.13M) | Time:00:00.78 | Mem:40.09M, Peak:40.18M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:78.20M (Peak 116.13M) | Time:00:00.78 | Mem:40.17M, Peak:40.18M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:78.20M (Peak 116.13M) | Time:00:00.78 | Mem:40.17M, Peak:40.18M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:78.20M (Peak 116.13M) | Time:00:00.78 | Mem:40.17M, Peak:40.18M | Scene, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
+Fra:1 Mem:78.20M (Peak 116.13M) | Time:00:00.78 | Mem:40.17M, Peak:40.18M | Scene, ViewLayer | Sample 0/32
+Fra:1 Mem:130.57M (Peak 130.57M) | Time:00:01.05 | Remaining:00:08.22 | Mem:92.50M, Peak:92.50M | Scene, ViewLayer | Sample 1/32
+Fra:1 Mem:152.61M (Peak 185.66M) | Time:00:12.57 | Mem:92.50M, Peak:92.50M | Scene, ViewLayer | Sample 32/32
+Fra:1 Mem:152.61M (Peak 185.66M) | Time:00:12.57 | Mem:92.50M, Peak:92.50M | Scene, ViewLayer | Finished
+Saved: '/home/runner/work/character-lab/character-lab/up/blend_test/out/Vigil_legs.png'
 Time: 00:12.63 (Saving: 00:00.05)
 
-Fra:1 Mem:89.27M (Peak 123.69M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Mask
-Fra:1 Mem:89.27M (Peak 123.69M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Jaw
-Fra:1 Mem:89.39M (Peak 123.69M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Ear
-Fra:1 Mem:89.78M (Peak 123.69M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Collar
-Fra:1 Mem:89.80M (Peak 123.69M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Rim
-Fra:1 Mem:89.82M (Peak 123.69M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Fill
-Fra:1 Mem:89.82M (Peak 123.69M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Key
-Fra:1 Mem:89.82M (Peak 123.69M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Forearm_Lights
-Fra:1 Mem:89.82M (Peak 123.69M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shin_Lights
-Fra:1 Mem:89.82M (Peak 123.69M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Light_Bars
-Fra:1 Mem:90.65M (Peak 123.69M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Back_Lights
-Fra:1 Mem:90.65M (Peak 123.69M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Underwing_Lights
-Fra:1 Mem:90.66M (Peak 123.69M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Eye_Light
-Fra:1 Mem:93.32M (Peak 123.69M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Knuckles
-Fra:1 Mem:94.72M (Peak 123.69M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Wing
-Fra:1 Mem:93.79M (Peak 123.69M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Underwing
-Fra:1 Mem:93.71M (Peak 123.69M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Fingers
-Fra:1 Mem:96.60M (Peak 123.69M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Wrist
-Fra:1 Mem:97.01M (Peak 123.69M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Palm
-Fra:1 Mem:97.16M (Peak 123.69M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Wrist_Joint
-Fra:1 Mem:97.36M (Peak 123.69M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder_Cables
-Fra:1 Mem:97.40M (Peak 123.69M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder_Joint
-Fra:1 Mem:95.77M (Peak 123.69M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Arm_Core
-Fra:1 Mem:96.16M (Peak 123.69M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Sternum
-Fra:1 Mem:96.51M (Peak 123.69M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shield
-Fra:1 Mem:97.28M (Peak 123.69M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Tread
-Fra:1 Mem:97.61M (Peak 123.69M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Sole
-Fra:1 Mem:98.56M (Peak 123.69M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Leg_Cables
-Fra:1 Mem:98.72M (Peak 123.69M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Ankle_Joint
-Fra:1 Mem:98.10M (Peak 123.69M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Leg_Joints
-Fra:1 Mem:98.53M (Peak 123.69M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Abdomen
-Fra:1 Mem:98.57M (Peak 123.69M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Flank
-Fra:1 Mem:98.66M (Peak 123.69M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Leg_Core
-Fra:1 Mem:98.95M (Peak 123.69M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Lat
-Fra:1 Mem:99.49M (Peak 123.69M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Torso_Machinery
-Fra:1 Mem:101.01M (Peak 123.69M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Back
-Fra:1 Mem:101.24M (Peak 123.69M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Torso_Cables
-Fra:1 Mem:101.36M (Peak 123.69M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Loin
-Fra:1 Mem:102.43M (Peak 123.69M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Groin
-Fra:1 Mem:103.96M (Peak 123.69M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Torso
-Fra:1 Mem:104.24M (Peak 123.69M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Collar_Lens
-Fra:1 Mem:104.04M (Peak 123.69M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Rump
-Fra:1 Mem:104.02M (Peak 123.69M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Light_Bed
-Fra:1 Mem:104.19M (Peak 123.69M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Neck
-Fra:1 Mem:104.39M (Peak 123.69M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Light_Frame
-Fra:1 Mem:104.39M (Peak 123.69M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Spine
-Fra:1 Mem:103.44M (Peak 123.69M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Head_Core
-Fra:1 Mem:103.70M (Peak 123.69M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Belt
-Fra:1 Mem:103.75M (Peak 123.69M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Eye_Housing
-Fra:1 Mem:104.68M (Peak 123.69M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Channel_Parts
-Fra:1 Mem:105.05M (Peak 123.69M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Belt_Buckle
-Fra:1 Mem:105.19M (Peak 123.69M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Belt_Bolts
-Fra:1 Mem:105.70M (Peak 123.69M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Thigh
-Fra:1 Mem:106.39M (Peak 123.69M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Forearm_Details
-Fra:1 Mem:107.04M (Peak 123.69M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Upper_Arm_Details
-Fra:1 Mem:106.57M (Peak 123.69M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Knee
-Fra:1 Mem:106.62M (Peak 123.69M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder_Low_Details
-Fra:1 Mem:106.62M (Peak 123.69M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder_Details
-Fra:1 Mem:107.05M (Peak 123.69M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Boot_Details
-Fra:1 Mem:107.25M (Peak 123.69M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shin
-Fra:1 Mem:107.91M (Peak 123.69M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Ankle_Cuff_Details
-Fra:1 Mem:108.30M (Peak 123.69M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Calf_Details
-Fra:1 Mem:109.12M (Peak 123.69M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shin_Details
-Fra:1 Mem:109.54M (Peak 123.69M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Knee_Details
-Fra:1 Mem:109.99M (Peak 123.69M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Thigh_Details
-Fra:1 Mem:111.39M (Peak 123.69M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Belt_Buckle_Details
-Fra:1 Mem:111.43M (Peak 123.69M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Rump_Details
-Fra:1 Mem:111.43M (Peak 123.69M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Groin_Details
-Fra:1 Mem:111.44M (Peak 123.69M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Loin_Details
-Fra:1 Mem:111.44M (Peak 123.69M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Back_Details
-Fra:1 Mem:111.38M (Peak 123.69M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Lat_Details
-Fra:1 Mem:111.38M (Peak 123.69M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Flank_Details
-Fra:1 Mem:111.32M (Peak 123.69M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Calf
-Fra:1 Mem:111.32M (Peak 123.69M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Abdomen_Details
-Fra:1 Mem:111.36M (Peak 123.69M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shield_Details
-Fra:1 Mem:111.37M (Peak 123.69M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Sternum_Details
-Fra:1 Mem:111.43M (Peak 123.69M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Wing_Details
-Fra:1 Mem:111.51M (Peak 123.69M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Collar_Details_Middle
-Fra:1 Mem:111.52M (Peak 123.69M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Collar_Details
-Fra:1 Mem:111.67M (Peak 123.69M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Cheek_Details
-Fra:1 Mem:111.89M (Peak 123.69M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Mask_Details
-Fra:1 Mem:111.94M (Peak 123.69M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Hand_Buttons
-Fra:1 Mem:112.66M (Peak 123.69M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Finger_Plates
-Fra:1 Mem:113.66M (Peak 123.69M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Ankle_Cuff
-Fra:1 Mem:114.23M (Peak 123.69M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Hand_Plate
-Fra:1 Mem:115.19M (Peak 123.69M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Elbow_Bolt
-Fra:1 Mem:113.32M (Peak 123.69M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Forearm
-Fra:1 Mem:111.80M (Peak 123.69M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Boot
-Fra:1 Mem:112.11M (Peak 123.69M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder
-Fra:1 Mem:116.43M (Peak 123.69M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder_Low
-Fra:1 Mem:116.48M (Peak 123.69M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Upper_Arm
-Fra:1 Mem:119.06M (Peak 123.69M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Upper_Arm_Bolt
-Fra:1 Mem:117.00M (Peak 123.69M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
-Fra:1 Mem:66.57M (Peak 123.69M) | Time:00:00.73 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Waiting for render to start
-Fra:1 Mem:66.57M (Peak 123.69M) | Time:00:00.73 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Scene
-Fra:1 Mem:66.57M (Peak 123.69M) | Time:00:00.73 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Shaders
-Fra:1 Mem:66.66M (Peak 123.69M) | Time:00:00.73 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
-Fra:1 Mem:66.66M (Peak 123.69M) | Time:00:00.73 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Procedurals
-Fra:1 Mem:66.66M (Peak 123.69M) | Time:00:00.73 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Background
-Fra:1 Mem:66.66M (Peak 123.69M) | Time:00:00.73 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Camera
-Fra:1 Mem:66.66M (Peak 123.69M) | Time:00:00.73 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Meshes Flags
-Fra:1 Mem:66.66M (Peak 123.69M) | Time:00:00.73 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Objects
-Fra:1 Mem:66.66M (Peak 123.69M) | Time:00:00.73 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
-Fra:1 Mem:66.68M (Peak 123.69M) | Time:00:00.73 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Particle Systems
-Fra:1 Mem:66.68M (Peak 123.69M) | Time:00:00.73 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
-Fra:1 Mem:66.68M (Peak 123.69M) | Time:00:00.73 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Meshes
-Fra:1 Mem:66.68M (Peak 123.69M) | Time:00:00.73 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
-Fra:1 Mem:66.68M (Peak 123.69M) | Time:00:00.73 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Mesh | Computing attributes
-Fra:1 Mem:69.46M (Peak 123.69M) | Time:00:00.73 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
-Fra:1 Mem:69.45M (Peak 123.69M) | Time:00:00.73 | Mem:2.79M, Peak:2.79M | Scene, ViewLayer | Updating Scene BVH | Building
-Fra:1 Mem:69.45M (Peak 123.69M) | Time:00:00.73 | Mem:2.79M, Peak:2.79M | Scene, ViewLayer | Updating Scene BVH | Building BVH
-Fra:1 Mem:69.45M (Peak 123.69M) | Time:00:00.73 | Mem:15.18M, Peak:15.18M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
-Fra:1 Mem:69.45M (Peak 123.69M) | Time:00:00.76 | Mem:29.96M, Peak:42.35M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
-Fra:1 Mem:69.45M (Peak 123.69M) | Time:00:00.76 | Mem:29.96M, Peak:42.35M | Scene, ViewLayer | Updating Mesh | Computing normals
-Fra:1 Mem:81.16M (Peak 123.69M) | Time:00:00.77 | Mem:29.96M, Peak:42.35M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
-Fra:1 Mem:81.16M (Peak 123.69M) | Time:00:00.77 | Mem:41.67M, Peak:42.35M | Scene, ViewLayer | Updating Objects Flags
-Fra:1 Mem:81.16M (Peak 123.69M) | Time:00:00.77 | Mem:41.67M, Peak:42.35M | Scene, ViewLayer | Updating Primitive Offsets
-Fra:1 Mem:81.16M (Peak 123.69M) | Time:00:00.77 | Mem:41.67M, Peak:42.35M | Scene, ViewLayer | Updating Images
-Fra:1 Mem:81.16M (Peak 123.69M) | Time:00:00.77 | Mem:41.67M, Peak:42.35M | Scene, ViewLayer | Updating Camera Volume
-Fra:1 Mem:81.16M (Peak 123.69M) | Time:00:00.77 | Mem:41.67M, Peak:42.35M | Scene, ViewLayer | Updating Lookup Tables
-Fra:1 Mem:81.16M (Peak 123.69M) | Time:00:00.77 | Mem:41.75M, Peak:42.35M | Scene, ViewLayer | Updating Lights
-Fra:1 Mem:81.16M (Peak 123.69M) | Time:00:00.77 | Mem:41.75M, Peak:42.35M | Scene, ViewLayer | Updating Lights | Computing tree
-Fra:1 Mem:81.65M (Peak 123.69M) | Time:00:00.77 | Mem:42.24M, Peak:42.35M | Scene, ViewLayer | Updating Integrator
-Fra:1 Mem:81.65M (Peak 123.69M) | Time:00:00.77 | Mem:42.24M, Peak:42.35M | Scene, ViewLayer | Updating Film
-Fra:1 Mem:81.65M (Peak 123.69M) | Time:00:00.77 | Mem:42.16M, Peak:42.35M | Scene, ViewLayer | Updating Lookup Tables
-Fra:1 Mem:81.65M (Peak 123.69M) | Time:00:00.77 | Mem:42.24M, Peak:42.35M | Scene, ViewLayer | Updating Baking
-Fra:1 Mem:81.65M (Peak 123.69M) | Time:00:00.77 | Mem:42.24M, Peak:42.35M | Scene, ViewLayer | Updating Device | Writing constant memory
-Fra:1 Mem:81.66M (Peak 123.69M) | Time:00:00.77 | Mem:42.24M, Peak:42.35M | Scene, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
-Fra:1 Mem:81.66M (Peak 123.69M) | Time:00:00.77 | Mem:42.24M, Peak:42.35M | Scene, ViewLayer | Sample 0/32
-Fra:1 Mem:134.03M (Peak 134.03M) | Time:00:01.25 | Remaining:00:14.64 | Mem:94.57M, Peak:94.57M | Scene, ViewLayer | Sample 1/32
-Fra:1 Mem:156.06M (Peak 189.12M) | Time:00:19.04 | Mem:94.57M, Peak:94.57M | Scene, ViewLayer | Sample 32/32
-Fra:1 Mem:156.06M (Peak 189.12M) | Time:00:19.04 | Mem:94.57M, Peak:94.57M | Scene, ViewLayer | Finished
-Saved: '/home/runner/work/character-lab/character-lab/blend_test/out/Vigil_head.png'
-Time: 00:19.10 (Saving: 00:00.06)
+Fra:1 Mem:85.87M (Peak 116.17M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Mask
+Fra:1 Mem:85.87M (Peak 116.17M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Jaw
+Fra:1 Mem:86.00M (Peak 116.17M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Ear
+Fra:1 Mem:86.42M (Peak 116.17M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Rim
+Fra:1 Mem:86.42M (Peak 116.17M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Fill
+Fra:1 Mem:86.42M (Peak 116.17M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Key
+Fra:1 Mem:86.42M (Peak 116.17M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Forearm_Lights
+Fra:1 Mem:86.42M (Peak 116.17M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Collar
+Fra:1 Mem:86.56M (Peak 116.17M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shin_Lights
+Fra:1 Mem:86.58M (Peak 116.17M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Light_Bars
+Fra:1 Mem:87.50M (Peak 116.17M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Back_Lights
+Fra:1 Mem:87.50M (Peak 116.17M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Underwing_Lights
+Fra:1 Mem:87.50M (Peak 116.17M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Eye_Light
+Fra:1 Mem:90.12M (Peak 116.17M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Knuckles
+Fra:1 Mem:90.09M (Peak 116.17M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Fingers
+Fra:1 Mem:90.67M (Peak 116.17M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Wing
+Fra:1 Mem:91.16M (Peak 116.17M) | Time:00:00.69 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Underwing
+Fra:1 Mem:90.59M (Peak 116.17M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Sternum
+Fra:1 Mem:90.52M (Peak 116.17M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Wrist
+Fra:1 Mem:90.71M (Peak 116.17M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Palm
+Fra:1 Mem:90.83M (Peak 116.17M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Wrist_Joint
+Fra:1 Mem:91.09M (Peak 116.17M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder_Cables
+Fra:1 Mem:91.61M (Peak 116.17M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder_Joint
+Fra:1 Mem:92.19M (Peak 116.17M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Arm_Core
+Fra:1 Mem:93.23M (Peak 116.17M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Tread
+Fra:1 Mem:93.77M (Peak 116.17M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shield
+Fra:1 Mem:94.03M (Peak 116.17M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Sole
+Fra:1 Mem:94.02M (Peak 116.17M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Abdomen
+Fra:1 Mem:94.04M (Peak 116.17M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Flank
+Fra:1 Mem:94.40M (Peak 116.17M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Leg_Cables
+Fra:1 Mem:94.77M (Peak 116.17M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Ankle_Joint
+Fra:1 Mem:95.41M (Peak 116.17M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Leg_Joints
+Fra:1 Mem:95.69M (Peak 116.17M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Leg_Core
+Fra:1 Mem:97.01M (Peak 116.17M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Lat
+Fra:1 Mem:95.73M (Peak 116.17M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Torso_Machinery
+Fra:1 Mem:95.98M (Peak 116.17M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Back
+Fra:1 Mem:97.93M (Peak 116.17M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Torso_Cables
+Fra:1 Mem:98.80M (Peak 116.17M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Loin
+Fra:1 Mem:99.08M (Peak 116.17M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Groin
+Fra:1 Mem:99.70M (Peak 116.17M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Torso
+Fra:1 Mem:99.17M (Peak 116.17M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Light_Frame
+Fra:1 Mem:99.52M (Peak 116.17M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Collar_Lens
+Fra:1 Mem:99.88M (Peak 116.17M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Light_Bed
+Fra:1 Mem:100.01M (Peak 116.17M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Neck
+Fra:1 Mem:101.16M (Peak 116.17M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Head_Core
+Fra:1 Mem:100.84M (Peak 116.17M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Spine
+Fra:1 Mem:100.99M (Peak 116.17M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Eye_Housing
+Fra:1 Mem:101.63M (Peak 116.17M) | Time:00:00.70 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Channel_Parts
+Fra:1 Mem:101.66M (Peak 116.17M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Belt
+Fra:1 Mem:101.54M (Peak 116.17M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Belt_Buckle
+Fra:1 Mem:101.70M (Peak 116.17M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Belt_Bolts
+Fra:1 Mem:102.38M (Peak 116.17M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Thigh
+Fra:1 Mem:102.38M (Peak 116.17M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Knee
+Fra:1 Mem:102.51M (Peak 116.17M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Forearm_Details
+Fra:1 Mem:102.87M (Peak 116.17M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Upper_Arm_Details
+Fra:1 Mem:102.91M (Peak 116.17M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder_Low_Details
+Fra:1 Mem:102.95M (Peak 116.17M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder_Details
+Fra:1 Mem:103.25M (Peak 116.17M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Boot_Details
+Fra:1 Mem:103.49M (Peak 116.17M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Ankle_Cuff_Details
+Fra:1 Mem:103.53M (Peak 116.17M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Calf_Details
+Fra:1 Mem:103.55M (Peak 116.17M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shin_Details
+Fra:1 Mem:103.61M (Peak 116.17M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Knee_Details
+Fra:1 Mem:103.72M (Peak 116.17M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Thigh_Details
+Fra:1 Mem:103.87M (Peak 116.17M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Belt_Buckle_Details
+Fra:1 Mem:103.99M (Peak 116.17M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Rump_Details
+Fra:1 Mem:104.01M (Peak 116.17M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Groin_Details
+Fra:1 Mem:104.02M (Peak 116.17M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Loin_Details
+Fra:1 Mem:104.02M (Peak 116.17M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Back_Details
+Fra:1 Mem:104.00M (Peak 116.17M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Lat_Details
+Fra:1 Mem:103.77M (Peak 116.17M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Flank_Details
+Fra:1 Mem:103.79M (Peak 116.17M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Abdomen_Details
+Fra:1 Mem:103.80M (Peak 116.17M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shield_Details
+Fra:1 Mem:104.00M (Peak 116.17M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Sternum_Details
+Fra:1 Mem:104.00M (Peak 116.17M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Wing_Details
+Fra:1 Mem:104.02M (Peak 116.17M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Collar_Details_Middle
+Fra:1 Mem:104.04M (Peak 116.17M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Collar_Details
+Fra:1 Mem:104.32M (Peak 116.17M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Cheek_Details
+Fra:1 Mem:104.32M (Peak 116.17M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Mask_Details
+Fra:1 Mem:104.33M (Peak 116.17M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Hand_Buttons
+Fra:1 Mem:105.43M (Peak 116.17M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shin
+Fra:1 Mem:105.42M (Peak 116.17M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Finger_Plates
+Fra:1 Mem:105.36M (Peak 116.17M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Calf
+Fra:1 Mem:107.87M (Peak 116.17M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Hand_Plate
+Fra:1 Mem:108.40M (Peak 116.17M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Elbow_Bolt
+Fra:1 Mem:108.69M (Peak 116.17M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Forearm
+Fra:1 Mem:110.05M (Peak 116.17M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Ankle_Cuff
+Fra:1 Mem:110.24M (Peak 116.17M) | Time:00:00.71 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Boot
+Fra:1 Mem:110.87M (Peak 116.17M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder
+Fra:1 Mem:111.11M (Peak 116.17M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Shoulder_Low
+Fra:1 Mem:111.15M (Peak 116.17M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Upper_Arm
+Fra:1 Mem:109.57M (Peak 116.17M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Synchronizing object | Upper_Arm_Bolt
+Fra:1 Mem:112.09M (Peak 116.17M) | Time:00:00.72 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Initializing
+Fra:1 Mem:63.77M (Peak 116.17M) | Time:00:00.73 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Waiting for render to start
+Fra:1 Mem:63.77M (Peak 116.17M) | Time:00:00.73 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Scene
+Fra:1 Mem:63.77M (Peak 116.17M) | Time:00:00.73 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Updating Shaders
+Fra:1 Mem:63.86M (Peak 116.17M) | Time:00:00.73 | Mem:0.00M, Peak:0.00M | Scene, ViewLayer | Loading render kernels (may take a few minutes the first time)
+Fra:1 Mem:63.86M (Peak 116.17M) | Time:00:00.73 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Procedurals
+Fra:1 Mem:63.86M (Peak 116.17M) | Time:00:00.73 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Background
+Fra:1 Mem:63.86M (Peak 116.17M) | Time:00:00.73 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Camera
+Fra:1 Mem:63.86M (Peak 116.17M) | Time:00:00.73 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Meshes Flags
+Fra:1 Mem:63.86M (Peak 116.17M) | Time:00:00.73 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Objects
+Fra:1 Mem:63.86M (Peak 116.17M) | Time:00:00.73 | Mem:0.01M, Peak:0.01M | Scene, ViewLayer | Updating Objects | Copying Transformations to device
+Fra:1 Mem:63.88M (Peak 116.17M) | Time:00:00.73 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Particle Systems
+Fra:1 Mem:63.88M (Peak 116.17M) | Time:00:00.73 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Particle Systems | Copying Particles to device
+Fra:1 Mem:63.88M (Peak 116.17M) | Time:00:00.73 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Meshes
+Fra:1 Mem:63.88M (Peak 116.17M) | Time:00:00.73 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Objects | Applying Static Transformations
+Fra:1 Mem:63.88M (Peak 116.17M) | Time:00:00.73 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Mesh | Computing attributes
+Fra:1 Mem:66.55M (Peak 116.17M) | Time:00:00.73 | Mem:0.03M, Peak:0.03M | Scene, ViewLayer | Updating Mesh | Copying Attributes to device
+Fra:1 Mem:66.54M (Peak 116.17M) | Time:00:00.73 | Mem:2.69M, Peak:2.69M | Scene, ViewLayer | Updating Scene BVH | Building
+Fra:1 Mem:66.54M (Peak 116.17M) | Time:00:00.73 | Mem:2.69M, Peak:2.69M | Scene, ViewLayer | Updating Scene BVH | Building BVH
+Fra:1 Mem:66.54M (Peak 116.17M) | Time:00:00.73 | Mem:14.43M, Peak:14.43M | Scene, ViewLayer | Updating Scene BVH | Building BVH 0%
+Fra:1 Mem:66.54M (Peak 116.17M) | Time:00:00.76 | Mem:28.43M, Peak:40.18M | Scene, ViewLayer | Updating Scene BVH | Copying BVH to device
+Fra:1 Mem:66.54M (Peak 116.17M) | Time:00:00.76 | Mem:28.43M, Peak:40.18M | Scene, ViewLayer | Updating Mesh | Computing normals
+Fra:1 Mem:77.71M (Peak 116.17M) | Time:00:00.77 | Mem:28.43M, Peak:40.18M | Scene, ViewLayer | Updating Mesh | Copying Mesh to device
+Fra:1 Mem:77.71M (Peak 116.17M) | Time:00:00.77 | Mem:39.61M, Peak:40.18M | Scene, ViewLayer | Updating Objects Flags
+Fra:1 Mem:77.71M (Peak 116.17M) | Time:00:00.77 | Mem:39.61M, Peak:40.18M | Scene, ViewLayer | Updating Primitive Offsets
+Fra:1 Mem:77.71M (Peak 116.17M) | Time:00:00.77 | Mem:39.61M, Peak:40.18M | Scene, ViewLayer | Updating Images
+Fra:1 Mem:77.71M (Peak 116.17M) | Time:00:00.77 | Mem:39.61M, Peak:40.18M | Scene, ViewLayer | Updating Camera Volume
+Fra:1 Mem:77.71M (Peak 116.17M) | Time:00:00.77 | Mem:39.61M, Peak:40.18M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:77.71M (Peak 116.17M) | Time:00:00.77 | Mem:39.69M, Peak:40.18M | Scene, ViewLayer | Updating Lights
+Fra:1 Mem:77.71M (Peak 116.17M) | Time:00:00.77 | Mem:39.69M, Peak:40.18M | Scene, ViewLayer | Updating Lights | Computing tree
+Fra:1 Mem:78.19M (Peak 116.17M) | Time:00:00.77 | Mem:40.17M, Peak:40.18M | Scene, ViewLayer | Updating Integrator
+Fra:1 Mem:78.19M (Peak 116.17M) | Time:00:00.77 | Mem:40.17M, Peak:40.18M | Scene, ViewLayer | Updating Film
+Fra:1 Mem:78.20M (Peak 116.17M) | Time:00:00.77 | Mem:40.09M, Peak:40.18M | Scene, ViewLayer | Updating Lookup Tables
+Fra:1 Mem:78.20M (Peak 116.17M) | Time:00:00.77 | Mem:40.17M, Peak:40.18M | Scene, ViewLayer | Updating Baking
+Fra:1 Mem:78.20M (Peak 116.17M) | Time:00:00.77 | Mem:40.17M, Peak:40.18M | Scene, ViewLayer | Updating Device | Writing constant memory
+Fra:1 Mem:78.20M (Peak 116.17M) | Time:00:00.77 | Mem:40.17M, Peak:40.18M | Scene, ViewLayer | Loading denoising kernels (may take a few minutes the first time)
+Fra:1 Mem:78.20M (Peak 116.17M) | Time:00:00.77 | Mem:40.17M, Peak:40.18M | Scene, ViewLayer | Sample 0/32
+Fra:1 Mem:130.57M (Peak 130.57M) | Time:00:01.25 | Remaining:00:14.65 | Mem:92.50M, Peak:92.50M | Scene, ViewLayer | Sample 1/32
+Fra:1 Mem:152.61M (Peak 185.66M) | Time:00:19.11 | Mem:92.50M, Peak:92.50M | Scene, ViewLayer | Sample 32/32
+Fra:1 Mem:152.61M (Peak 185.66M) | Time:00:19.11 | Mem:92.50M, Peak:92.50M | Scene, ViewLayer | Finished
+Saved: '/home/runner/work/character-lab/character-lab/up/blend_test/out/Vigil_head.png'
+Time: 00:19.17 (Saving: 00:00.05)
 
 Info: No orphaned data-blocks to purge
 Info: Saved "vigil.blend"
-saved /home/runner/work/character-lab/character-lab/characters/mechanical/vigil/source/vigil.blend 1.7 MB
+saved /home/runner/work/character-lab/character-lab/characters/mechanical/vigil/source/vigil.blend 1.4 MB
 
 Blender quit

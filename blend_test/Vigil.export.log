@@ -1,6 +1,7 @@
-lightest version: 70086 triangles
-exported version: 97898 triangles; steps used [55, 24, 2, 9]
-quads: 95%
+lightest: 40800 triangles
+with details: 60392, without hidden faces: 43306
+game mesh: 43306 triangles, 21653 faces, 100% quads, 61 meshes
+per kind: {'Armor_': 25300, 'Body_': 18006}
 
 FBX export starting... '/home/runner/work/character-lab/character-lab/up/characters/mechanical/vigil/export/SK_Vigil_Quads.fbx'
 (bpy.data.armatures['Vigil_Rig'], 'POSE')
@@ -64,39 +65,11 @@ FBX export starting... '/home/runner/work/character-lab/character-lab/up/charact
 (bpy.data.armatures['Vigil_Rig'], 'POSE')
 (bpy.data.armatures['Vigil_Rig'], 'POSE')
 (bpy.data.armatures['Vigil_Rig'], 'POSE')
-(bpy.data.armatures['Vigil_Rig'], 'POSE')
-(bpy.data.armatures['Vigil_Rig'], 'POSE')
-(bpy.data.armatures['Vigil_Rig'], 'POSE')
-(bpy.data.armatures['Vigil_Rig'], 'POSE')
-(bpy.data.armatures['Vigil_Rig'], 'POSE')
-(bpy.data.armatures['Vigil_Rig'], 'POSE')
-(bpy.data.armatures['Vigil_Rig'], 'POSE')
-(bpy.data.armatures['Vigil_Rig'], 'POSE')
-(bpy.data.armatures['Vigil_Rig'], 'POSE')
-(bpy.data.armatures['Vigil_Rig'], 'POSE')
-(bpy.data.armatures['Vigil_Rig'], 'POSE')
-(bpy.data.armatures['Vigil_Rig'], 'POSE')
-(bpy.data.armatures['Vigil_Rig'], 'POSE')
-(bpy.data.armatures['Vigil_Rig'], 'POSE')
-(bpy.data.armatures['Vigil_Rig'], 'POSE')
-(bpy.data.armatures['Vigil_Rig'], 'POSE')
-(bpy.data.armatures['Vigil_Rig'], 'POSE')
-(bpy.data.armatures['Vigil_Rig'], 'POSE')
-(bpy.data.armatures['Vigil_Rig'], 'POSE')
-(bpy.data.armatures['Vigil_Rig'], 'POSE')
-(bpy.data.armatures['Vigil_Rig'], 'POSE')
-(bpy.data.armatures['Vigil_Rig'], 'POSE')
-(bpy.data.armatures['Vigil_Rig'], 'POSE')
-(bpy.data.armatures['Vigil_Rig'], 'POSE')
-(bpy.data.armatures['Vigil_Rig'], 'POSE')
-(bpy.data.armatures['Vigil_Rig'], 'POSE')
-(bpy.data.armatures['Vigil_Rig'], 'POSE')
-(bpy.data.armatures['Vigil_Rig'], 'POSE')
-(bpy.data.armatures['Vigil_Rig'], 'POSE')
-export finished in 1.1386 sec.
+export finished in 0.7458 sec.
 exported /home/runner/work/character-lab/character-lab/up/characters/mechanical/vigil/export/SK_Vigil_Quads.fbx
 Blender 4.5.0 (hash 8cb6b388974a built 2025-07-15 01:36:28)
 Read blend: "/home/runner/work/character-lab/character-lab/characters/mechanical/vigil/source/vigil.blend"
 
 Blender quit
-Error: Not freed memory blocks: 3572, total unfreed memory 0.446255 MB
+Error: Not freed memory blocks: 2658, total unfreed memory 0.339111 MB
+up/characters/mechanical/vigil/export/SK_Vigil_Quads.fbx: 2.3 MB, was 5.1 MB (2967 empty links removed)

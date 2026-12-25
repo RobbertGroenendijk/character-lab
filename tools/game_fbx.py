@@ -14,6 +14,7 @@ Quads stay quads.
 import bpy, math, os, random, sys
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
+from mathutils.geometry import delaunay_2d_cdt
 
 args = sys.argv[sys.argv.index('--') + 1:]
 out = os.path.abspath(args[0])
@@ -198,7 +199,7 @@ for o in extra:
     homes = owner(o)
     me = plain(o)
     if homes:
-        settle(me, homes, .0032 if group(o) == 'Lights' else .0012)  # lights over the dark openings
+        settle(me, homes, .0036 if group(o) == 'Lights' else .0016)  # lights over the dark openings
     loose[o] = (me, homes)
 for o in plates:
     for V, floors, both in recess(o, [o]):
@@ -211,17 +212,24 @@ for o in plates:
                 for a, b in zip(c, c[1:] + c[:1]):
                     k = max(1, round((b - a).length / .012))
                     e += [a.lerp(b, t / k) for t in range(k)]
-                c = e
-            q, shape = [], [list(range(len(c)))]
+                x = away.orthogonal().normalized()
+                y, o0 = away.cross(x), sum(e, Vector()) / len(e)
+                flat2 = [Vector(((v - o0).dot(x), (v - o0).dot(y))) for v in e]
+                lo, hi = [min(v[k] for v in flat2) for k in (0, 1)], [max(v[k] for v in flat2) for k in (0, 1)]
+                fill = [Vector((lo[0] + a * .010, lo[1] + b * .010)) for a in range(1, int((hi[0] - lo[0]) / .010) + 1) for b in range(1, int((hi[1] - lo[1]) / .010) + 1)]
+                W2, _, shape, _, _, _ = delaunay_2d_cdt(flat2 + fill, [], [list(range(len(e)))], 1, 1e-6)
+                deep = sum((v - o0).dot(away) for v in e) / len(e)
+                c = [o0 + x * v[0] + y * v[1] + away * deep for v in W2]
+            q = []
             if len(c) == 4:  # split long ones, so they follow the curve
-                nu, nv = max(1, round((c[1] - c[0]).length / .016)), max(1, round((c[2] - c[1]).length / .016))
+                nu, nv = max(1, round((c[1] - c[0]).length / .009)), max(1, round((c[2] - c[1]).length / .009))
                 c = [(c[0].lerp(c[1], a / nu)).lerp(c[3].lerp(c[2], a / nu), b / nv) for b in range(nv + 1) for a in range(nu + 1)]
                 shape = [[b * (nu + 1) + a, b * (nu + 1) + a + 1, (b + 1) * (nu + 1) + a + 1, (b + 1) * (nu + 1) + a] for b in range(nv) for a in range(nu)]
             for x in c:
                 hit = T.ray_cast(x + away * .04, -away, .08)
                 if hit[0] is None or hit[1].dot(away) < .1:
                     break
-                q.append(hit[0] + hit[1] * .0018)
+                q.append(hit[0] + hit[1] * .0022)
             if len(q) == len(c):
                 k = len(P)
                 P += q
@@ -276,9 +284,10 @@ def strip(o, me, scenery):
         n = p.normal
         c = p.center
         spots = [c] + [c.lerp(me.vertices[i].co, .72) for i in p.vertices]
+        bend = max(abs((me.vertices[i].co - c).dot(n)) for i in p.vertices)  # a bent quad must not hide itself
         seen = 0
         for s in spots:
-            s = s + n * .0008
+            s = s + n * (.0008 + bend * 1.2)
             for d in DIRS:
                 if d.dot(n) > .08 and scenery.ray_cast(s, d, 12)[0] is None:
                     seen += 1

@@ -31,6 +31,15 @@ assert len(rigs) == 1 and meshes, 'expected one armature, found %d' % len(rigs)
 rig = rigs[0]
 print('import: rig scale', tuple(rig.scale), 'parent', rig.parent, 'meshes', len(meshes))
 
+# The importer joins a bone to its parent when they touch, and a joined bone ignores its own movement: undo that
+bpy.context.view_layer.objects.active = rig
+bpy.ops.object.mode_set(mode='EDIT')
+joined = [b.name for b in rig.data.edit_bones if b.use_connect]
+for b in rig.data.edit_bones:
+    b.use_connect = False
+bpy.ops.object.mode_set(mode='OBJECT')
+print('bones set free:', joined)
+
 # ---------------------------------------------------------------- real metres: move the scale out of the objects
 def motion():
     """Where every bone is in the world, at nine moments of the clip."""
@@ -224,6 +233,7 @@ if test:
             rows[o.name] = [round(g(v[i] for v in q), 4) for g in (min, max) for i in range(3)]
             e.to_mesh_clear()
         info['poses'][f] = rows
+        info.setdefault('joints', {})[f] = {b.name: [round(x, 5) for x in rig.matrix_world @ b.head] for b in rig.pose.bones}
     json.dump(info, open(os.path.join(test, name + '.json'), 'w'))
     scene.render.engine = 'CYCLES'
     scene.cycles.samples, scene.cycles.use_denoising = 24, True

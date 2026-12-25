@@ -316,7 +316,7 @@ FBX export starting... '/tmp/SK_Harrow.fbx'
 (bpy.data.armatures['Harrow_Rig'], 'POSE')
 (bpy.data.armatures['Harrow_Rig'], 'POSE')
 (bpy.data.armatures['Harrow_Rig'], 'POSE')
-export finished in 5.1640 sec.
+export finished in 3.5652 sec.
 exported /tmp/SK_Harrow.fbx
 Blender 4.5.0 (hash 8cb6b388974a built 2025-07-15 01:36:28)
 Read blend: "/home/runner/work/character-lab/character-lab/characters/mechanical/harrow/source/harrow.blend"

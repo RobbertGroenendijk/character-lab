@@ -1,8 +1,8 @@
 
 ../../../../../tmp/SK_Auroch.fbx
   fbx_version     7400
-  triangles       356454
-  vertices        184950
+  triangles       357954
+  vertices        209964
   bones           51
   root            root
   max_influences  2

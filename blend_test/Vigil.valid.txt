@@ -1,8 +1,8 @@
 
 ../../../../../tmp/SK_Vigil.fbx
   fbx_version     7400
-  triangles       213332
-  vertices        109218
+  triangles       208398
+  vertices        142142
   bones           51
   root            root
   max_influences  8
@@ -12,22 +12,22 @@
   warning: mesh "Finger_Plates": up to 7 bones per vertex; the web viewer uses the strongest 4
   warning: mesh "Fingers": up to 8 bones per vertex; the web viewer uses the strongest 4
   warning: mesh "Knuckles": up to 7 bones per vertex; the web viewer uses the strongest 4
-  ERROR: mesh "Abdomen": 24 of 1462 vertices have no weights
-  ERROR: mesh "Back": 190 of 1938 vertices have no weights
-  ERROR: mesh "Calf": 44 of 2184 vertices have no weights
-  ERROR: mesh "Cheek": 72 of 1306 vertices have no weights
-  ERROR: mesh "Collar": 132 of 1604 vertices have no weights
-  ERROR: mesh "Flank": 40 of 986 vertices have no weights
-  ERROR: mesh "Forearm": 146 of 3152 vertices have no weights
-  ERROR: mesh "Groin": 36 of 744 vertices have no weights
-  ERROR: mesh "Lat": 206 of 1424 vertices have no weights
-  ERROR: mesh "Loin": 100 of 1350 vertices have no weights
-  ERROR: mesh "Mask": 158 of 2989 vertices have no weights
-  ERROR: mesh "Rump": 40 of 1072 vertices have no weights
-  ERROR: mesh "Shield": 174 of 923 vertices have no weights
-  ERROR: mesh "Shin": 84 of 1792 vertices have no weights
-  ERROR: mesh "Shoulder": 174 of 3634 vertices have no weights
-  ERROR: mesh "Thigh": 214 of 3604 vertices have no weights
-  ERROR: mesh "Underwing": 160 of 1428 vertices have no weights
-  ERROR: mesh "Wing": 110 of 204 vertices have no weights
+  ERROR: mesh "Abdomen": 56 of 2188 vertices have no weights
+  ERROR: mesh "Back": 372 of 2620 vertices have no weights
+  ERROR: mesh "Calf": 78 of 3152 vertices have no weights
+  ERROR: mesh "Cheek": 132 of 2616 vertices have no weights
+  ERROR: mesh "Collar": 288 of 2080 vertices have no weights
+  ERROR: mesh "Flank": 96 of 1356 vertices have no weights
+  ERROR: mesh "Forearm": 340 of 3728 vertices have no weights
+  ERROR: mesh "Groin": 40 of 1113 vertices have no weights
+  ERROR: mesh "Lat": 372 of 2036 vertices have no weights
+  ERROR: mesh "Loin": 108 of 1850 vertices have no weights
+  ERROR: mesh "Mask": 288 of 3583 vertices have no weights
+  ERROR: mesh "Rump": 88 of 1442 vertices have no weights
+  ERROR: mesh "Shield": 268 of 1453 vertices have no weights
+  ERROR: mesh "Shin": 192 of 2252 vertices have no weights
+  ERROR: mesh "Shoulder": 380 of 5878 vertices have no weights
+  ERROR: mesh "Shoulder_Low": 72 of 2626 vertices have no weights
+  ERROR: mesh "Sole": 540 of 1338 vertices have no weights
+  ERROR: mesh "Thigh": 484 of 4410 vertices have no weights
   FAILED

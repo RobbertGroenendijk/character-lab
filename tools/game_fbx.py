@@ -114,7 +114,7 @@ def owner(o):
 
 def settle(me, homes, lift=.0006):
     """Move points from the smooth plate onto the light one, at the same height above it."""
-    A, B = [tree(smooth[h]) for h in homes if h in smooth], [tree(flat[h]) for h in homes]
+    A, B = [tree(density(h, 2, False, True)) if h['solid'] else tree(smooth[h]) for h in homes if h in smooth], [tree(flat[h]) for h in homes]
     if not A:
         return
     for v in me.vertices:
@@ -147,14 +147,15 @@ def recess(o, homes):
         seen, floors, i = 0, [], 0
         while i < len(F):
             n = len(F[i])
-            floors.append(F[i])
+            mid = lambda f: sum((V[k] for k in f), Vector()) / len(f)
+            floors.append((F[i], (mid(F[i + 1]) - mid(F[i])).normalized()))  # the top lies outside the plate
             i += 2 + n
         both = any(x.type == 'MIRROR' for x in c.modifiers) or (any(x.type == 'MIRROR' for x in o.modifiers) and not o['half'])
         piles.append((V, floors, both))
     return piles
 
 
-for o in plates:  # is the mirror first (a centre part) or last?
+for o in plates + inside:  # is the mirror first (a centre part) or last?
     kinds = [m.type for m in o.modifiers if m.type in ('MIRROR', 'SOLIDIFY', 'SUBSURF')]
     o['half'] = bool(kinds) and kinds[0] == 'MIRROR' and len(kinds) > 1
     o['mirror'] = 'MIRROR' in kinds
@@ -164,7 +165,7 @@ finer = set()
 limit = sum(tris(plain(o)) for o in extra)
 for e, o, b in sorted(up, key=lambda x: -x[0] * max(x[1].dimensions)):  # more loops where the shape gains most
     more = tris(b) - tris(flat[o])
-    if e > .0012 * size and total + limit + more < budget * 1.5:  # about a third of it goes again below
+    if e > .0015 * size and total + limit + more < budget * 1.5:  # about a third of it goes again below
         flat[o], total = b, total + more
         finer.add(o)
 
@@ -197,29 +198,30 @@ for o in extra:
     homes = owner(o)
     me = plain(o)
     if homes:
-        settle(me, homes, .0027 if group(o) == 'Lights' else .0009)  # lights over the dark openings
+        settle(me, homes, .0032 if group(o) == 'Lights' else .0012)  # lights over the dark openings
     loose[o] = (me, homes)
 for o in plates:
     for V, floors, both in recess(o, [o]):
-        A, T = tree(smooth[o]), tree(flat[o])
+        T = tree(flat[o])
         P, F = [], []
-        for f in floors:
+        for f, away in floors:
             c = [V[i] for i in f]
-            whole_n = sum((c[i].cross(c[(i + 1) % len(c)]) for i in range(len(c))), Vector()).normalized()
-            n, q, shape = whole_n, [], [list(range(len(c)))]
+            if len(c) > 4:  # points along long edges, so it bends with the plate
+                e = []
+                for a, b in zip(c, c[1:] + c[:1]):
+                    k = max(1, round((b - a).length / .012))
+                    e += [a.lerp(b, t / k) for t in range(k)]
+                c = e
+            q, shape = [], [list(range(len(c)))]
             if len(c) == 4:  # split long ones, so they follow the curve
                 nu, nv = max(1, round((c[1] - c[0]).length / .016)), max(1, round((c[2] - c[1]).length / .016))
                 c = [(c[0].lerp(c[1], a / nu)).lerp(c[3].lerp(c[2], a / nu), b / nv) for b in range(nv + 1) for a in range(nu + 1)]
                 shape = [[b * (nu + 1) + a, b * (nu + 1) + a + 1, (b + 1) * (nu + 1) + a + 1, (b + 1) * (nu + 1) + a] for b in range(nv) for a in range(nu)]
             for x in c:
-                a, b = T.ray_cast(x + n * .03, -n, .08), T.ray_cast(x - n * .03, n, .08)
-                pick = [h for h in (a, b) if h[0] is not None]
-                if not pick:
+                hit = T.ray_cast(x + away * .04, -away, .08)
+                if hit[0] is None or hit[1].dot(away) < .1:
                     break
-                # the outer side of the plate, on the side the cutter opens to
-                near = A.find_nearest(x)
-                pick = max(pick, key=lambda h: h[1].dot(near[1]))
-                q.append(pick[0] + pick[1] * .0014)
+                q.append(hit[0] + hit[1] * .0018)
             if len(q) == len(c):
                 k = len(P)
                 P += q
@@ -227,7 +229,7 @@ for o in plates:
                     z = [q[i] for i in g]
                     no = sum((z[i].cross(z[(i + 1) % len(z)]) for i in range(len(z))), Vector())
                     ring = [i + k for i in g]
-                    F.append(ring if no.dot(near[1]) > 0 else ring[::-1])
+                    F.append(ring if no.dot(away) > 0 else ring[::-1])
         if not F:
             continue
         if both:

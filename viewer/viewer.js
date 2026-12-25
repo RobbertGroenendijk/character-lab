@@ -159,6 +159,7 @@ async function show(row, url) {
 const each = (m, fn) => (Array.isArray(m) ? m.map(fn) : fn(m));
 
 function standard(m) {
+  for (const t of [m.map, m.normalMap]) if (t) t.anisotropy = 8; // keeps fine lines sharp at an angle
   return new THREE.MeshStandardMaterial({
     name: m.name, color: m.color, map: m.map, normalMap: m.normalMap, vertexColors: m.vertexColors,
     emissive: m.emissive, emissiveIntensity: m.emissiveIntensity, emissiveMap: m.emissiveMap,

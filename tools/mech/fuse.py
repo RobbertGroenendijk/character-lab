@@ -33,7 +33,11 @@ def field(strands, voxel):
     body, n = ndimage.label(D <= 0)
     if n > 1:
         D[(D <= 0) & (body != np.bincount(body.ravel())[1:].argmax() + 1)] = voxel
-    # where two cables only touch along an edge or in a corner, close the gap, so every edge ends up with two faces
+    return settle(D, voxel), lo
+
+
+def settle(D, voxel):
+    # where two bodies only touch along an edge or in a corner, close the gap, so every edge ends up with two faces
     for _ in range(30):
         s, fill = D <= 0, np.zeros(D.shape, bool)
         for u, v in ((0, 1), (1, 2), (0, 2)):
@@ -57,7 +61,7 @@ def field(strands, voxel):
         if not fill.any():
             break
         D[fill] = -.15 * voxel
-    return D, lo
+    return D
 
 
 def surface(D):

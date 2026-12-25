@@ -66,12 +66,15 @@ Each is built by its own script and needs only Python with numpy and scipy:
 ```bash
 python3 characters/mechanical/harrow/build/build.py
 python3 characters/mechanical/auroch/build/build.py
+python3 characters/mechanical/vigil/build/build.py      # also needs Pillow; bakes textures, takes about two minutes
 ```
 
 The normal build is light enough for games (Harrow: under 100,000 triangles). Add `--high` for the same model at full
 detail, written next to it as `SK_<Name>_High.fbx` and kept out of Git.
 
 - `tools/mech/kit.py` has the building blocks: cable bundles, small parts, hoses, curved shells, flat sheets, fins
+- `tools/sculpt.py` sculpts a character from solid volumes and bakes colour, normal and emissive textures (used by Vigil).
+  Textures are inside the FBX and also in `export/textures`. The normal map is OpenGL style: in Unreal, tick Flip Green Channel on it
 - `tools/mech/fuse.py` melts a character's cables into one solid mesh (used by Auroch)
 - `tools/mech/motion.py` bakes a looping animation and keeps the feet planted
 - `tools/fbx_writer.py` writes the FBX (centimetres, Y up, +Z forward)

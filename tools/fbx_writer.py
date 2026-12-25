@@ -7,11 +7,12 @@ Units are centimetres, Y up, +Z forward.
 
 bones      list of dicts: name, parent (index or -1), t (3), pre (3x3 rest rotation relative to the parent)
 meshes     list of Mesh
-materials  dict name -> dict(color, shininess, specular, emissive)
+materials  dict name -> dict(color, shininess, specular, emissive, textures)
+           textures is optional: {'DiffuseColor' | 'NormalMap' | 'EmissiveColor': path of a png or jpg}; the files are embedded
 clips      list of dicts: name, fps, rot {bone index: (frames, 3) euler degrees}, pos {bone index: (frames, 3)}
            The rotation is relative to the rest pose, which is stored as pre-rotation: at rest every bone reads 0, 0, 0.
 """
-import struct, zlib
+import os, struct, zlib
 import numpy as np
 
 TICKS = 46186158000  # FBX time units per second
@@ -145,7 +146,7 @@ def write(path, bones, meshes, materials, clips):
     flat = lambda m: np.asarray(m, 'f8').T.ravel()
 
     # --- materials
-    mat_ids = {}
+    mat_ids, images = {}, {}
     for name, m in materials.items():
         i, node = obj('Material', name, 'Material', '')
         node.add('Version', 102); node.add('ShadingModel', 'Phong'); node.add('MultiLayer', 0)
@@ -160,6 +161,25 @@ def write(path, bones, meshes, materials, clips):
                  ('Shininess', 'Number', '', 'A', float(m['shininess'])),
                  ('ShininessExponent', 'Number', '', 'A', float(m['shininess'])))
         mat_ids[name] = i
+        for prop, file in m.get('textures', {}).items():
+            if file not in images:
+                short = os.path.basename(file)
+                stem = os.path.splitext(short)[0]
+                vi, video = obj('Video', stem, 'Video', 'Clip')
+                video.add('Type', 'Clip')
+                video.p70(('Path', 'KString', 'XRefUrl', '', 'textures/' + short))
+                video.add('UseMipMap', 0); video.add('Filename', 'textures/' + short); video.add('RelativeFilename', 'textures/' + short)
+                with open(file, 'rb') as f:
+                    video.add('Content', f.read())
+                ti, tex = obj('Texture', stem, 'Texture', '')
+                tex.add('Type', 'TextureVideoClip'); tex.add('Version', 202); tex.add('TextureName', label(stem, 'Texture'))
+                tex.p70(('UVSet', 'KString', '', '', 'UVMap'), ('UseMaterial', 'bool', '', '', 1))
+                tex.add('Media', label(stem, 'Video')); tex.add('FileName', 'textures/' + short); tex.add('RelativeFilename', 'textures/' + short)
+                tex.add('ModelUVTranslation', 0.0, 0.0); tex.add('ModelUVScaling', 1.0, 1.0)
+                tex.add('Texture_Alpha_Source', 'None'); tex.add('Cropping', 0, 0, 0, 0)
+                link(vi, ti)
+                images[file] = ti
+            link(images[file], i, prop)
 
     # --- meshes
     pose = [(bone_ids[i], flat(w)) for i, w in enumerate(world)]
@@ -187,7 +207,7 @@ def write(path, bones, meshes, materials, clips):
             return e
         layer('LayerElementNormal', 101, 'ByPolygonVertex', 'Direct').add('Normals', np.round(np.asarray(mesh.normals, 'f8'), 4).ravel())
         uv = layer('LayerElementUV', 101, 'ByPolygonVertex', 'IndexToDirect', 'UVMap')
-        uv.add('UV', np.round(np.asarray(mesh.uvs, 'f8'), 4).ravel())
+        uv.add('UV', np.round(np.asarray(mesh.uvs, 'f8'), 6).ravel())
         uv.add('UVIndex', np.arange(len(idx), dtype='i4'))
         layer('LayerElementMaterial', 101, 'ByPolygon', 'IndexToDirect').add(
             'Materials', np.array([used.index(m) for m in mesh.mats], 'i4'))

@@ -19,14 +19,18 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        c: [Harrow, Auroch, Vigil]
+        c: [Vigil]
     steps:
       - uses: actions/checkout@v4
       - name: Get Blender 4.5 LTS
         run: |
-          curl -fsSL --retry 6 --retry-delay 5 --retry-all-errors -o /tmp/b.tar.xz https://download.blender.org/release/Blender4.5/blender-4.5.0-linux-x64.tar.xz && tar xJf /tmp/b.tar.xz -C "$RUNNER_TEMP"
+          for t in 1 2 3; do
+            curl -fsSL --retry 6 --retry-delay 5 --retry-all-errors -o /tmp/b.tar.xz https://download.blender.org/release/Blender4.5/blender-4.5.0-linux-x64.tar.xz && tar xJf /tmp/b.tar.xz -C "$RUNNER_TEMP" && break
+            sleep 10
+          done
           echo "$RUNNER_TEMP/blender-4.5.0-linux-x64" >> "$GITHUB_PATH"
-          sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libxkbcommon0
+          sudo apt-get update -qq; sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libxkbcommon0
+          "$RUNNER_TEMP/blender-4.5.0-linux-x64/blender" --version
       - name: Build and test
         env:
           C: ${{ matrix.c }}

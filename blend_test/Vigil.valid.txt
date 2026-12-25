@@ -1,4 +1,33 @@
 
 ../../../../../tmp/SK_Vigil.fbx
-  ERROR: [Errno 2] No such file or directory: '/tmp/SK_Vigil.fbx'
+  fbx_version     7400
+  triangles       213332
+  vertices        109218
+  bones           51
+  root            root
+  max_influences  8
+  unit_cm         100.0
+  up              Y
+  clips           Armature|Idle
+  warning: mesh "Finger_Plates": up to 7 bones per vertex; the web viewer uses the strongest 4
+  warning: mesh "Fingers": up to 8 bones per vertex; the web viewer uses the strongest 4
+  warning: mesh "Knuckles": up to 7 bones per vertex; the web viewer uses the strongest 4
+  ERROR: mesh "Abdomen": 24 of 1462 vertices have no weights
+  ERROR: mesh "Back": 190 of 1938 vertices have no weights
+  ERROR: mesh "Calf": 44 of 2184 vertices have no weights
+  ERROR: mesh "Cheek": 72 of 1306 vertices have no weights
+  ERROR: mesh "Collar": 132 of 1604 vertices have no weights
+  ERROR: mesh "Flank": 40 of 986 vertices have no weights
+  ERROR: mesh "Forearm": 146 of 3152 vertices have no weights
+  ERROR: mesh "Groin": 36 of 744 vertices have no weights
+  ERROR: mesh "Lat": 206 of 1424 vertices have no weights
+  ERROR: mesh "Loin": 100 of 1350 vertices have no weights
+  ERROR: mesh "Mask": 158 of 2989 vertices have no weights
+  ERROR: mesh "Rump": 40 of 1072 vertices have no weights
+  ERROR: mesh "Shield": 174 of 923 vertices have no weights
+  ERROR: mesh "Shin": 84 of 1792 vertices have no weights
+  ERROR: mesh "Shoulder": 174 of 3634 vertices have no weights
+  ERROR: mesh "Thigh": 214 of 3604 vertices have no weights
+  ERROR: mesh "Underwing": 160 of 1428 vertices have no weights
+  ERROR: mesh "Wing": 110 of 204 vertices have no weights
   FAILED

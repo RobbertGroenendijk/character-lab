@@ -8,7 +8,7 @@ Every part is a low quad mesh with live modifiers:
     centre    Mirror comes first, so the two halves are one surface
     details   panel lines, bolts and prints as small meshes of their own, following the plate they sit on
 """
-import bpy, bmesh, json, math, os, sys
+import bpy, bmesh, json, math, os, sys, time
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 from mathutils.kdtree import KDTree
@@ -225,7 +225,7 @@ def detail_object(key, pile, group, near, W, both):
 
 made, report = {}, []
 for p in sorted(parts, key=lambda p: p['group'] != 'Cutters'):
-    V = [Z(v) for v in p['V']]
+    V, clock = [Z(v) for v in p['V']], time.time()
     if p['group'] == 'Cutters':
         o = mesh_object(p['name'], V, p['F'], 'Cutters', [material('Armour' if p['name'] == 'Arm_Hole' else 'Rubber')])
         made[p['name']] = o
@@ -337,6 +337,10 @@ for p in sorted(parts, key=lambda p: p['group'] != 'Cutters'):
     if p['thick'] and (p['marks'] or p['cutters']):
         mod(o, 'WEIGHTED_NORMAL', 'Weighted Normal', keep_sharp=True)
     follow(o)
+    # finished parts sit out while the rest is built, or Blender works through all of them again and again
+    for q in [o, *[x for x in bpy.data.objects if x.type == 'MESH' and x.name.startswith(p['name'] + '_')]]:
+        q.hide_viewport = True
+    print('built %s in %.1f s' % (p['name'], time.time() - clock), flush=True)
     if p['note'] == 'cables':
         mod(o, 'REMESH', 'Fuse cables (switch on to melt together)', mode='VOXEL', voxel_size=.008, use_smooth_shade=True, show_viewport=False, show_render=False)
 
@@ -361,16 +365,27 @@ if c:
 for key, tag in (('Armour', 'COLOR_01'), ('Inside', 'COLOR_08'), ('Details', 'COLOR_05'), ('Lights', 'COLOR_02'), ('Cutters', 'COLOR_06'), ('Rig', 'COLOR_04')):
     if '%s %s' % (name, key) in bpy.data.collections:
         bpy.data.collections['%s %s' % (name, key)].color_tag = tag
+print('all parts built', flush=True)
+for o in scene.objects:
+    o.hide_viewport = False
 # clean UVs on the armour: flat patches unfold in one piece
 for o in [o for o in scene.objects if o.type == 'MESH' and not o.hide_render]:
     bpy.ops.object.select_all(action='DESELECT')
     o.select_set(True)
     bpy.context.view_layer.objects.active = o
     o.data.uv_layers.new(name='UVMap')
+    stack = [m for m in o.modifiers if m.show_viewport]
+    for m in stack:
+        m.show_viewport = False
     bpy.ops.object.mode_set(mode='EDIT')
     bpy.ops.mesh.select_all(action='SELECT')
     bpy.ops.uv.smart_project(angle_limit=math.radians(75), island_margin=.01)
     bpy.ops.object.mode_set(mode='OBJECT')
+    for m in stack:
+        m.show_viewport = True
+    o.hide_viewport = True
+for o in scene.objects:
+    o.hide_viewport = False
 bpy.ops.object.select_all(action='DESELECT')
 rig.data.pose_position = 'POSE'
 for screen in bpy.data.screens:

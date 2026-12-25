@@ -7,11 +7,19 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: blend
+  cancel-in-progress: true
+
 jobs:
   blend:
     if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        c: [Harrow, Auroch, Vigil]
     steps:
       - uses: actions/checkout@v4
       - name: Get Blender 4.5 LTS
@@ -20,17 +28,33 @@ jobs:
           echo "$RUNNER_TEMP/blender-4.5.0-linux-x64" >> "$GITHUB_PATH"
           sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libxkbcommon0
       - name: Build and test
+        env:
+          C: ${{ matrix.c }}
         run: |
-          for c in Harrow Auroch Vigil; do
-            f=characters/mechanical/${c,,}/source/${c,,}.blend
-            blender -b $f --python-exit-code 1 -P tools/model_blend.py -- blend_test/$c.json --test blend_test/out > blend_test/$c.log 2>&1 || echo "$c FAILED" >> blend_test/failed.txt
-            blender -b $f --python-exit-code 1 -P tools/export_from_blender.py -- /tmp/SK_$c.fbx > blend_test/$c.export.log 2>&1 || echo "$c export FAILED" >> blend_test/failed.txt
-            python3 tools/validate_fbx.py /tmp/SK_$c.fbx > blend_test/$c.valid.txt 2>&1 || true
-          done
-      - name: Send back
+          f=characters/mechanical/${C,,}/source/${C,,}.blend
+          timeout 1100 blender -b $f --python-exit-code 1 -P tools/model_blend.py -- blend_test/$C.json --test blend_test/out > blend_test/$C.log 2>&1 || echo "FAILED" >> blend_test/$C.log
+          timeout 200 blender -b $f --python-exit-code 1 -P tools/export_from_blender.py -- /tmp/SK_$C.fbx > blend_test/$C.export.log 2>&1 || echo "FAILED" >> blend_test/$C.export.log
+          python3 tools/validate_fbx.py /tmp/SK_$C.fbx > blend_test/$C.valid.txt 2>&1 || true
+          mkdir -p up/blend_test/out up/characters/mechanical/${C,,}/source
+          cp blend_test/$C.*log blend_test/$C.valid.txt up/blend_test/; cp blend_test/out/$C* up/blend_test/out/ || true; cp $f up/characters/mechanical/${C,,}/source/
+      - uses: actions/upload-artifact@v4
         if: always()
-        run: |
+        with:
+          name: ${{ matrix.c }}
+          path: up
+
+  back:
+    needs: blend
+    if: always() && github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: down
+      - run: |
+          for d in down/*; do cp -r "$d"/* .; done; rm -rf down
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A blend_test characters && git add -f blend_test/*.log
+          git add -A characters blend_test && git add -f blend_test/*.log
           git commit -m "Blender files and test output" && git push

@@ -45,6 +45,17 @@ def plate(name, cell=.022, half=False, trim=False, thick=None):
         r = np.where(ok, r, NearestNDInterpolator(G.reshape(-1, 2)[ok], r[ok])(G.reshape(-1, 2)))
     Q = (O + k.n * r[:, None]).reshape(*G.shape[:2], 3)
     ops = parts['ops']
+    if trim:  # lead the edge around the arm instead of cutting it off afterwards
+        hole = lambda P: d.armhole(P) - .005
+        V = Q.reshape(-1, 3)
+        for _ in range(12):
+            V = V - c.slope(hole, V) * np.minimum(hole(V.astype(np.float32)), 0)[:, None]
+            V = c.stick(top, V, 1)
+        Q = V.reshape(Q.shape)
+        m, n = Q.shape[:2]
+        for _ in range(10):  # and spread the loops behind it evenly
+            Q[1:-1, 1:-1] = (Q[:-2, 1:-1] + Q[2:, 1:-1] + Q[1:-1, :-2] + Q[1:-1, 2:]) / 4
+        Q = c.stick(top, Q.reshape(-1, 3)).reshape(m, n, 3)
     Q, cr = c.crease(Q, False, top, ops)
     if half:
         near = np.abs(G[..., 0]) < 1e-5
@@ -57,7 +68,7 @@ def plate(name, cell=.022, half=False, trim=False, thick=None):
         if turn > 18 and not (half and a[0] < 1e-5):
             rim.append((int(np.linalg.norm(flat - a, axis=1).argmin()), .9 if turn > 45 else .6))
     bone = p.bone if isinstance(p.bone, str) else max(p.bone, key=lambda b: -np.linalg.norm((np.array(b[1]) + np.array(b[2]))[1] / 2 - Q[..., 1].mean()))[0]
-    c.grid(name[6:], Q, False, None, skin(bone), mirror=p.mirror or half, half=half, thick=thick or min(parts['thick'], .018), bevel=.0022, creases=cr, corners=rim, marks=marks(name), cutters=['Arm_Hole'] if trim else [], facing=k.n)
+    c.grid(name[6:], Q, False, None, skin(bone), mirror=p.mirror or half, half=half, thick=thick or min(parts['thick'], .018), bevel=.0022, creases=cr, corners=rim, marks=marks(name), facing=k.n)
     print('%-14s %2d x %-2d quads, worst corner %.2f, %d creased edges' % (name[6:], G.shape[0] - 1, G.shape[1] - 1, worst, len(cr)))
 
 
@@ -168,7 +179,6 @@ c.OUT[-1]['corners'] = [(11, .8), (len(c.OUT[-1]['V']) - 1, .8)]
 for n, k in (('Wing', dict(cell=.024, trim=True)), ('Underwing', dict(cell=.020, trim=True)), ('Sternum', dict(cell=.017)), ('Shield', dict(cell=.018, half=True)), ('Abdomen', dict(cell=.019)), ('Flank', dict(cell=.019)),
              ('Lat', dict(cell=.020, trim=True)), ('Back', dict(cell=.026, trim=True)), ('Loin', dict(cell=.020)), ('Groin', dict(cell=.017, half=True)), ('Rump', dict(cell=.019))):
     plate('Armor_' + n, **k)
-c.add('Arm_Hole', *c.pipe([(.302, 1.92, -.01), (.306, 1.78, -.012), (.312, 1.64, -.016), (.320, 1.42, -.022)], .095, 16), [], group='Cutters', smooth=0)
 # the frame around the light: an outer and an inner loop with the same number of points
 outer = np.array([(0, 1.704), (.018, 1.704), (.028, 1.690), (.0275, 1.660), (.0272, 1.630), (.027, 1.600), (.016, 1.574), (0, 1.574)])
 inner = np.array([(0, 1.692), (.0095, 1.692), (.0125, 1.684), (.0105, 1.660), (.0105, 1.630), (.0120, 1.604), (.0095, 1.590), (0, 1.590)])
@@ -273,6 +283,7 @@ G, closed = c.sleeve(f, (.200, .270, -.022), (.210, .095, -.018), 4, 16, t=(-.1,
 surface('Ankle_Cuff', 'Armor_Cuff', G, closed, f, thick=.008)
 FO, FB = np.asarray(d.FO, float), np.asarray(d.FB, float)
 G, closed = c.sleeve(d.boot_form, FO + FB[1] * .045 - FB[2] * .11, FO + FB[1] * .045 + FB[2] * .265, 11, 16, front=(0, 1, 0), t=(.04, .975), whole=True)
+G[..., 1] = np.maximum(G[..., 1], .030 + np.interp((G - FO) @ FB[2], [.16, .28], [0, .022]))
 surface('Boot', 'Armor_Boot', G, closed, d.boot_form, d.boot_form.ops, caps=(0, 1), thick=0, bevel=0)
 smooth_sole = lambda P: d.smax(d.smax((np.abs(((P - d.FO) @ d.FB.T)[:, 0]) - np.interp(((P - d.FO) @ d.FB.T)[:, 2], [-.115, -.08, 0, .06, .14, .20, .25, .275], np.array([.030, .058, .061, .060, .072, .068, .046, .012]) * 1.14)) * .8,
                                       np.abs(((P - d.FO) @ d.FB.T)[:, 1] - .0155 - np.interp(((P - d.FO) @ d.FB.T)[:, 2], [.16, .28], [0, .022])) - .0145, .003), np.maximum(-.115 - ((P - d.FO) @ d.FB.T)[:, 2], ((P - d.FO) @ d.FB.T)[:, 2] - .272), .010).astype(np.float32)

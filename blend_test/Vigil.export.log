@@ -1,25 +1,76 @@
-Blender 4.5.0 (hash 8cb6b388974a built 2025-07-15 01:36:28)
-Read blend: "/home/runner/work/character-lab/character-lab/characters/mechanical/vigil/source/vigil.blend"
-Traceback (most recent call last):
-  File "/home/runner/work/character-lab/character-lab/tools/game_fbx.py", line 237, in <module>
-    z = [q[i] for i in g]
-        ^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/character-lab/character-lab/tools/game_fbx.py", line 237, in <listcomp>
-    z = [q[i] for i in g]
-         ~^^^
-IndexError: list index out of range
 lightest: 40800 triangles
 points pressed back under the armour: 593
+with details: 52053, without hidden faces: 38879
+game mesh: 38879 triangles, 19485 faces, 100% quads, 61 meshes
+per kind: {'Armor_': 20921, 'Body_': 17958}
 
-Error: script failed, file: 'tools/game_fbx.py', exiting.
+FBX export starting... '/home/runner/work/character-lab/character-lab/up/characters/mechanical/vigil/export/SK_Vigil_Quads.fbx'
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+(bpy.data.armatures['Vigil_Rig'], 'POSE')
+export finished in 0.7246 sec.
+exported /home/runner/work/character-lab/character-lab/up/characters/mechanical/vigil/export/SK_Vigil_Quads.fbx
+Blender 4.5.0 (hash 8cb6b388974a built 2025-07-15 01:36:28)
+Read blend: "/home/runner/work/character-lab/character-lab/characters/mechanical/vigil/source/vigil.blend"
 
 Blender quit
-FAILED
-Traceback (most recent call last):
-  File "/home/runner/work/character-lab/character-lab/tools/slim_fbx.py", line 134, in <module>
-    slim(f)
-    ~~~~^^^
-  File "/home/runner/work/character-lab/character-lab/tools/slim_fbx.py", line 74, in slim
-    b = open(path, 'rb').read()
-        ~~~~^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: 'up/characters/mechanical/vigil/export/SK_Vigil_Quads.fbx'
+Error: Not freed memory blocks: 4412, total unfreed memory 0.544853 MB
+up/characters/mechanical/vigil/export/SK_Vigil_Quads.fbx: 2.2 MB, was 5.0 MB (2967 empty links removed)

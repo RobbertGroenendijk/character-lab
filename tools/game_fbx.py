@@ -42,13 +42,13 @@ def tree(me):
     return BVHTree.FromPolygons([v.co.copy() for v in me.vertices], [list(p.vertices) for p in me.polygons])
 
 
-def density(o, level, bevel):
+def density(o, level, bevel, skin=False):
     """The part at a Subdivision level. At 0 the points sit on the smooth surface, so nothing grows or shrinks."""
     sub = next((m for m in o.modifiers if m.type == 'SUBSURF'), None)
     stack = [m for m in o.modifiers if m.type in ('SOLIDIFY', 'BEVEL', 'VERTEX_WEIGHT_EDIT')]
     old = None
-    for m in o.modifiers:
-        m.show_viewport = m.type in ('MIRROR', 'SUBSURF', 'SOLIDIFY') or (m.type == 'BEVEL' and bevel)
+    for m in o.modifiers:  # skin: only the outer surface, without thickness
+        m.show_viewport = m.type in ('MIRROR', 'SUBSURF') or (m.type == 'SOLIDIFY' and not skin) or (m.type == 'BEVEL' and bevel)
         if m.type == 'BEVEL':
             m.segments = 1
     if sub:
@@ -158,18 +158,46 @@ for o in plates:  # is the mirror first (a centre part) or last?
     kinds = [m.type for m in o.modifiers if m.type in ('MIRROR', 'SOLIDIFY', 'SUBSURF')]
     o['half'] = bool(kinds) and kinds[0] == 'MIRROR' and len(kinds) > 1
     o['mirror'] = 'MIRROR' in kinds
+    o['solid'] = 'SOLIDIFY' in kinds
 B = bpy.data.materials.get('Recess')
+finer = set()
 limit = sum(tris(plain(o)) for o in extra)
 for e, o, b in sorted(up, key=lambda x: -x[0] * max(x[1].dimensions)):  # more loops where the shape gains most
     more = tris(b) - tris(flat[o])
-    if e > .0017 * size and total + limit + more < budget * 1.5:  # about a third of it goes again below
+    if e > .0012 * size and total + limit + more < budget * 1.5:  # about a third of it goes again below
         flat[o], total = b, total + more
+        finer.add(o)
+
+
+def tuck(me, over, gap=.0045):
+    """A light plate is a little flatter than a smooth one: press whatever lies under it back below its surface."""
+    moved = 0
+    for _ in range(2):
+        for v in me.vertices:
+            for t in over:
+                co, no, _, d = t.find_nearest(v.co, .03)
+                if co is None:
+                    continue
+                w = v.co - co
+                h = w.dot(no)
+                if -gap < h < .016 and (w - no * h).length < .0035:  # right behind or just through it, not beside its rim
+                    v.co -= no * (h + gap)
+                    moved += 1
+        me.update()
+    return moved
+
+
+skins = {o: tree(density(o, 1 if o in finer else 0, False, True)) for o in plates if o['solid'] and '_Under' not in o.name}
+n = 0
+for o in inside + [o for o in plates if '_Under' in o.name]:
+    n += tuck(flat[o], list(skins.values()))
+print('points pressed back under the armour:', n)
 loose = {}
 for o in extra:
     homes = owner(o)
     me = plain(o)
     if homes:
-        settle(me, homes, .0019 if group(o) == 'Lights' else .0006)  # lights over the dark openings
+        settle(me, homes, .0027 if group(o) == 'Lights' else .0009)  # lights over the dark openings
     loose[o] = (me, homes)
 for o in plates:
     for V, floors, both in recess(o, [o]):
@@ -177,8 +205,12 @@ for o in plates:
         P, F = [], []
         for f in floors:
             c = [V[i] for i in f]
-            n = sum((c[i].cross(c[(i + 1) % len(c)]) for i in range(len(c))), Vector()).normalized()
-            q = []
+            whole_n = sum((c[i].cross(c[(i + 1) % len(c)]) for i in range(len(c))), Vector()).normalized()
+            n, q, shape = whole_n, [], [list(range(len(c)))]
+            if len(c) == 4:  # split long ones, so they follow the curve
+                nu, nv = max(1, round((c[1] - c[0]).length / .016)), max(1, round((c[2] - c[1]).length / .016))
+                c = [(c[0].lerp(c[1], a / nu)).lerp(c[3].lerp(c[2], a / nu), b / nv) for b in range(nv + 1) for a in range(nu + 1)]
+                shape = [[b * (nu + 1) + a, b * (nu + 1) + a + 1, (b + 1) * (nu + 1) + a + 1, (b + 1) * (nu + 1) + a] for b in range(nv) for a in range(nu)]
             for x in c:
                 a, b = T.ray_cast(x + n * .03, -n, .08), T.ray_cast(x - n * .03, n, .08)
                 pick = [h for h in (a, b) if h[0] is not None]
@@ -187,13 +219,15 @@ for o in plates:
                 # the outer side of the plate, on the side the cutter opens to
                 near = A.find_nearest(x)
                 pick = max(pick, key=lambda h: h[1].dot(near[1]))
-                q.append(pick[0] + pick[1] * .0011)
+                q.append(pick[0] + pick[1] * .0014)
             if len(q) == len(c):
                 k = len(P)
                 P += q
-                no = sum((q[i].cross(q[(i + 1) % len(q)]) for i in range(len(q))), Vector())
-                ring = list(range(k, k + len(q)))
-                F.append(ring if no.dot(near[1]) > 0 else ring[::-1])
+                for g in shape:
+                    z = [q[i] for i in g]
+                    no = sum((z[i].cross(z[(i + 1) % len(z)]) for i in range(len(z))), Vector())
+                    ring = [i + k for i in g]
+                    F.append(ring if no.dot(near[1]) > 0 else ring[::-1])
         if not F:
             continue
         if both:

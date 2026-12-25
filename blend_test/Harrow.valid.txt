@@ -1,0 +1,4 @@
+
+../../../../../tmp/SK_Harrow.fbx
+  ERROR: [Errno 2] No such file or directory: '/tmp/SK_Harrow.fbx'
+  FAILED

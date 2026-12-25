@@ -1,0 +1,4 @@
+
+../../../../../tmp/SK_Auroch.fbx
+  ERROR: [Errno 2] No such file or directory: '/tmp/SK_Auroch.fbx'
+  FAILED

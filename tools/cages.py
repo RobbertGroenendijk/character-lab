@@ -332,7 +332,10 @@ def grid(name, P, closed, f, weights, caps=(), snap=None, **k):
     V, F = P.reshape(-1, 3), quads(*P.shape[:2], closed)
     if k.get('half'):  # the middle is exactly in the middle
         V = V.copy()
-        V[np.abs(V[:, 0]) < .004, 0] = 0
+        n = P.shape[1]
+        for j in (0, n - 1):
+            if np.median(np.abs(V[j::n, 0])) < .004:
+                V[j::n, 0] = 0
     F = outwards(V, F, f)
     n = P.shape[1]
     for c in caps:

@@ -56,7 +56,8 @@ def plate(name, cell=.022, half=False, trim=False, thick=None):
         turn = np.degrees(np.arccos(np.clip(-(e @ f), -1, 1)))
         if turn > 18 and not (half and a[0] < 1e-5):
             rim.append((int(np.linalg.norm(flat - a, axis=1).argmin()), .9 if turn > 45 else .6))
-    c.grid(name[6:], Q, False, None, skin(p.bone), mirror=p.mirror or half, half=half, thick=thick or min(parts['thick'], .018), bevel=.0022, creases=cr, corners=rim, marks=marks(name), cutters=['Arm_Hole'] if trim else [], facing=k.n)
+    bone = p.bone if isinstance(p.bone, str) else max(p.bone, key=lambda b: -np.linalg.norm((np.array(b[1]) + np.array(b[2]))[1] / 2 - Q[..., 1].mean()))[0]
+    c.grid(name[6:], Q, False, None, skin(bone), mirror=p.mirror or half, half=half, thick=thick or min(parts['thick'], .018), bevel=.0022, creases=cr, corners=rim, marks=marks(name), cutters=['Arm_Hole'] if trim else [], facing=k.n)
     print('%-14s %2d x %-2d quads, worst corner %.2f, %d creased edges' % (name[6:], G.shape[0] - 1, G.shape[1] - 1, worst, len(cr)))
 
 
@@ -121,7 +122,7 @@ q = np.array(d.hs(*side), float)
 ax = np.array(d.HS, float)
 g2, worst = c.patch(q, .019)
 O = g2.reshape(-1, 2) @ ax[:2]
-r, _ = c.shoot(d.mask, O, ax[2][None], .25, 300)
+r, _ = c.shoot(lambda P: d.skull(P) - .010, O, ax[2][None], .25, 300)
 r = np.where(np.isfinite(r), r, np.nanmedian(r))
 Q = (O + ax[2] * r[:, None]).reshape(*g2.shape[:2], 3)
 c.grid('Cheek', Q, False, None, skin('head'), facing=ax[2], mirror=True, thick=.010, bevel=.0022, marks=[m for m in marks('Armor_Helmet') if m['twin'] and abs(m['n'][0]) > .5][1:], corners=[(int(np.linalg.norm(g2.reshape(-1, 2) - a, axis=1).argmin()), .6) for a in q[[0, 5]]])
@@ -190,6 +191,7 @@ solid('Spine', d.SPINE, *spine, mirror=False, bevel=.0025)
 # the dark body underneath, cables along the waist and blocks of machinery
 torso = lambda P: smin(d.trunk(P) + .008, d.ball(np.c_[np.abs(P[:, 0]), P[:, 1:]].astype(np.float32), (.075, 1.09, -.02), (.090, .095, .105)), .04)
 G, _ = c.sleeve(torso, (0, .99, 0), (0, 1.85, -.008), 22, 10, t=(.02, .99), arc=(0, 180), whole=True)
+G = np.vstack([G, [G[-1] * (.45, 1, .45) + (0, .006, 0)]])
 surface('Torso', 'Body_Torso', G, False, torso, half=True, thick=0, bevel=0, group='Inside', mat='Machine', smooth=1, marked=False)
 cables = []
 for a, b, r in d.TORSO_RODS:
@@ -277,9 +279,9 @@ smooth_sole = lambda P: d.smax(d.smax((np.abs(((P - d.FO) @ d.FB.T)[:, 0]) - np.
 zz = np.array([-.108, -.085, -.05, 0, .05, .10, .15, .195, .235, .262])
 hw = np.interp(zz, [-.115, -.08, 0, .06, .14, .20, .25, .275], np.array([.030, .058, .061, .060, .072, .068, .046, .012]) * 1.14)
 up = np.interp(zz, [.16, .28], [0, .022])
-Q = np.array([[FO + FB[0] * (w * x) + FB[1] * (.030 + u) + FB[2] * z for x in (-1, -.5, 0, .5, 1)] for z, w, u in zip(zz, hw, up)])
-c.grid('Sole', Q, False, None, skin(d.FOOT), facing=FB[1], mirror=True, thick=.028, bevel=.004, group='Inside', mat='Rubber', cutters=['Tread'], corners=[(i, .3) for i in (0, 4, 45, 49)])
-c.add('Tread', *c.join(*[c.block(FO + FB[1] * (.001 + float(np.interp(z, [.16, .28], [0, .022]))) + FB[2] * z, (.10, .006, .004), FB) for z in np.arange(-.085, .245, .034)]), [], group='Cutters', smooth=0)
+Q = np.array([[FO + FB[0] * (w * x) + FB[1] * (.034 + u) + FB[2] * z for x in (-1, -.5, 0, .5, 1)] for z, w, u in zip(zz, hw, up)])
+c.grid('Sole', Q, False, None, skin(d.FOOT), facing=FB[1], mirror=True, thick=.025, bevel=.004, group='Inside', mat='Rubber', corners=[(i, .3) for i in (0, 4, 45, 49)])
+solid('Tread', d.FOOT, *[c.block(FO + FB[1] * (.0045 + float(np.interp(z, [.16, .28], [0, .022]))) + FB[2] * z, (float(np.interp(z, zz, hw)) * .94, .0045, .0115), FB) for z in np.arange(-.085, .245, .034)], group='Inside', mat='Rubber', bevel=.002)
 
 # ---------------------------------------------------------------- arms
 def pauldron(name, f, axis, n, ops, centre=(.316, 1.704, -.008), **k):

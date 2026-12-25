@@ -6,7 +6,7 @@ Exports the armature and the meshes skinned to it, with all actions. All modifie
 in the .blend. Faces stay as they are, quads included. Add --level 1 (or 0) for a lighter mesh: it caps Subdivision.
 Same FBX settings as characters/clay/build/build_character.py.
 """
-import bpy, os, sys
+import bpy, math, os, sys
 
 if '--' not in sys.argv:
     sys.exit('Give the output path after --')
@@ -29,7 +29,7 @@ for o in skinned:
     for m in o.modifiers:
         if m.type == 'SUBSURF':
             m.levels = m.render_levels if level is None else min(level, m.render_levels)
-        if m.type == 'ARMATURE':
+        if m.type in ('ARMATURE', 'EDGE_SPLIT'):  # keep the surface welded; sharp edges are marked below
             m.show_viewport = False
 dep = bpy.context.evaluated_depsgraph_get()
 dep.update()
@@ -38,6 +38,8 @@ for o, me in flat.items():  # one plain mesh each, so the animation exports quic
     for m in list(o.modifiers):
         if m.type != 'ARMATURE':
             o.modifiers.remove(m)
+    if any(m.type == 'NODES' for m in o.modifiers) is False and len(me.polygons) and me.polygons[0].use_smooth:
+        me.set_sharp_from_angle(angle=math.radians(35))
     o.data = me
 
 for o in bpy.context.scene.objects:

@@ -117,17 +117,51 @@ def follow(o):
 
 def sharp(o):
     """Smooth shading that stays crisp on every edge over 35 degrees, the cut-outs included."""
-    bpy.ops.object.select_all(action='DESELECT')
-    o.select_set(True)
-    bpy.context.view_layer.objects.active = o
-    n = len(o.modifiers)
-    try:
-        bpy.ops.object.shade_auto_smooth(angle=math.radians(35))
-    except Exception as e:
-        print('auto smooth:', e)
-    if len(o.modifiers) == n:
+    g = bpy.data.node_groups.get('Smooth by Angle')
+    if g is None:  # the one behind Object > Shade Auto Smooth
+        import glob
+        for f in glob.glob(os.path.join(bpy.utils.system_resource('DATAFILES'), 'assets', '**', '*smooth_by_angle*.blend'), recursive=True):
+            with bpy.data.libraries.load(f) as (src, dst):
+                dst.node_groups = [n for n in src.node_groups if n == 'Smooth by Angle']
+            g = bpy.data.node_groups.get('Smooth by Angle')
+    if g is None:
         m = mod(o, 'EDGE_SPLIT', 'Sharp edges', split_angle=math.radians(35), use_edge_sharp=False)
-        o.modifiers.move(len(o.modifiers) - 1, len(o.modifiers) - 2)
+    else:
+        m = mod(o, 'NODES', 'Smooth by Angle', node_group=g)
+        for x in g.interface.items_tree:
+            if x.item_type == 'SOCKET' and x.in_out == 'INPUT' and x.name == 'Angle':
+                m[x.identifier] = math.radians(35)
+
+
+def cut(o, label, cutter, deep, transfer):
+    """A Boolean that is checked: nothing may stick out and most of the plate must still be there. Tries the solver's options in turn."""
+    e = baked(o)
+    m = e.to_mesh()
+    area = sum(p.area for p in m.polygons)
+    tree = BVHTree.FromPolygons([v.co.copy() for v in m.vertices], [list(p.vertices) for p in m.polygons])
+    e.to_mesh_clear()
+    b = mod(o, 'BOOLEAN', label, object=cutter, operation='DIFFERENCE', solver='EXACT')
+    if transfer:
+        b.material_mode = 'TRANSFER'
+    for own, tolerant, solver in ((False, False, 'EXACT'), (True, False, 'EXACT'), (False, True, 'EXACT'), (True, True, 'EXACT'), (False, False, 'FAST')):
+        b.solver = solver
+        if solver == 'EXACT':
+            b.use_self, b.use_hole_tolerant = own, tolerant
+        e = baked(o)
+        m = e.to_mesh()
+        now = sum(p.area for p in m.polygons)
+        out = max([tree.find_nearest(v.co)[3] for v in m.vertices] or [9])
+        same = len(m.vertices) and abs(now - area) < 1e-9
+        e.to_mesh_clear()
+        if .35 * area < now < 1.6 * area and out < deep and not same:
+            print('  cut', o.name, label, solver, own, tolerant, 'area %.2f' % (now / area))
+            return b
+    print('  CUT FAILED', o.name, label)
+    failed.append(o.name + ' ' + label)
+    o.modifiers.remove(b)
+
+
+failed = []
 
 
 def baked(o):
@@ -280,14 +314,7 @@ for p in sorted(parts, key=lambda p: p['group'] != 'Cutters'):
         mod(o, 'BEVEL', 'Bevel', width=p['bevel'], segments=1 if p['group'] == 'Inside' else 2, limit_method='ANGLE', angle_limit=math.radians(38), use_clamp_overlap=True)
     for c in p['cutters']:
         if c in made:
-            q = made[c]  # the same bone weights as the plate, or the cut edge would stay behind
-            if not q.vertex_groups:
-                for g in o.vertex_groups:
-                    q.vertex_groups.new(name=g.name)
-                for i, v in enumerate(q.data.vertices):
-                    for b, x in p['W'][min(range(len(V)), key=lambda j: (V[j] - v.co).length)]:
-                        q.vertex_groups[b].add([i], x, 'REPLACE')
-            mod(o, 'BOOLEAN', c.replace('_', ' '), object=made[c], operation='DIFFERENCE', solver='EXACT')
+            cut(o, c.replace('_', ' '), made[c], .12, False)
     near = KDTree(len(V))
     for i, v in enumerate(V):
         near.insert(v, i)
@@ -350,13 +377,7 @@ for p in sorted(parts, key=lambda p: p['group'] != 'Cutters'):
                 c = mesh_object(key, pile.V, pile.F, 'Cutters', [material('Recess')], smooth=False)
                 if both and p['half']:
                     mirror(c, False)
-                for g in o.vertex_groups:  # the walls of the cut-out move with the plate
-                    c.vertex_groups.new(name=g.name)
-                for i, v in enumerate(pile.V):
-                    for b, x in p['W'][near.find(v)[1]]:
-                        c.vertex_groups[b].add([i], x, 'REPLACE')
-                b = mod(o, 'BOOLEAN', 'Cut-outs' + ('' if both else ' middle'), object=c, operation='DIFFERENCE', solver='EXACT')
-                b.material_mode = 'TRANSFER'
+                cut(o, 'Cut-outs' + ('' if both else ' middle'), c, .024, True)
         glows = [k for k in p['marks'] if k['kind'] == 'glow']
         if glows:
             lay = Lay(o)
@@ -366,6 +387,10 @@ for p in sorted(parts, key=lambda p: p['group'] != 'Cutters'):
             for both, pile in table.items():
                 if pile.V:
                     detail_object('%s_%s%s' % (p['name'], tag, '' if both or not table[True].V else '_Middle'), pile, group, near, p['W'], both)
+    if any(m.type == 'BOOLEAN' for m in o.modifiers):  # the walls of a cut-out get the bone of their plate
+        bone = max(p['W'][0], key=lambda x: x[1])[0]
+        assert all(len(w) == 1 and w[0][0] == bone for w in p['W']), p['name'] + ' has cut-outs, so it needs a single bone'
+        mod(o, 'VERTEX_WEIGHT_EDIT', 'Weight of the cut walls', vertex_group=bone, use_add=True, add_threshold=0, default_weight=1)
     if p['mirror'] and not p['half']:
         mirror(o, False)
     follow(o)
@@ -445,7 +470,7 @@ if test:
     dep = bpy.context.evaluated_depsgraph_get()
     show = [o for o in scene.objects if o.type == 'MESH' and not o.hide_render]
     faces = [len(p.vertices) for o in show for p in o.data.polygons]
-    info = dict(auto_smooth=sorted({m.type for o in show for m in o.modifiers if m.type in ('NODES', 'EDGE_SPLIT')}), unweighted={}, objects=len(show), base_faces=len(faces), quads=sum(n == 4 for n in faces) / len(faces), final_triangles=0, empty=[], loose=[], stats={}, bounds={}, feet={})
+    info = dict(failed=failed, auto_smooth=sorted({m.type for o in show for m in o.modifiers if m.type in ('NODES', 'EDGE_SPLIT', 'VERTEX_WEIGHT_EDIT')}), unweighted={}, objects=len(show), base_faces=len(faces), quads=sum(n == 4 for n in faces) / len(faces), final_triangles=0, empty=[], loose=[], stats={}, bounds={}, feet={})
     for f in (scene.frame_start, scene.frame_start + 45, scene.frame_start + 90, scene.frame_start + 135):
         scene.frame_set(f)
         dep.update()

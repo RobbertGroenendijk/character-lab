@@ -119,6 +119,14 @@ FBX with quads for Houdini or Unreal. Modifiers are applied in the FBX only; `--
 blender -b characters/mechanical/vigil/source/vigil.blend -P tools/export_from_blender.py -- SK_Vigil.fbx --level 1
 ```
 
+The `SK_<Name>_Quads.fbx` files in the viewer are made like this. `--budget` stays under a number of triangles and gives the
+large plates the most, `--viewer` names the parts for the armour button, and `slim_fbx.py` removes empty links:
+
+```
+blender -b characters/mechanical/vigil/source/vigil.blend -P tools/export_from_blender.py -- characters/mechanical/vigil/export/SK_Vigil_Quads.fbx --budget 98000 --viewer
+python3 tools/slim_fbx.py characters/mechanical/vigil/export/SK_Vigil_Quads.fbx
+```
+
 `tools/make_blend.py` turns a finished FBX into a `.blend` as it is; the rigs come from there.
 
 ## Unreal

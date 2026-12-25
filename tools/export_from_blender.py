@@ -139,6 +139,15 @@ for o, me in flat.items():  # one plain mesh each, so the animation exports quic
     if len(me.polygons) and me.polygons[0].use_smooth:
         me.set_sharp_from_angle(angle=math.radians(50 if budget else 35))
     o.data = me
+    if budget:  # at most four bones on a point, as games expect
+        for v in me.vertices:
+            w = sorted(((g.weight, g.group) for g in v.groups if g.weight > 0), reverse=True)
+            if len(w) > 4:
+                for x, g in w[4:]:
+                    o.vertex_groups[g].remove([v.index])
+                t = sum(x for x, g in w[:4])
+                for x, g in w[:4]:
+                    o.vertex_groups[g].add([v.index], x / t, 'REPLACE')
     if '--viewer' in sys.argv:  # the viewer takes off everything that is called Armor_
         o.name = ('Body_' if group(o) == 'Inside' else 'Armor_') + o.name
 
@@ -155,5 +164,6 @@ bpy.ops.export_scene.fbx(
     primary_bone_axis='Y', secondary_bone_axis='X', armature_nodetype='NULL',
     bake_anim=True, bake_anim_use_all_bones=True, bake_anim_use_nla_strips=False,
     bake_anim_use_all_actions=True, bake_anim_force_startend_keying=True,
-    bake_anim_step=1.0, bake_anim_simplify_factor=0.0)
+    bake_anim_step=1.0,
+    bake_anim_simplify_factor=.01 if budget else 0.0)  # leaves out channels that never move: far smaller with many parts
 print('exported', out)

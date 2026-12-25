@@ -1,8 +1,8 @@
 lightest: 46912 triangles
 points pressed back under the armour: 1543
-with details: 78322, without hidden faces: 57909
-game mesh: 57909 triangles, 27662 faces, 96% quads, 137 meshes
-per kind: {'Armor_': 39651, 'Body_': 18258}
+with details: 78322, without hidden faces: 58085
+game mesh: 58085 triangles, 27751 faces, 96% quads, 137 meshes
+per kind: {'Armor_': 39773, 'Body_': 18312}
 
 FBX export starting... '/home/runner/work/character-lab/character-lab/up/characters/mechanical/auroch/export/SK_Auroch_Quads.fbx'
 (bpy.data.armatures['Auroch_Rig'], 'POSE')
@@ -142,7 +142,7 @@ FBX export starting... '/home/runner/work/character-lab/character-lab/up/charact
 (bpy.data.armatures['Auroch_Rig'], 'POSE')
 (bpy.data.armatures['Auroch_Rig'], 'POSE')
 (bpy.data.armatures['Auroch_Rig'], 'POSE')
-export finished in 1.3784 sec.
+export finished in 1.8607 sec.
 exported /home/runner/work/character-lab/character-lab/up/characters/mechanical/auroch/export/SK_Auroch_Quads.fbx
 Blender 4.5.0 (hash 8cb6b388974a built 2025-07-15 01:36:28)
 Read blend: "/home/runner/work/character-lab/character-lab/characters/mechanical/auroch/source/auroch.blend"

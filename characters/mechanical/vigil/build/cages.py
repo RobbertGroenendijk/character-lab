@@ -289,11 +289,17 @@ def pauldron(name, f, axis, n, ops, centre=(.316, 1.704, -.008), **k):
     c.OUT[-1]['corners'] = [(i, .45) for i in (0, m - 1, m * (m - 1), m * m - 1)]
 
 
-for n, axis, size, w in (('Armor_Shoulder', (.70, .72, 0), 5, 150), ('Armor_Shoulder_Low', (1, -.42, 0), 5, 120)):
+def shell_of(n):
     sculpt.PLATES.clear()
-    f = P[n].fn
-    f(np.zeros((1, 3), np.float32))
-    pauldron(n, f, axis, size, sculpt.PLATES[-1]['ops'], widest=w)
+    P[n].fn(np.zeros((1, 3), np.float32))
+    return P[n].fn, sculpt.PLATES[-1]['ops']
+
+
+f, ops = shell_of('Armor_Shoulder')
+pauldron('Armor_Shoulder', f, (.62, .78, 0), 5, ops, square=.25, soft=3.5)
+f, ops = shell_of('Armor_Shoulder_Low')  # wraps round the outside of the arm
+Q, _ = c.sleeve(f, (.316, 1.58, -.008), (.316, 1.76, -.008), 4, 16, front=(1, 0, 0), t=(0, 1), arc=(-118, 118), square=.30, soft=1.5)
+surface('Shoulder_Low', 'Armor_Shoulder_Low', Q, False, f, ops, thick=.012)
 limb('Arm_Core', 'Body_Arm', (d.arm_a, d.arm_b), (((-.05, .96), (.04, 1.04)), (24, 26)), 12, rib=((1.40, 1.50, .003), (1.15, 1.23, .003)))
 o = c.OUT[-1]
 V = np.array(o['V'])

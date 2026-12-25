@@ -9,6 +9,7 @@ Thickness, bevels, smoothing, cut-outs and the other half are left to modifiers.
 import heapq, importlib.util, itertools, json, os, re, sys
 import numpy as np
 from scipy.ndimage import gaussian_filter1d
+from scipy.spatial import cKDTree
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 sys.path[:0] = [os.path.join(ROOT, 'tools'), os.path.join(ROOT, 'tools', 'mech')]
@@ -486,7 +487,13 @@ def from_kit(path):
         keep = [i for i in range(len(S.F)) if not any(a <= i < b for a, b in skin)]
         if not keep:
             continue
-        if short in mirrored:
+        skinless = lambda q: np.unique(np.array([q.V[v] for i, f in enumerate(q.F) if not any(a <= i < b for a, b in getattr(q, 'skin', [])) for v in f] or [[0, 0, 0]]).round(4), axis=0)
+        same = True  # numbers and prints that differ left and right are not mirrored
+        for x in mirrored:
+            if x == short or left(x) == short:
+                p, q = skinless(m.armor[left(x)]) * (-1, 1, 1), skinless(m.armor[x])
+                same = same and cKDTree(q).query(p)[0].max() < .004 and cKDTree(p).query(q)[0].max() < .004
+        if short in mirrored and same:
             continue
         F = [S.F[i] for i in keep]
         used = sorted({v for f in F for v in f})
@@ -495,7 +502,7 @@ def from_kit(path):
         W = [[(bone[b], float(x)) for b, x in S.W[v]] for v in used]
         mats = [S.M[i] for i in keep]
         inside, detail = n.startswith('Inner'), short in names
-        both = detail and left(short) == short and any(left(x) == short for x in mirrored)
+        both = same and detail and left(short) == short and any(left(x) == short for x in mirrored)
         add(short + ('_Details' if detail else ''), V, [[new[v] for v in f] for f in F], W, group='Inside' if inside else 'Details' if detail else 'Armour', mirror=both, face_mats=mats,
             bevel=0 if detail or n == 'Inner_Cables' else .004, smooth=1 if n == 'Inner_Cables' else 0, flat=detail, note='cables' if n == 'Inner_Cables' else '')
 

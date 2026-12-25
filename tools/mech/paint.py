@@ -281,15 +281,27 @@ def paint(K, colours, folder, name, rays=56, far=.30):
         near = near / max(near.max(), 1e-6)
         dirt = np.clip(near * (n1 * .9 + n2 * .7 - .45) + np.clip(1 - ao * 1.35, 0, 1) * .65, 0, 1)
         col *= .93 + .07 * np.clip(.5 + streak * .35, 0, 1) + .05 * (n1 - .5)
-        run = np.clip(streak * .5 - .35, 0, 1) * np.clip(1.2 - ao, 0, 1)
+        run = np.clip(streak * .5 - .35, 0, 1) * np.clip(1.2 - ao, 0, 1) * (0 if getattr(K, 'matte', False) else 1)
         shade = .11 + .89 * ao ** 1.15
-        white = np.array([.52, .535, .56], 'f4') * (p.tint if p.tint > .7 else p.tint * .75)
-        im = white[None, None] * (col * shade)[..., None]
+        if getattr(K, 'matte', False):  # clay: soft shadows, no dirt, chips or bare metal
+            col, shade = 1 - (1 - col) * .55, .30 + .70 * ao
+            wear, chip, metal, dirt = wear * .35, chip * 0, metal * 0, dirt * .25
+        white = np.array(getattr(p, 'colour', None) or getattr(K, 'base', (.52, .535, .56)), 'f4') * (p.tint if p.tint > .7 else p.tint * .75)
+        paintwork = np.broadcast_to(white, (h, w, 3)).copy()
+        for c0, ln, wd, ang, rgb in getattr(p, 'decals', ()):  # painted marks; three equal corners when wd is None
+            t = np.radians(ang)
+            u, v = np.array([np.cos(t), np.sin(t)]), np.array([-np.sin(t), np.cos(t)])
+            q = [c0 - u * ln / 2 - v * wd / 2, c0 + u * ln / 2 - v * wd / 2, c0 + u * ln / 2 + v * wd / 2, c0 - u * ln / 2 + v * wd / 2] if wd else [c0 + (u * np.cos(z) + v * np.sin(z)) * ln / 2 for z in (np.pi / 2, np.pi * 7 / 6, np.pi * 11 / 6)]
+            m = np.zeros((h, w), 'u1')
+            cv2.fillPoly(m, [np.round(px(q) * 16).astype('i4')], 255, cv2.LINE_AA, 4)
+            m = (m.astype('f4') / 255 * np.clip(.65 + .9 * n3, 0, 1))[..., None]
+            paintwork += (np.array(rgb, 'f4') - paintwork) * m
+        im = paintwork * (col * shade)[..., None]
         im *= 1 - dirt[..., None] * np.array([.36, .40, .46], 'f4')
         im *= 1 - run[..., None] * .45
-        im = im + wear[..., None] * (.80 * shade[..., None] - im) * .45
-        im = im + chip[..., None] * (np.array([.13, .135, .145], 'f4') - im) * .85
-        im = im + metal[..., None] * (np.array([.36, .37, .39], 'f4') * col[..., None] * shade[..., None] * 1.4 - im) * .5
+        im = im + wear[..., None] * (min(.80, .10 + 2.0 * float(white.max())) * shade[..., None] - im) * .45
+        im = im + chip[..., None] * (np.array([.13, .135, .145], 'f4') * min(1.0, .35 + 1.6 * float(white.max())) - im) * .85
+        im = im + metal[..., None] * (np.minimum(np.array([.36, .37, .39], 'f4'), .06 + white * 1.2) * col[..., None] * shade[..., None] * 1.4 - im) * .5
         height += -chip * .25 + (n3 - .5) * .05
         for _ in range(int(rng.poisson(area_mm(p, s) / 9000))):  # hairline scratches
             q = np.array([rng.uniform(0, w), rng.uniform(0, h)]); t = rng.uniform(0, np.pi); l = rng.uniform(6, 26) * MM
@@ -298,6 +310,14 @@ def paint(K, colours, folder, name, rays=56, far=.30):
             im *= 1 - (z.astype('f4') / 255 * rng.uniform(.15, .45))[..., None]
         gy, gx = np.gradient(height)
         nn = np.dstack([-gx * 1.6, -gy * 1.6, np.ones_like(gx)])
+        if getattr(K, 'chisel', 0):  # flat strokes of a sculpting tool: patches that each lean a little another way
+            seeds = np.ones((h, w), 'u1')
+            n = max(3, int(h * w / (30 * MM) ** 2))
+            seeds[rng.integers(0, h, n), rng.integers(0, w, n)] = 0
+            _, cell = cv2.distanceTransformWithLabels(seeds, cv2.DIST_L2, 5, labelType=cv2.DIST_LABEL_PIXEL)
+            lean = cv2.GaussianBlur((rng.normal(0, K.chisel, (cell.max() + 1, 2)).astype('f4') * (rng.random((cell.max() + 1, 1)) < .7))[cell], (0, 0), 1.6 * MM)
+            nn[..., :2] += lean
+            im *= (1 + lean[..., 1] * .6)[..., None]
         nn /= np.linalg.norm(nn, axis=2, keepdims=True)
         # fill the border so mip levels stay clean
         hole = (on == 0)
@@ -324,7 +344,7 @@ def paint(K, colours, folder, name, rays=56, far=.30):
     for i, n in enumerate(names):
         for v in range(var):
             k = np.linspace(0, 1, steps * 2)[::-1, None]
-            pal[:, (i * var + v) * 4:(i * var + v + 1) * 4] = (np.array(colours[n]) * (.72 + .19 * v) * (.05 + .95 * k ** 1.25))[:, None]
+            pal[:, (i * var + v) * 4:(i * var + v + 1) * 4] = (np.array(colours[n]) * ((.92 + .05 * v) if getattr(K, 'matte', False) else (.72 + .19 * v)) * ((.22 + .78 * k) if getattr(K, 'matte', False) else (.05 + .95 * k ** 1.25)))[:, None]
     F = os.path.join(folder, name + '_Machinery.png')
     cv2.imwrite(F, np.round(srgb(np.clip(pal, 0, 1)) * 255).astype('u1')[..., ::-1])
     for b in [p.parts for p in K.plates if p.parts.F] + list(K.body.values()):
@@ -341,7 +361,7 @@ def paint(K, colours, folder, name, rays=56, far=.30):
         shade = np.random.default_rng(2).integers(0, var, part.max() + 1)[part]
         u = ((col * var + shade)[face] + .5) / (len(names) * var)
         b.st = np.c_[u, (.5 + ao * (steps * 2 - 1)) / (steps * 2)]
-        b.mats = ['M_Glow' if q == 'glow' else 'M_Machinery_Metal' if q in ('steel', 'chrome') else 'M_Machinery' for q in b.M]
+        b.mats = ['M_Glow' if q == 'glow' else 'M_Machinery_Metal' if q in ('steel', 'chrome') and not getattr(K, 'matte', False) else 'M_Machinery' for q in b.M]
     one = (1, 1, 1)
     maps = {'DiffuseColor': B, 'NormalMap': NM}
     return {'M_Armor': dict(color=one, shininess=36, specular=.4, textures=maps), 'M_Armor_Dark': dict(color=one, shininess=40, specular=.5, textures=maps),

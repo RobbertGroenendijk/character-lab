@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        c: [Rampart]
+        c: [Citadel, Corvid, Warden]
     steps:
       - uses: actions/checkout@v4
       - name: Get Blender 4.5 LTS

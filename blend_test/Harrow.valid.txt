@@ -2,7 +2,7 @@
 ../../../../../tmp/SK_Harrow.fbx
   fbx_version     7400
   triangles       497812
-  vertices        359172
+  vertices        257383
   bones           85
   root            root
   max_influences  4

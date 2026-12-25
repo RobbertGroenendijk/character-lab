@@ -17,11 +17,19 @@ class Chart:
 
     axis 'y': slices lie flat, front is +Z. axis 'z': front is up (feet). axis 'x': front is up, side is +Z (crest)."""
 
-    def __init__(self, rows, axis='y', scale=1.0, about=(0, 0, 0), move=(0, 0, 0)):
+    def __init__(self, rows, axis='y', scale=1.0, about=(0, 0, 0), move=(0, 0, 0), turn=None):
+        self.turn = np.eye(3) if turn is None else np.asarray(turn, float)  # columns: side, up, front
         self.scale, self.off = scale, vec(*about) * (1 - scale) + vec(*move)  # drawn in place, then scaled and moved
         R = np.array(sorted(rows), float)
         self.lo, self.hi, self.axis = R[0, 0], R[-1, 0], axis
         self.f = PchipInterpolator(R[:, 0], R[:, 1:], axis=0)
+
+    @classmethod
+    def along(cls, a, b, rows, front=(0, 0, 1)):
+        """Slices across the line from b (t = 0) up to a (t = its length). +side is the character's left for a limb that hangs down."""
+        up = norm(np.subtract(a, b))
+        f = norm(np.asarray(front, float) - up * np.dot(front, up))
+        return cls(rows, 'y', move=b, turn=np.stack([np.cross(up, f), up, f], 1))
 
     def row(self, t):
         return self.f(np.clip(t, self.lo, self.hi))
@@ -33,7 +41,7 @@ class Chart:
         s, c = np.sin(A), np.cos(A)
         side = cs + np.sign(s) * np.abs(s) ** (2 / n) * (np.where(s > 0, ro, ri) + grow)
         front = cf + np.sign(c) * np.abs(c) ** (2 / n) * (np.where(c > 0, rf, rb) + grow)
-        return np.stack({'y': (side, T, front), 'z': (side, front, T), 'x': (T, front, side)}[self.axis], -1) * self.scale + self.off
+        return np.stack({'y': (side, T, front), 'z': (side, front, T), 'x': (T, front, side)}[self.axis], -1) @ self.turn.T * self.scale + self.off
 
     def polar(self, A, T):
         """The same surface, by the true direction from the centre. Even everywhere, so plates are drawn in this."""
@@ -43,7 +51,7 @@ class Chart:
         s, c = np.sin(A), np.cos(A)
         k = (np.abs(s / np.where(s > 0, ro, ri)) ** n + np.abs(c / np.where(c > 0, rf, rb)) ** n) ** (-1 / n)
         side, front = cs + s * k, cf + c * k
-        return np.stack({'y': (side, T, front), 'z': (side, front, T), 'x': (T, front, side)}[self.axis], -1) * self.scale + self.off
+        return np.stack({'y': (side, T, front), 'z': (side, front, T), 'x': (T, front, side)}[self.axis], -1) @ self.turn.T * self.scale + self.off
 
     def native(self, p, mode):
         """A drawn point to (true direction, t)."""
@@ -145,6 +153,8 @@ def split(P, tag, line):
         for q in path:
             pts.append(q); tags.append('cut')
         keep = [k for k in range(len(pts)) if np.linalg.norm(pts[k] - pts[(k + 1) % len(pts)]) > 1e-4]
+        if len(keep) < 3:
+            return None
         out.append((np.array([pts[k] for k in keep]), [tags[k] for k in keep]))
     return out
 
@@ -271,9 +281,11 @@ class Maker:
         self.plates, self.rng = [], np.random.default_rng(seed)
         self.body = {'C': Parts(), 'L': Parts()}
         self.tol = .0011
+        self.soft = False
+        self.base = (.52, .535, .56)  # colour of the plates
 
     def plate(self, name, bone, chart, pts, mode='f', lift=.02, thick=.022, flat=.55, facet=(.016, .007), w=None, bevel=.0026, round_=.010,
-              seams=(), holes=(), lines=(), bolts=None, bars=(), mirror=True, sym=False, half=False, tint=1.0, marks=1.0, bulge=0.0, back=True, text=(), steps=None):
+              seams=(), holes=(), lines=(), bolts=None, bars=(), mirror=True, sym=False, half=False, tint=1.0, marks=1.0, bulge=0.0, back=True, text=(), steps=None, soft=None, colour=None, decals=()):
         """Draw a plate on a chart. sym: pts are the half with x >= 0 (from top to bottom) of a plate on the centre line.
         facet = (width, drop) of the sloping border, w = that width per edge. holes = [(kind, polygon, depth)]."""
         if sym or half:  # half: the same for a plate that is symmetrical but not on the centre line of the body
@@ -319,6 +331,8 @@ class Maker:
         self.put_last = (put, toD, nat)
         pl = Plate(name, bone, mirror)
         pl.tint = tint
+        pl.colour = colour
+        soft = self.soft if soft is None else soft
         widths = {i: (facet[0] if w is None else w[i]) for i in range(len(P))}
         pieces = [(P, tag)]
         for s in seams:
@@ -335,7 +349,7 @@ class Maker:
             C = inset(C, gap)
             W = np.array([0.0 if t == 'cut' else widths[t] for t in tg])
             mine = [(k, h if area(h) > 0 else h[::-1], d) for k, h, d in cut if inside(C, h.mean(0))]
-            self._solid(pl, put, C, W, facet[1], thick, bevel, round_, mine, back)
+            self._solid(pl, put, C, W, facet[1], thick, bevel, round_, mine, back, soft)
             spots.append(C)
             if (area(C) > .0045 and tint > .7 and self.rng.random() < .8) if steps is None else steps:
                 self._step(pl, put, C, W, cut, round_)
@@ -345,6 +359,7 @@ class Maker:
                 T = fill([O])
                 v, n = put(O, -.011)
                 pl.parts.add(v, [list(t) for t in T], n[np.array(T)], 'black', bone)
+        pl.decals = [(toD(nat([d[:2]]))[0], *d[2:]) for d in decals]
         pl.text = [(toD(nat([t[:2]]))[0], t[2], t[3]) for t in text]
         for l in lines:
             pl.lines.append(toD(nat(l)))
@@ -362,7 +377,7 @@ class Maker:
     @staticmethod
     def centre(chart, t):
         r = chart.row(t)
-        return np.array({'y': (r[0], t, r[1]), 'z': (r[0], r[1], t), 'x': (t, r[1], r[0])}[chart.axis]) * chart.scale + chart.off
+        return np.array({'y': (r[0], t, r[1]), 'z': (r[0], r[1], t), 'x': (t, r[1], r[0])}[chart.axis]) @ chart.turn.T * chart.scale + chart.off
 
     def _ring(self, C, r, ks):
         out, n = [], len(C)
@@ -380,7 +395,7 @@ class Maker:
             out += [a + (b - a) * t / ks[i] for t in range(1, ks[i])]
         return np.array(out)
 
-    def _solid(self, pl, put, C, W, drop, thick, bevel, r, holes, back):
+    def _solid(self, pl, put, C, W, drop, thick, bevel, r, holes, back, soft=False):
         n = len(C)
         for _ in range(6):
             In = inset(C, W + bevel)
@@ -399,7 +414,13 @@ class Maker:
         rings = [(lay(zero), -drop - thick, None), (lay(zero), -drop - bevel, 'wall')]
         rings.append((lay(zero + bevel), -drop, 'bevel') if wide else (lay(zero + bevel), -drop * 0 - drop, 'bevel'))
         top = -drop
-        if wide:
+        if wide and soft:  # a quarter round in place of a slope
+            rings.pop()
+            for q in (.30, .62, 1.0):
+                a = q * np.pi / 2
+                rings.append((lay((W + bevel) * (1 - np.cos(a))), -drop * (1 - np.sin(a)), 'cap'))
+            top = 0.0
+        elif wide:
             rings.append((lay(W + bevel), 0.0, 'facet'))
             top = 0.0
         m = len(rings[0][0])
@@ -462,7 +483,7 @@ class Maker:
         for t in T:
             pl.F.append([idx[i] for i in t]); pl.K.append(0)
         pl.edges.append(rings[2][0])
-        if wide:
+        if wide and not soft:
             pl.creases.append(rings[3][0])
         if back:
             Cb = inset(C, zero + .0005)

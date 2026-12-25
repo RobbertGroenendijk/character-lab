@@ -145,6 +145,13 @@ python3 characters/mechanical/rampart/build/build.py --preview   # plain colours
 
 In Unreal, tick **Flip Green Channel** on `T_Rampart_Normal`, and set Metallic to about 0.85 on `M_Machinery_Metal`.
 
+## Citadel, Corvid and Warden
+
+These three use Rampart's kit through `tools/mech/frame.py`, which adds the shared skeleton, hands, ribbed and cloth bodies,
+cable work, idle and export. Each design is one file: `characters/mechanical/<name>/build/build.py` (add `--preview` for plain colours).
+Citadel (213,000 triangles) has rounded shells, Corvid (214,000) stands in a crouch, Warden (149,000) wears plates over folded cloth.
+In Unreal, treat their normal maps and the `M_Machinery_Metal` material as described for Rampart. Warden has no metal parts.
+
 ## Unreal
 
 Import `SK_<Name>.fbx` as a skeletal mesh with a new skeleton, and turn on **Convert Scene Unit** for files from Blender, which

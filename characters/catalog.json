@@ -46,5 +46,23 @@
     "Title": "Rampart",
     "Fbx": "mechanical/rampart/export/SK_Rampart.fbx",
     "DefaultClip": "Idle"
+  },
+  {
+    "Name": "Citadel",
+    "Title": "Citadel",
+    "Fbx": "mechanical/citadel/export/SK_Citadel.fbx",
+    "DefaultClip": "Idle"
+  },
+  {
+    "Name": "Corvid",
+    "Title": "Corvid",
+    "Fbx": "mechanical/corvid/export/SK_Corvid.fbx",
+    "DefaultClip": "Idle"
+  },
+  {
+    "Name": "Warden",
+    "Title": "Warden",
+    "Fbx": "mechanical/warden/export/SK_Warden.fbx",
+    "DefaultClip": "Idle"
   }
 ]

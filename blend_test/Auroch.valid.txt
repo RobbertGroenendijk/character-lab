@@ -1,4 +1,12 @@
 
 ../../../../../tmp/SK_Auroch.fbx
-  ERROR: [Errno 2] No such file or directory: '/tmp/SK_Auroch.fbx'
-  FAILED
+  fbx_version     7400
+  triangles       356454
+  vertices        184950
+  bones           51
+  root            root
+  max_influences  2
+  unit_cm         100.0
+  up              Y
+  clips           Armature|Idle
+  ok

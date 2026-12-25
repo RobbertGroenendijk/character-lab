@@ -1,4 +1,12 @@
 
 ../../../../../tmp/SK_Harrow.fbx
-  ERROR: [Errno 2] No such file or directory: '/tmp/SK_Harrow.fbx'
-  FAILED
+  fbx_version     7400
+  triangles       480842
+  vertices        248952
+  bones           85
+  root            root
+  max_influences  4
+  unit_cm         100.0
+  up              Y
+  clips           Armature|Idle
+  ok

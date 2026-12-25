@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Vigil: a tall sentinel in close-fitting white armour, with a scarf, a tabard and a cape. One idle.
+"""Vigil: a tall sentinel in close-fitting white armour, with a scarf and a tabard. One idle.
 
     python3 characters/mechanical/vigil/build/build.py            # needs numpy, scipy and Pillow, takes some minutes
     python3 characters/mechanical/vigil/build/build.py --shape    # shapes only, no textures: quick
@@ -54,33 +54,6 @@ for s, S in SIDES:
         m.bone('thumb_%02d_%s' % (i + 1, S), 'hand_' + S if i == 0 else 'thumb_01_' + S, f(THUMB[i]), f(THUMB[i + 1]), (0, 0, 1))
 
 
-# cloth: the shape of the cape, s from -1 to 1 across and t from 0 to 1 down
-def cape(s, t):
-    ease = np.clip(t / .16, 0, 1) ** .8
-    phi = np.radians(80) * s
-    top = np.stack([.185 * np.sin(phi), 1.815 + 0 * s, -.135 * np.cos(phi) - .045], -1)
-    low = np.stack([s * (.255 + .34 * t ** 1.1), 0 * s, -.215 - .20 * t ** 1.5 + .06 * s ** 2 * (1 - t) - .05 * s ** 2 * t], -1)
-    P = top * (1 - ease)[..., None] + low * ease[..., None]
-    P[..., 1] = 1.815 - 1.80 * t
-    fold = .050 * np.clip((t - .04) / .5, 0, 1) ** .8
-    wave = np.sin(9.2 * s + .9 * np.sin(2.3 * s + 1.0) + .5 * t) + .45 * np.sin(17.0 * s + 1.6 + 1.1 * t) + .25 * np.sin(29 * s - .8)
-    P[..., 2] += fold * wave - .02 * ease
-    P[..., 0] += fold * .55 * np.cos(9.2 * s + .9 * np.sin(2.3 * s + 1.0) + .5 * t)
-    drag = np.clip((t - .93) / .07, 0, 1)  # the hem lies on the ground
-    P[..., 1] = np.maximum(P[..., 1], .014 + .012 * (1 + wave) * drag)
-    P[..., 2] -= .09 * drag * (1 + .3 * wave)
-    return P
-
-
-CAPE = {}
-for k, s0 in (('L', .72), ('M', 0.0), ('R', -.72)):
-    at = [cape(np.array(s0), np.array(t)) for t in (.06, .28, .50, .72, .93)]
-    for p in at:
-        p[2] = -.05 - .26 * (1.815 - p[1]) ** .6 if k == 'M' else p[2]
-    for i in range(4):
-        n = 'cape_%s_%02d' % (k, i + 1)
-        m.bone(n, 'chest' if i == 0 else 'cape_%s_%02d' % (k, i), at[i], at[i + 1], (0, 0, 1))
-        CAPE[n] = (at[i], at[i + 1])
 TAB = [vec(0, 1.19, .165), vec(0, 1.05, .185), vec(0, .92, .195), vec(0, .78, .195)]
 for i in range(3):
     m.bone('tabard_%02d' % (i + 1), 'pelvis' if i == 0 else 'tabard_%02d' % i, TAB[i], TAB[i + 1], (0, 0, 1))
@@ -468,7 +441,7 @@ piece('Body_Arm', arm_body, (.12, 1.10, -.13), (.45, 1.84, .12), ARM, base='dark
 ua = Loft(SH, EL, [(.24, .070, .066, .072, .072), (.40, .086, .072, .084, .082), (.66, .083, .070, .080, .080), (.80, .072, .062, .070, .072)], power=2.6, end=.010)
 piece('Armor_UpperArm', lambda P: np.minimum(ua(P), disc(P, (.40, 1.562, -.022), (.424, 1.558, -.022), .030, .005)), (.23, 1.46, -.14), (.45, 1.70, .10), 'upperarm_L', tris=1350, voxel=.0036, mirror=True,
       marks=[ring('S', .022, 1.560, .021, past=.36), ring('S', .022, 1.560, .007, .0025, past=.36), gap('F', (.24, 1.60), (.30, 1.590), (.348, 1.59), w=.0022, depth=.005), *screw('F', .325, 1.615, .008), dot('F', .300, 1.555), dot('F', .335, 1.53), dot('F', .398, 1.62), dot('F', .398, 1.525),
-             L('F', (.285, 1.572), (.290, 1.525), (.310, 1.51)), L('S', (-.055, 1.62), (-.050, 1.50), past=.36), L('S', (.085, 1.62), (.080, 1.50), past=.36), L('B', (-.40, 1.60), (-.33, 1.585), (-.27, 1.60)), *screw('B', -.345, 1.54)])
+             L('F', (.285, 1.572), (.290, 1.525), (.310, 1.51)), L('S', (-.028, 1.525), (-.028, 1.50), past=.36), L('S', (.085, 1.62), (.080, 1.50), past=.36), L('B', (-.40, 1.60), (-.33, 1.585), (-.27, 1.60)), *screw('B', -.345, 1.54)])
 fa = Loft(EL, WR, [(-.10, .062, .050, .058, .060), (.06, .080, .060, .074, .078), (.30, .088, .068, .084, .086), (.62, .078, .062, .076, .076), (.88, .060, .050, .062, .060), (.95, .055, .047, .058, .056)], power=2.35, end=.014)
 
 
@@ -538,16 +511,13 @@ def scarf(P):
         rc = r0 + .030 * lean ** 2 + .008 * np.sin(phi * 3 + k * 2) + .10 * (yc - y) * (y < yc)
         ca, sa = np.cos(.35 + .2 * np.sin(phi + turn)), np.sin(.35 + .2 * np.sin(phi + turn))
         a, b = (r - rc) * ca + (y - yc) * sa, -(r - rc) * sa + (y - yc) * ca
-        fold = .0045 * np.sin(b * 230 + 3.0 * np.sin(phi * 1.5 + k) + k)
+        fold = .0045 * np.sin(b * 230 + 3.0 * np.sin(phi * 2 + k) + k)
         d = smin(d, (np.hypot((a - fold) / wide, b / tall) - 1) * wide * .8, .010)
     return d
 
 
 piece('Cloth_Scarf', scarf, (-.28, 1.66, -.28), (.28, 1.98, .28), [('chest', (0, 1.60, 0), (0, 1.84, 0)), ('neck', (0, 1.90, 0), (0, 1.95, 0))], base='cloth', tris=4800, voxel=.0045,
       height=lambda P: .0022 * noise(P * A(1, 2.2, 1), .05) + .0006 * noise(P, .012) + .00018 * noise(P, .0035))
-s, t = np.meshgrid(np.linspace(-1, 1, 65), np.linspace(.0, 1, 30) ** .95)
-cape_bones = [(n, a, b) for n, (a, b) in CAPE.items()] + [('chest', (0, 1.70, -.10), (0, 1.86, -.10))]
-pieces.append(Sheet('Cloth_Cape', cape(s, t), (1.25, 1.95), cape_bones, .007, detail=.42))
 s, t = np.meshgrid(np.linspace(-1, 1, 13), np.linspace(0, 1, 22))
 x = s * (.050 + .008 * t) + .008 * t - .020
 z = np.interp(t, [0, .3, .65, 1], [.150, .176, .190, .188]) + .007 * np.sin(s * 5 + 2.2 * t) * (.3 + t) - .012 * s ** 2
@@ -569,9 +539,6 @@ def move(p):
         for k, f in enumerate(FING):
             for i in (1, 2, 3):
                 out['%s_%02d_%s' % (f, i, S)] = (0, 0, -s * (2.5 + 2.5 * wave(2, 1.2 + .4 * k + .3 * s)))
-    for j, k in enumerate('LMR'):  # wind in the cape, later and wider towards the hem
-        for i in range(4):
-            out['cape_%s_%02d' % (k, i + 1)] = ((.5 + .55 * i) * (wave(2, .6 + .75 * i + .5 * j) + .5 * wave(3, 1.1 * i + j)) + .3 * i, 0, (.3 + .35 * i) * wave(1, .8 * i + .7 * j))
     for i in range(3):
         out['tabard_%02d' % (i + 1)] = (-1.2 - (.9 + .8 * i) * wave(2, .8 + .8 * i), 0, (.8 + .5 * i) * wave(1, .5 + .7 * i))
     return out

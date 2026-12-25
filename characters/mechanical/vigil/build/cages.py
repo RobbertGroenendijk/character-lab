@@ -167,7 +167,7 @@ c.OUT[-1]['corners'] = [(11, .8), (len(c.OUT[-1]['V']) - 1, .8)]
 for n, k in (('Wing', dict(cell=.024, trim=True)), ('Underwing', dict(cell=.020, trim=True)), ('Sternum', dict(cell=.017)), ('Shield', dict(cell=.018, half=True)), ('Abdomen', dict(cell=.019)), ('Flank', dict(cell=.019)),
              ('Lat', dict(cell=.020, trim=True)), ('Back', dict(cell=.026, trim=True)), ('Loin', dict(cell=.020)), ('Groin', dict(cell=.017, half=True)), ('Rump', dict(cell=.019))):
     plate('Armor_' + n, **k)
-c.add('Arm_Hole', *c.pipe([(.302, 1.92, -.01), (.306, 1.78, -.012), (.312, 1.64, -.016), (.320, 1.42, -.022)], .095, 16, False), [], group='Cutters', smooth=0)
+c.add('Arm_Hole', *c.pipe([(.302, 1.92, -.01), (.306, 1.78, -.012), (.312, 1.64, -.016), (.320, 1.42, -.022)], .095, 16), [], group='Cutters', smooth=0)
 # the frame around the light: an outer and an inner loop with the same number of points
 outer = np.array([(0, 1.704), (.018, 1.704), (.028, 1.690), (.0275, 1.660), (.0272, 1.630), (.027, 1.600), (.016, 1.574), (0, 1.574)])
 inner = np.array([(0, 1.692), (.0095, 1.692), (.0125, 1.684), (.0105, 1.660), (.0105, 1.630), (.0120, 1.604), (.0095, 1.590), (0, 1.590)])

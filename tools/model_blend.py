@@ -125,17 +125,24 @@ def hit_the_design(o, V, rounds=4):
     """Subdivision pulls a cage inwards. Push the points out until the smooth surface runs through the design."""
     me = o.data
     goal = [v.copy() for v in V]
-    for _ in range(rounds):
+    best = (1e9, None)
+    for _ in range(rounds + 1):
         e = baked(o)
         m = e.to_mesh()
         now = [m.vertices[i].co.copy() for i in range(len(goal))]
         e.to_mesh_clear()
-        if max((a - b).length for a, b in zip(now, goal)) > .06:
-            return  # the order of points is not what we expect: leave it
+        off = sum((a - b).length for a, b in zip(now, goal))
+        if off < best[0]:
+            best = (off, [v.co.copy() for v in me.vertices])
+        else:  # it got worse: keep the best so far
+            break
         for v, a, b in zip(me.vertices, now, goal):
             d = b - a
-            v.co += d * min(1, .012 / max(d.length, 1e-9))
+            v.co += d * min(.8, .008 / max(d.length, 1e-9))
         me.update()
+    for v, c in zip(me.vertices, best[1]):
+        v.co = c
+    me.update()
 
 
 class Lay:
@@ -253,9 +260,9 @@ for p in sorted(parts, key=lambda p: p['group'] != 'Cutters'):
         if p['smooth'] == 2:
             hit_the_design(o, V)
     if p['thick']:
-        mod(o, 'SOLIDIFY', 'Solidify', thickness=p['thick'], offset=-1, use_even_offset=True)
+        mod(o, 'SOLIDIFY', 'Solidify', thickness=p['thick'], offset=-1, use_even_offset=False, thickness_clamp=1.2)
     if p['bevel']:
-        mod(o, 'BEVEL', 'Bevel', width=p['bevel'], segments=2, limit_method='ANGLE', angle_limit=math.radians(38), harden_normals=True, use_clamp_overlap=True)
+        mod(o, 'BEVEL', 'Bevel', width=p['bevel'], segments=1 if p['group'] == 'Inside' else 2, limit_method='ANGLE', angle_limit=math.radians(38), harden_normals=True, use_clamp_overlap=True)
     for c in p['cutters']:
         if c in made:
             mod(o, 'BOOLEAN', c.replace('_', ' '), object=made[c], operation='DIFFERENCE', solver='EXACT')
@@ -387,6 +394,10 @@ for o in [o for o in scene.objects if o.type == 'MESH' and not o.hide_render]:
 for o in scene.objects:
     o.hide_viewport = False
 bpy.ops.object.select_all(action='DESELECT')
+for o in scene.objects:  # light to work with, full smoothness in renders
+    for m in o.modifiers:
+        if m.type == 'SUBSURF':
+            m.levels = 1
 rig.data.pose_position = 'POSE'
 for screen in bpy.data.screens:
     for area in screen.areas:

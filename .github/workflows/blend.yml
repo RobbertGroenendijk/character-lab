@@ -33,7 +33,7 @@ jobs:
         run: |
           f=characters/mechanical/${C,,}/source/${C,,}.blend
           timeout 1100 blender -b $f --python-exit-code 1 -P tools/model_blend.py -- blend_test/$C.json --test blend_test/out > blend_test/$C.log 2>&1 || echo "FAILED" >> blend_test/$C.log
-          timeout 200 blender -b $f --python-exit-code 1 -P tools/export_from_blender.py -- /tmp/SK_$C.fbx > blend_test/$C.export.log 2>&1 || echo "FAILED" >> blend_test/$C.export.log
+          timeout 200 blender -b $f --python-exit-code 1 -P tools/export_from_blender.py -- /tmp/SK_$C.fbx --level 1 > blend_test/$C.export.log 2>&1 || echo "FAILED" >> blend_test/$C.export.log
           python3 tools/validate_fbx.py /tmp/SK_$C.fbx > blend_test/$C.valid.txt 2>&1 || true
           mkdir -p up/blend_test/out up/characters/mechanical/${C,,}/source
           cp blend_test/$C.*log blend_test/$C.valid.txt up/blend_test/; cp blend_test/out/$C* up/blend_test/out/ || true; cp $f up/characters/mechanical/${C,,}/source/

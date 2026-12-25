@@ -401,6 +401,16 @@ def pipe(P, R, n=8, ends=True):
                 F += outwards(V, [[c, ring[i], ring[i + 1], ring[(i + 2) % 8]] for i in (0, 2, 4, 6)], facing=d)
             elif n == 4:
                 F += outwards(V, [list(ring)], facing=d)
+            else:
+                k = n // 4
+                ids = np.full((k + 1, k + 1), -1)
+                ids[0, :], ids[:, k], ids[k, ::-1], ids[::-1, 0] = ring[:k + 1], ring[k:2 * k + 1], ring[2 * k:3 * k + 1], np.r_[ring[3 * k:], ring[:1]]
+                G = disk_grid(V[ring])
+                for i in range(1, k):
+                    for j in range(1, k):
+                        ids[i, j] = len(V)
+                        V = np.vstack([V, G[i, j]])
+                F += outwards(V, [[ids[i, j], ids[i + 1, j], ids[i + 1, j + 1], ids[i, j + 1]] for i in range(k) for j in range(k)], facing=d)
     return V, F
 
 

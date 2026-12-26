@@ -27,6 +27,21 @@ python3 tools/build_site.py --serve
 
 Open http://localhost:8000. **Open FBX** loads a file from your computer without adding it to the repo.
 
+## The viewport
+
+Laid out like Houdini and Unreal: camera and shading menus on top, the timeline always at the bottom, display options at the side.
+
+| Key | Does | Key | Does |
+|---|---|---|---|
+| 1, 2, 3, 4 | Perspective, top, front, right | Space or Up | Play, pause |
+| W | Wireframe on or off | Left, Right | One frame back or on |
+| G | Grid on or off | F or H | Frame the model |
+| D | Display options | | |
+
+Display options hold the background (colour, gradient or HDRI), the environment light, key light, exposure, tone mapping, shadows,
+guides and field of view. The browser remembers them. Load your own panorama as `.hdr`, `.exr`, `.jpg` or `.png`, or drop
+it on the viewport. An FBX can be dropped there too. The code is in `viewer/display.js`.
+
 ## Attributes
 
 The Attributes view lists everything stored on the geometry in an FBX and shows it on the model. **Open FBX** works for your
@@ -189,3 +204,5 @@ picker, the animation controls and the stage.
 
 `viewer/vendor/three` is Three.js r177, MIT licence. `FBXLoader.js` has a few lines marked `character-lab`: it remembers which FBX corner
 every vertex came from, for the Attributes view.
+
+The panoramas in `viewer/hdri` (Royal Esplanade, Venice Sunset, Quarry 01 and Moonless Golf) are from [Poly Haven](https://polyhaven.com), CC0.

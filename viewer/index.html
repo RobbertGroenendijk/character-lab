@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#2E2E2E">
+<meta name="theme-color" content="#1B1B1B">
 <title>Character viewer</title>
-<meta name="claude:search" content="A 3D character viewer for rigged FBX files. Pick an animation, scrub or slow it down, and switch between shaded, wireframe, skeleton skin weight and attribute views. Reads custom attributes (user data) by name. Opens your own FBX files. A technical model viewer in dark neutral grey.">
+<meta name="claude:search" content="A 3D character viewer for rigged FBX files. Pick an animation, scrub or slow it down, and switch between shaded, wireframe, skeleton, skin weight and attribute views. Has perspective and axis cameras, a frame timeline, and a choice of background colour, gradient or HDRI. Reads custom attributes (user data) by name. Opens your own FBX files. A technical model viewer in dark neutral grey.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
 <script type="importmap">
@@ -14,28 +14,64 @@
 </script>
 </head>
 <body>
-<canvas id="stage" aria-label="3D character. Drag to turn, pinch or scroll to zoom."></canvas>
-<svg id="leads" aria-hidden="true" hidden><path/></svg>
-<div id="labels" role="group" aria-label="Bones" hidden></div>
-
 <header>
-  <div>
-    <h1><button id="pick" aria-expanded="false" aria-controls="menu"><span id="title">Loading</span></button></h1>
-    <nav id="menu" aria-label="Characters" hidden></nav>
-    <p id="facts"></p>
-    <p id="grid"></p>
-  </div>
-  <div class="tools">
+  <div class="bar" id="file-bar">
+    <h1><button id="pick" class="drop" aria-expanded="false" aria-controls="menu"><span id="title">Loading</span></button></h1>
+    <nav id="menu" class="list" aria-label="Characters" hidden></nav>
     <label class="open">Open FBX<input id="file" type="file" accept=".fbx"></label>
-    <button id="armor" aria-pressed="true" hidden>Armour</button>
+    <button id="armor" aria-pressed="true" title="Show or hide the armour" hidden>Armour</button>
+  </div>
+  <div class="bar" id="view-bar" role="toolbar" aria-label="Viewport">
+    <div class="holder">
+      <button id="cam" class="drop" aria-expanded="false" aria-controls="cams" title="Camera"><span>Perspective</span></button>
+      <div id="cams" class="list" role="menu" aria-label="Camera" hidden>
+        <button role="menuitemradio" data-cam="persp">Perspective<kbd>1</kbd></button>
+        <hr>
+        <button role="menuitemradio" data-cam="top">Top<kbd>2</kbd></button>
+        <button role="menuitemradio" data-cam="front">Front<kbd>3</kbd></button>
+        <button role="menuitemradio" data-cam="right">Right<kbd>4</kbd></button>
+        <button role="menuitemradio" data-cam="bottom">Bottom</button>
+        <button role="menuitemradio" data-cam="back">Back</button>
+        <button role="menuitemradio" data-cam="left">Left</button>
+      </div>
+    </div>
+    <div class="holder">
+      <button id="view" class="drop" aria-expanded="false" aria-controls="views" title="Shading"><span>Shaded</span></button>
+      <div id="views" class="list" role="menu" aria-label="Shading" hidden>
+        <button role="menuitemradio" data-view="shaded">Shaded</button>
+        <button role="menuitemradio" data-view="shadedwire">Shaded wire</button>
+        <button role="menuitemradio" data-view="clay">Plain grey</button>
+        <button role="menuitemradio" data-view="unlit">Unlit</button>
+        <button role="menuitemradio" data-view="wire">Wireframe<kbd>W</kbd></button>
+        <hr>
+        <button role="menuitemradio" data-view="bones">Skeleton</button>
+        <button role="menuitemradio" data-view="weights">Skin weights</button>
+        <button role="menuitemradio" data-view="attr">Attributes</button>
+      </div>
+    </div>
+    <span class="space"></span>
+    <button id="home" class="square" title="Frame the model (F)" aria-label="Frame the model"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5V2h3M11 2h3v3M14 11v3h-3M5 14H2v-3M8 6v4M6 8h4"/></svg></button>
+    <button id="grid-toggle" class="square" title="Grid (G)" aria-label="Grid" aria-pressed="true"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h12v12H2zM6 2v12M10 2v12M2 6h12M2 10h12"/></svg></button>
+    <button id="display" class="square" title="Display options (D)" aria-label="Display options" aria-expanded="false" aria-controls="options"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4.5h5M11 4.5h3M2 11.5h3M9 11.5h5M9 2.5v4M7 9.5v4"/></svg></button>
   </div>
 </header>
 
-<p id="message" role="status" hidden></p>
+<main id="viewport">
+  <canvas id="stage" aria-label="3D character. Drag to turn, pinch or scroll to zoom."></canvas>
+  <svg id="leads" aria-hidden="true" hidden><path/></svg>
+  <div id="labels" role="group" aria-label="Bones" hidden></div>
+  <div id="info">
+    <p id="facts"></p>
+    <p id="grid"></p>
+    <p id="hint" hidden>Tap a joint to see its weights</p>
+  </div>
+  <svg id="gnomon" viewBox="-40 -40 80 80" aria-hidden="true"></svg>
+  <p id="message" role="status" hidden></p>
+</main>
 
-<section id="controls" aria-label="Viewer controls">
-  <p id="hint" hidden>Tap a joint to see its weights</p>
-  <div id="attributes" hidden>
+<aside id="dock" hidden>
+  <section id="attributes" aria-label="Attributes" hidden>
+    <h2>Attributes</h2>
     <div class="pair">
       <select id="attr" aria-label="Attribute"></select>
       <select id="vis" aria-label="Visualiser"></select>
@@ -46,26 +82,73 @@
     </div>
     <ul id="values" aria-label="Values"></ul>
     <p id="readout" role="status"></p>
+  </section>
+  <section id="options" aria-label="Display options" hidden>
+    <div class="head"><h2>Display options</h2><button id="reset">Reset</button><button id="close" class="square" aria-label="Close display options"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
+    <fieldset>
+      <legend>Background</legend>
+      <div class="tabs" role="group" aria-label="Background type">
+        <button data-back="colour">Colour</button><button data-back="gradient">Gradient</button><button data-back="env">HDRI</button>
+      </div>
+      <div data-for="colour">
+        <div id="swatches" role="group" aria-label="Background colours"></div>
+        <label class="row"><span>Custom</span><input type="color" data-opt="colour"></label>
+      </div>
+      <div data-for="gradient">
+        <label class="row"><span>Top</span><input type="color" data-opt="top"></label>
+        <label class="row"><span>Bottom</span><input type="color" data-opt="bottom"></label>
+      </div>
+      <div data-for="env">
+      <label class="row"><span>Blur</span><input type="range" data-opt="blur" min="0" max="1" step="0.01"><output></output></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Environment</legend>
+      <div class="pair env"><select id="env" aria-label="Environment"></select>
+        <label class="open">Load HDRI<input id="hdri" type="file" accept=".hdr,.exr,.jpg,.jpeg,.png"></label></div>
+      <label class="row"><span>Rotation</span><input type="range" data-opt="turn" min="0" max="360" step="1"><output></output></label>
+      <label class="row"><span>Intensity</span><input type="range" data-opt="ambient" min="0" max="3" step="0.05"><output></output></label>
+    </fieldset>
+    <fieldset>
+      <legend>Light</legend>
+      <label class="row"><span>Key light</span><input type="range" data-opt="key" min="0" max="3" step="0.05"><output></output></label>
+      <label class="row"><span>Exposure</span><input type="range" data-opt="exposure" min="-3" max="3" step="0.1"><output></output></label>
+      <label class="row"><span>Tone mapping</span><select data-opt="tone"><option value="linear">None</option><option value="aces">ACES filmic</option><option value="agx">AgX</option><option value="neutral">Neutral</option></select></label>
+      <label class="check"><input type="checkbox" data-opt="shadows">Shadows</label>
+    </fieldset>
+    <fieldset>
+      <legend>Guides</legend>
+      <label class="check"><input type="checkbox" data-opt="grid">Grid</label>
+      <label class="check"><input type="checkbox" data-opt="axes">World axes</label>
+      <label class="check"><input type="checkbox" data-opt="gnomon">Axis gnomon</label>
+      <label class="check"><input type="checkbox" data-opt="info">Model info</label>
+      <label class="check"><input type="checkbox" data-opt="names">Bone names</label>
+    </fieldset>
+    <fieldset>
+      <legend>Camera</legend>
+      <label class="row"><span>Field of view</span><input type="range" data-opt="fov" min="10" max="90" step="1"><output></output></label>
+    </fieldset>
+  </section>
+</aside>
+
+<footer id="timeline" aria-label="Timeline">
+  <div id="track"><canvas id="ruler" aria-hidden="true"></canvas><input id="time" type="range" min="0" max="1" step="any" value="0" aria-label="Frame"></div>
+  <div class="bar" id="transport">
+    <button id="first" class="square" title="First frame" aria-label="First frame"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3v10M13 3v10L6 8z"/></svg></button>
+    <button id="back" class="square" title="Previous frame (Left arrow)" aria-label="Previous frame"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M11 3v10L4 8z"/></svg></button>
+    <button id="play" class="square" title="Play (Space)" aria-label="Play"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path class="go" d="M4 2.5v11L13 8z"/><path class="halt" d="M4 3h3v10H4zM9 3h3v10H9z"/></svg></button>
+    <button id="next" class="square" title="Next frame (Right arrow)" aria-label="Next frame"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3v10l7-5z"/></svg></button>
+    <button id="last" class="square" title="Last frame" aria-label="Last frame"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M12 3v10M3 3v10l7-5z"/></svg></button>
+    <input id="frame" type="number" min="0" step="1" value="0" aria-label="Current frame">
+    <span id="length"></span>
+    <span class="space"></span>
+    <select id="clips" aria-label="Animation"></select>
+    <select id="speed" aria-label="Playback speed">
+      <option value="0.25">0.25×</option><option value="0.5">0.5×</option>
+      <option value="1" selected>1×</option><option value="2">2×</option>
+    </select>
   </div>
-  <div id="views" role="group" aria-label="View">
-    <button data-view="shaded" aria-pressed="true">Shaded</button>
-    <button data-view="wire" aria-pressed="false">Wire<span class="wide">frame</span></button>
-    <button data-view="bones" aria-pressed="false">Skeleton</button>
-    <button data-view="weights" aria-pressed="false">Weights</button>
-    <button data-view="attr" aria-pressed="false">Attributes</button>
-  </div>
-  <div id="motion">
-    <div id="clips" role="group" aria-label="Animation"></div>
-    <div id="transport">
-      <button id="play">Pause</button>
-      <input id="time" type="range" min="0" max="1" step="0.001" value="0" aria-label="Position in animation">
-      <select id="speed" aria-label="Playback speed">
-        <option value="0.25">0.25×</option><option value="0.5">0.5×</option>
-        <option value="1" selected>1×</option><option value="2">2×</option>
-      </select>
-    </div>
-  </div>
-</section>
+</footer>
 <script type="module" src="viewer.js"></script>
 </body>
 </html>

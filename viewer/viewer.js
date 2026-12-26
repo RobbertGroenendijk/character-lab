@@ -1,13 +1,13 @@
 import * as THREE from 'three';
 import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const $ = (id) => document.getElementById(id);
 const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 const CHARACTERS = 'characters/';
 const VERSION = new URL(import.meta.url).search; // ?v=..., added by tools/build_site.py
 const { AttributeView, visualisers, tidy: brief, RAMP: SCALE } = await import('./attributes.js' + VERSION);
+const { displayOptions } = await import('./display.js' + VERSION);
 
 function say(text) {
   $('message').textContent = text || '';
@@ -20,7 +20,7 @@ try {
   renderer = new THREE.WebGLRenderer({ canvas: $('stage'), antialias: true });
 } catch (e) {
   $('title').textContent = 'Not loaded';
-  $('controls').hidden = true;
+  $('timeline').hidden = $('view-bar').hidden = true;
   say('This browser has 3D graphics (WebGL) turned off. Turn on hardware acceleration or open the page in another browser.');
   throw e;
 }
@@ -29,14 +29,12 @@ renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(css('--paper'));
-scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
-scene.environmentIntensity = 0.45;
-
-const camera = new THREE.PerspectiveCamera(28, 1, 0.01, 200);
+// Two cameras: one with perspective, one without for the views along an axis.
+const lens = new THREE.PerspectiveCamera(28, 1, 0.01, 200), flat = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.01, 200);
+let camera = lens;
+let W = 1, H = 1; // the viewport in CSS pixels
 const orbit = new OrbitControls(camera, renderer.domElement);
 orbit.enableDamping = true;
-orbit.maxPolarAngle = Math.PI * 0.52;
 
 const key = new THREE.DirectionalLight('#ffffff', 2.4);
 key.castShadow = true;
@@ -51,16 +49,17 @@ floor.receiveShadow = true;
 // Lines are drawn about one pixel wide at any distance, and fade before they turn to noise.
 const grid = new THREE.Mesh(new THREE.CircleGeometry(1, 64).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({
   transparent: true, depthWrite: false, side: THREE.DoubleSide,
-  uniforms: { ink: { value: new THREE.Color(css('--ink')) }, step: { value: 1 }, middle: { value: new THREE.Vector2() }, reach: { value: 1 } },
+  uniforms: { ink: { value: new THREE.Color(css('--ink')) }, every: { value: 1 }, gridOn: { value: 1 }, axesOn: { value: 1 }, u: { value: new THREE.Vector3(1, 0, 0) }, v: { value: new THREE.Vector3(0, 0, 1) }, inkU: { value: new THREE.Color() }, inkV: { value: new THREE.Color() }, middle: { value: new THREE.Vector2() }, reach: { value: 1 } },
   vertexShader: `
+    uniform vec3 u; uniform vec3 v;
     varying vec2 at;
     void main() {
       vec4 world = modelMatrix * vec4(position, 1.0);
-      at = world.xz;
+      at = vec2(dot(world.xyz, u), dot(world.xyz, v));
       gl_Position = projectionMatrix * viewMatrix * world;
     }`,
   fragmentShader: `
-    uniform vec3 ink; uniform float step; uniform vec2 middle; uniform float reach;
+    uniform vec3 ink; uniform float every; uniform vec2 middle; uniform float reach; uniform float gridOn; uniform float axesOn; uniform vec3 inkU; uniform vec3 inkV;
     varying vec2 at;
     float lines(float size, float width) {
       vec2 cell = at / size, wide = fwidth(cell);
@@ -70,8 +69,12 @@ const grid = new THREE.Mesh(new THREE.CircleGeometry(1, 64).rotateX(-Math.PI / 2
     }
     void main() {
       float fade = 1.0 - smoothstep(0.25, 1.0, distance(at, middle) / reach);
-      float strength = max(lines(step, 0.9) * 0.5, lines(step * 0.1, 0.5) * 0.16);
-      gl_FragColor = vec4(ink, strength * fade);
+      float strength = max(lines(every, 0.9) * 0.5, lines(every * 0.1, 0.5) * 0.16) * gridOn;
+      // the two world axes that lie in this plane
+      vec2 axis = (1.0 - smoothstep(0.6, 1.6, abs(at) / max(fwidth(at), vec2(1e-6)))) * axesOn * 0.9;
+      vec3 c = mix(ink, inkV, step(0.01, axis.x));
+      c = mix(c, inkU, step(0.01, axis.y));
+      gl_FragColor = vec4(c, max(strength, max(axis.x, axis.y)) * fade);
       #include <colorspace_fragment>
     }`,
 }));
@@ -141,6 +144,7 @@ async function show(row, url) {
   group.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(group);
   frame(box);
+  model.fps = rateOf(clips);
 
   let tris = 0;
   for (const { geometry: g } of meshes) tris += (g.index ? g.index.count : g.attributes.position.count) / 3;
@@ -170,6 +174,7 @@ function standard(m) {
   for (const t of [m.map, m.normalMap]) if (t) t.anisotropy = 8; // keeps fine lines sharp at an angle
   return new THREE.MeshStandardMaterial({
     name: m.name, color: m.color, map: m.map, normalMap: m.normalMap, vertexColors: m.vertexColors,
+    polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1, // room for wires on top
     emissive: m.emissive, emissiveIntensity: m.emissiveIntensity, emissiveMap: m.emissiveMap,
     transparent: m.transparent, opacity: m.opacity, side: m.side,
     metalness: /metal/i.test(m.name) ? 0.85 : 0, // FBX has no field for it, so it goes by the name
@@ -182,7 +187,7 @@ function clear() {
   model.mixer.stopAllAction();
   scene.remove(model.group, model.overlay.group);
   const drop = (m) => { for (const v of Object.values(m)) if (v?.isTexture) v.dispose(); m.dispose(); };
-  for (const mesh of model.meshes) { mesh.userData.wire?.geometry.dispose(); mesh.userData.lines?.geometry.dispose(); mesh.geometry.dispose(); mesh.skeleton?.dispose(); each(mesh.userData.shaded, drop); }
+  for (const mesh of model.meshes) { mesh.userData.wire?.geometry.dispose(); mesh.userData.lines?.geometry.dispose(); mesh.geometry.dispose(); mesh.skeleton?.dispose(); each(mesh.userData.shaded, drop); if (mesh.userData.unlit) each(mesh.userData.unlit, (m) => m.dispose()); }
   model.overlay.group.traverse((o) => { o.geometry?.dispose(); o.material?.dispose(); });
   model = null;
 }
@@ -193,32 +198,119 @@ function frame(box) {
   const size = box.getSize(new THREE.Vector3());
   const mid = box.getCenter(new THREE.Vector3());
   const r = Math.max(size.x, size.y, size.z);
-  model.size = r;
-  model.mid = mid;
+  Object.assign(model, { size: r, mid, box, extent: size });
   floor.position.set(mid.x, box.min.y, mid.z);
   floor.scale.setScalar(r * 4);
   // One metre suits anything from a child to a horse; go up or down tenfold beyond that.
   const step = 10 ** Math.round(Math.log10(r / 1.8));
-  grid.position.copy(floor.position);
-  grid.scale.setScalar(r * 5);
-  grid.material.uniforms.step.value = step;
-  grid.material.uniforms.middle.value.set(mid.x, mid.z);
-  grid.material.uniforms.reach.value = r * 5;
+  grid.material.uniforms.every.value = step;
   model.grid = `${metres(step)} grid, fine lines ${metres(step / 10)}`;
   key.position.set(mid.x + r * 1.1, mid.y + r * 2, mid.z + r * 1.5);
   key.target.position.copy(mid);
   Object.assign(key.shadow.camera, { left: -r, right: r, top: r, bottom: -r, near: r * 0.1, far: r * 6 });
   key.shadow.camera.updateProjectionMatrix();
-  const half = THREE.MathUtils.degToRad(camera.fov / 2);
-  // Leave room for the title and controls; on narrow screens fit the width too.
-  const wide = size.x * 0.92 + size.z * 0.38; // as seen from the starting angle
-  const d = Math.max((size.y * 0.5) / Math.tan(half) * (innerWidth < 900 ? 2 : 1.75), (wide * 0.5) / (Math.tan(half) * camera.aspect) * 1.12 + size.z * 0.3);
-  camera.position.set(mid.x + d * 0.38, mid.y + d * 0.14, mid.z + d * 0.92);
-  camera.near = d / 100; camera.far = d * 20;
-  camera.updateProjectionMatrix();
+  setCamera(cam);
+}
+
+// ---------------------------------------------------------------- cameras
+// Each view along an axis looks from that side, without perspective.
+const SIDES = { top: [0, 1, 0], bottom: [0, -1, 0], front: [0, 0, 1], back: [0, 0, -1], right: [1, 0, 0], left: [-1, 0, 0] };
+const AXES = { x: '#f0556a', y: '#8ccf3f', z: '#4c96f5' };
+let cam = 'persp', half = 1;
+let moved = false; // once the reader has moved the camera, a resize leaves it alone
+orbit.addEventListener('start', () => { moved = true; });
+
+function setCamera(next) {
+  cam = next;
+  const side = SIDES[cam];
+  camera = side ? flat : lens;
+  orbit.object = camera;
+  // Turning would leave the axis, so in these views a drag moves instead.
+  orbit.enableRotate = !side;
+  orbit.mouseButtons.LEFT = side ? THREE.MOUSE.PAN : THREE.MOUSE.ROTATE;
+  orbit.touches.ONE = side ? THREE.TOUCH.PAN : THREE.TOUCH.ROTATE;
+  for (const b of $('cams').querySelectorAll('button')) {
+    const on = b.dataset.cam === cam;
+    b.setAttribute('aria-checked', on);
+    if (on) $('cam').firstElementChild.textContent = b.firstChild.textContent;
+  }
+  layGrid(side);
+  home();
+}
+
+function layGrid(side) {
+  const { u, v, inkU, inkV } = grid.material.uniforms;
+  const n = side ? side.findIndex((x) => x) : 1, [a, b] = [[2, 1], [0, 2], [0, 1]][n]; // the two axes in the plane
+  u.value.set(0, 0, 0).setComponent(a, 1);
+  v.value.set(0, 0, 0).setComponent(b, 1);
+  inkU.value.set(AXES['xyz'[a]]);
+  inkV.value.set(AXES['xyz'[b]]);
+  if (!model) return;
+  const { mid, box, size: r } = model;
+  grid.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(...(side ?? [0, 1, 0])));
+  grid.position.set(mid.x, box.min.y, mid.z);
+  if (side && cam !== 'top') { grid.position.copy(mid); grid.position.setComponent(n, side[n] > 0 ? box.min.getComponent(n) - r * 0.02 : box.max.getComponent(n) + r * 0.02); }
+  grid.scale.setScalar(r * (side ? 8 : 5));
+  grid.material.uniforms.reach.value = grid.scale.x;
+  grid.material.uniforms.middle.value.set(mid.getComponent(a), mid.getComponent(b));
+}
+
+/** Puts the whole model in view. */
+function home() {
+  moved = false;
+  if (!model) return shape();
+  const { mid, extent: e, size: r } = model, side = SIDES[cam];
   orbit.target.copy(mid);
-  orbit.minDistance = d * 0.15; orbit.maxDistance = d * 3;
+  if (side) {
+    const n = side.findIndex((x) => x), wide = n === 0 ? e.z : e.x, tall = n === 1 ? e.z : e.y;
+    half = Math.max(tall, wide * H / W) * 0.5 * 1.15;
+    flat.zoom = 1;
+    flat.near = r * 0.01; flat.far = r * 20;
+    flat.position.set(...side).multiplyScalar(r * 5).add(mid);
+    orbit.minDistance = 0; orbit.maxDistance = Infinity;
+    orbit.minZoom = 0.2; orbit.maxZoom = 60;
+  } else {
+    const tan = Math.tan(THREE.MathUtils.degToRad(lens.fov / 2));
+    const wide = e.x * 0.92 + e.z * 0.38; // as seen from the starting angle
+    const d = Math.max(e.y * 0.5 / tan, wide * 0.5 / (tan * W / H)) * 1.16 + e.z * 0.45;
+    lens.position.set(mid.x + d * 0.38, mid.y + d * 0.14, mid.z + d * 0.92);
+    lens.near = d / 100; lens.far = d * 20 + r * 10;
+    orbit.minDistance = d * 0.08; orbit.maxDistance = d * 4;
+  }
+  shape();
   orbit.update();
+}
+function shape() {
+  lens.aspect = W / H;
+  lens.updateProjectionMatrix();
+  Object.assign(flat, { left: -half * W / H, right: half * W / H, top: half, bottom: -half });
+  flat.updateProjectionMatrix();
+}
+
+// The small axis cross. Its ends open the view from that side.
+const balls = Object.entries({ x: 'right', y: 'top', z: 'front', '-x': 'left', '-y': 'bottom', '-z': 'back' }).map(([name, side]) => {
+  const NS = 'http://www.w3.org/2000/svg', letter = name.at(-1), g = document.createElementNS(NS, 'g');
+  const make = (tag, set) => { const o = document.createElementNS(NS, tag); for (const k in set) o.setAttribute(k, set[k]); g.append(o); return o; };
+  const minus = name.length > 1;
+  const line = minus ? null : make('line', { stroke: AXES[letter], 'stroke-width': 2 });
+  const ball = make('circle', { r: minus ? 5 : 8, fill: AXES[letter], 'fill-opacity': minus ? 0.35 : 1 });
+  const text = minus ? null : make('text', {});
+  if (text) text.textContent = letter.toUpperCase();
+  g.onclick = () => setCamera(cam === side ? 'persp' : side);
+  return { g, line, ball, text, dir: new THREE.Vector3(...SIDES[side]) };
+});
+const facing = new THREE.Quaternion();
+function updateGnomon() {
+  if (camera.quaternion.equals(facing) && $('gnomon').childElementCount) return;
+  facing.copy(camera.quaternion);
+  const back = facing.clone().invert();
+  for (const b of balls) {
+    const v = b.at = b.dir.clone().applyQuaternion(back), x = v.x * 29, y = -v.y * 29;
+    for (const [k, n] of [['cx', x], ['cy', y]]) b.ball.setAttribute(k, n);
+    b.line?.setAttribute('x2', x); b.line?.setAttribute('y2', y);
+    b.text?.setAttribute('x', x); b.text?.setAttribute('y', y);
+  }
+  $('gnomon').replaceChildren(...[...balls].sort((a, b) => a.at.z - b.at.z).map((b) => b.g));
 }
 
 // ---------------------------------------------------------------- skeleton overlay
@@ -237,9 +329,9 @@ function overlayFor(bones) {
   const flat = { depthTest: false, transparent: true };
   const round = { ...flat, map: disc, alphaTest: 0.3, sizeAttenuation: false };
   const lines = new THREE.LineSegments(attr(pairs.length * 2), new THREE.LineBasicMaterial(flat));
-  const dots = new THREE.Points(attr(bones.length), new THREE.PointsMaterial({ ...round, size: 10 * renderer.getPixelRatio() }));
+  const dots = new THREE.Points(attr(bones.length), new THREE.PointsMaterial({ ...round, size: 11 }));
   const accent = css('--accent');
-  const picked = new THREE.Points(attr(1), new THREE.PointsMaterial({ ...round, color: accent, size: 18 * renderer.getPixelRatio() }));
+  const picked = new THREE.Points(attr(1), new THREE.PointsMaterial({ ...round, color: accent, size: 18 }));
   // The highlighted bone is drawn as a solid shape towards each of its children.
   const most = Math.max(0, ...bones.map((b) => b.children.filter((c) => c.isBone).length));
   const shapes = new THREE.InstancedMesh(boneShape(), new THREE.MeshBasicMaterial({ ...flat, color: accent, opacity: 0.9 }), Math.max(most, 1));
@@ -305,31 +397,34 @@ function fillLabels() {
 
 function updateLabels() {
   const on = !!model?.overlay.group.visible;
-  $('labels').hidden = !on;
-  $('leads').toggleAttribute('hidden', !on);
-  if (!on) return;
+  const named = on && display.opt.names;
+  $('labels').hidden = !named;
+  $('leads').toggleAttribute('hidden', !named);
+  if (!named) { for (const l of labels) l.shown = false; return; }
   // Sizes can only be read while the names are on the page.
   if (labels.length && !labels[0].width) for (const l of labels) l.width = l.el.offsetWidth;
-  const top = document.querySelector('header').getBoundingClientRect().bottom;
-  const bottom = $('controls').getBoundingClientRect().top;
+  const top = 2, bottom = H - 2;
   p.copy(model.mid).project(camera);
-  const middle = (p.x + 1) / 2 * innerWidth;
+  const middle = (p.x + 1) / 2 * W;
+  // Names stay clear of the text and the axis cross in the corners.
   const taken = [];
+  if (display.opt.info) taken.push({ left: 0, up: 0, right: $('info').offsetWidth + 14, down: $('info').offsetHeight + 12 });
+  if (display.opt.gnomon) taken.push({ left: 0, up: H - 88, right: 88, down: H });
   let leads = '';
   // The highlighted bone picks its place first.
   const order = selected ? [...labels].sort((a, b) => (b.bone === selected) - (a.bone === selected)) : labels;
   for (const l of order) {
     p.setFromMatrixPosition(l.bone.matrixWorld).project(camera);
-    const x = (p.x + 1) / 2 * innerWidth, y = (1 - p.y) / 2 * innerHeight;
+    const x = (p.x + 1) / 2 * W, y = (1 - p.y) / 2 * H;
     const wasShown = l.shown;
     l.shown = false;
-    if (p.z < 1 && x > 0 && x < innerWidth && (view === 'bones' || l.bone === selected)) {
+    if (p.z < 1 && x > 0 && x < W && (view === 'bones' || l.bone === selected)) {
       const outward = x < middle - 6 ? -1 : 1;
       const box = (side, spot) => {
         const left = side > 0 ? x + GAP + spot.out : x - GAP - spot.out - l.width, up = y + spot.row * ROW - ROW / 2;
         return { left, up, right: left + l.width, down: up + ROW, side, spot };
       };
-      const free = (b) => b.left > 2 && b.right < innerWidth - 2 && b.up > top && b.down < bottom &&
+      const free = (b) => b.left > 2 && b.right < W - 2 && b.up > top && b.down < bottom &&
         !taken.some((t) => b.left < t.right + 3 && b.right + 3 > t.left && b.up < t.down && b.down > t.up);
       // Keep last frame's spot while it is free, so names do not jump about during an animation.
       let b = wasShown && l.side === outward ? box(l.side, l.spot) : null;
@@ -368,7 +463,7 @@ function select(bone) {
 
 // ---------------------------------------------------------------- views
 // The wireframe sits on a dark body, so only the lines on the near side show.
-const wire = new THREE.MeshBasicMaterial({ wireframe: true, transparent: true, opacity: 0.55 });
+const wire = new THREE.MeshBasicMaterial({ toneMapped: false, wireframe: true, transparent: true, opacity: 0.55 });
 const solid = new THREE.MeshStandardMaterial({ color: '#3a3b3e', roughness: 0.9, polygonOffset: true, polygonOffsetFactor: 1.5, polygonOffsetUnits: 2 });
 function wireOver(mesh) {
   if (!mesh.userData.wire) {
@@ -383,7 +478,9 @@ function wireOver(mesh) {
   return mesh.userData.wire;
 }
 const ghost = new THREE.MeshStandardMaterial({ color: '#ffffff', transparent: true, opacity: 0.35, depthWrite: false, roughness: 1 });
-const heat = new THREE.MeshBasicMaterial({ vertexColors: true });
+const heat = new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false });
+const clay = new THREE.MeshStandardMaterial({ color: '#b5b2ae', roughness: 0.75, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+const unlit = (m) => new THREE.MeshBasicMaterial({ color: m.color, map: m.map ?? m.emissiveMap, vertexColors: m.vertexColors, transparent: m.transparent, opacity: m.opacity, side: m.side });
 
 // Characters with separate armour (meshes named Armor_...) get a button to take it off.
 const isArmor = (mesh) => mesh.name.startsWith('Armor_');
@@ -396,32 +493,41 @@ $('armor').onclick = () => setArmor($('armor').getAttribute('aria-pressed') !== 
 function setView(next) {
   if (view === 'attr' && next !== 'attr') attributes.hide();
   view = next;
-  for (const b of $('views').children) b.setAttribute('aria-pressed', b.dataset.view === view);
+  for (const b of $('views').querySelectorAll('button')) {
+    const on = b.dataset.view === view;
+    b.setAttribute('aria-checked', on);
+    if (on) $('view').firstElementChild.textContent = b.firstChild.textContent;
+  }
+  $('attributes').hidden = view !== 'attr';
+  dock();
   if (!model) return;
-  const ink = css('--ink');
-  wire.color.set(ink);
+  const ink = display.ink();
+  wire.color.set(css('--ink'));
+  wire.opacity = view === 'wire' ? 0.55 : 0.16;
+  ghost.color.set(ink);
   // The all-bones weight view is pale, so its joints are drawn dark.
   const { lines, dots, group } = model.overlay;
   lines.material.color.set(ink);
-  dots.material.color.set(view === 'weights' && !selected ? css('--paper') : ink);
+  dots.material.color.set(view === 'weights' && !selected ? '#2e2e2e' : ink);
   group.visible = view === 'bones' || view === 'weights';
   lines.visible = view === 'bones';
   dots.material.opacity = view === 'weights' ? 0.75 : 1;
   $('hint').hidden = view !== 'weights' || !!selected;
-  $('attributes').hidden = view !== 'attr';
   if (view === 'attr') showAttributes();
   for (const mesh of model.meshes) {
     const g = mesh.geometry;
     if (view === 'weights') g.setAttribute('color', weightColors(mesh));
     else if (mesh.userData.colors) g.setAttribute('color', mesh.userData.colors);
     else g.deleteAttribute('color');
-    const m = { wire: solid, bones: ghost, weights: heat, attr: attributes.lines ? solid : attributes.skin }[view];
-    if (view === 'wire' || mesh.userData.wire) wireOver(mesh).visible = view === 'wire';
+    if (view === 'unlit') mesh.userData.unlit ??= each(mesh.userData.shaded, unlit);
+    const wired = view === 'wire' || view === 'shadedwire';
+    const m = { wire: solid, clay, bones: ghost, weights: heat, attr: attributes.lines ? solid : attributes.skin }[view];
+    if (wired || mesh.userData.wire) wireOver(mesh).visible = wired;
     // A mesh with several materials needs one entry per material slot.
-    mesh.material = !m ? mesh.userData.shaded : Array.isArray(mesh.userData.shaded) ? mesh.userData.shaded.map(() => m) : m;
+    if (view === 'unlit') mesh.material = mesh.userData.unlit;
+    else mesh.material = !m ? mesh.userData.shaded : Array.isArray(mesh.userData.shaded) ? mesh.userData.shaded.map(() => m) : m;
     mesh.castShadow = view !== 'wire';
   }
-  liftView();
 }
 
 // ---------------------------------------------------------------- attributes
@@ -482,7 +588,7 @@ $('fit').onclick = fitRange;
 const caster = new THREE.Raycaster();
 function readValue(e) {
   if (!attributes.attr) return;
-  caster.setFromCamera(new THREE.Vector2(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2), camera);
+  caster.setFromCamera(new THREE.Vector2(e.offsetX / W * 2 - 1, 1 - e.offsetY / H * 2), camera);
   for (const mesh of model.meshes) if (mesh.isSkinnedMesh) mesh.boundingSphere = null; // the pose may have changed
   const hit = caster.intersectObjects(model.meshes.filter((m) => m.visible), false)[0];
   $('readout').textContent = hit ? attributes.probe(hit) : attributes.about(attributes.attr) + '. Tap the model to read a value.';
@@ -524,11 +630,11 @@ renderer.domElement.addEventListener('pointerup', (e) => {
   if (!model || !down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;
   if (view === 'attr') return readValue(e);
   if (!model.overlay.group.visible) return;
-  const hit = labels.find((l) => l.shown && e.clientX > l.rect.left - 4 && e.clientX < l.rect.right + 4 && e.clientY > l.rect.up && e.clientY < l.rect.down);
+  const hit = labels.find((l) => l.shown && e.offsetX > l.rect.left - 4 && e.offsetX < l.rect.right + 4 && e.offsetY > l.rect.up && e.offsetY < l.rect.down);
   let best = hit?.bone ?? null, near = 26;
   if (!hit) for (const b of model.bones) {
     p.setFromMatrixPosition(b.matrixWorld).project(camera);
-    const d = Math.hypot((p.x + 1) / 2 * innerWidth - e.clientX, (1 - p.y) / 2 * innerHeight - e.clientY);
+    const d = Math.hypot((p.x + 1) / 2 * W - e.offsetX, (1 - p.y) / 2 * H - e.offsetY);
     if (d < near) { near = d; best = b; }
   }
   select(best === selected ? null : best);
@@ -537,18 +643,23 @@ renderer.domElement.addEventListener('pointerup', (e) => {
 // ---------------------------------------------------------------- animation
 const clipName = (c) => c.name.split('|').pop();
 
-function fillClips(preferred) {
-  $('motion').hidden = !model.clips.length;
-  $('clips').replaceChildren(...model.clips.map((clip) => {
-    const b = document.createElement('button');
-    b.textContent = clipName(clip);
-    b.onclick = () => { setPlaying(true); playClip(clip); };
-    return b;
-  }));
-  const first = model.clips.find((c) => clipName(c) === preferred) ?? model.clips[0];
-  if (first) playClip(first, 0);
+// Frames per second the file was made at, from the distance between its keys.
+function rateOf(clips) {
+  let gap = Infinity;
+  for (const c of clips) for (const { times: t } of c.tracks) for (let i = 1; i < Math.min(t.length, 50); i++) if (t[i] - t[i - 1] > 1e-3) gap = Math.min(gap, t[i] - t[i - 1]);
+  return [24, 25, 30, 48, 50, 60, 120].find((f) => Math.abs(1 / gap - f) < 0.3) ?? 30;
 }
 
+function fillClips(preferred) {
+  const { clips } = model, none = !clips.length;
+  $('clips').replaceChildren(...(none ? [new Option('No animation', '')] : clips.map((c, i) => new Option(clipName(c), i))));
+  for (const el of $('timeline').querySelectorAll('button, input, select')) el.disabled = none;
+  const first = clips.find((c) => clipName(c) === preferred) ?? clips[0];
+  if (first) playClip(first, 0); else { frames = 0; $('time').value = $('frame').value = 0; $('length').textContent = ''; drawRuler(); }
+}
+$('clips').onchange = (e) => { setPlaying(true); playClip(model.clips[e.target.value]); };
+
+let frames = 0; // the last frame of the clip on show
 function playClip(clip, fade = 0.25) {
   const next = model.mixer.clipAction(clip);
   if (next !== model.action) {
@@ -556,26 +667,66 @@ function playClip(clip, fade = 0.25) {
     if (model.action && fade) next.crossFadeFrom(model.action, fade); else model.action?.stop();
     model.action = next;
   }
-  $('time').value = model.action.time / clip.duration;
-  model.clips.forEach((c, i) => $('clips').children[i].setAttribute('aria-pressed', c === clip));
+  frames = Math.max(1, Math.round(clip.duration * model.fps));
+  $('time').max = $('frame').max = frames;
+  $('length').textContent = `of ${frames}, ${model.fps} fps`;
+  $('clips').value = model.clips.indexOf(clip);
+  drawRuler();
+  showTime();
+}
+function showTime() {
+  const at = model.action.time * model.fps;
+  $('time').value = at;
+  if (document.activeElement !== $('frame')) $('frame').value = Math.round(at);
 }
 
 function setPlaying(on) {
   playing = on;
-  $('play').textContent = on ? 'Pause' : 'Play';
+  $('play').classList.toggle('on', on);
+  $('play').setAttribute('aria-label', on ? 'Pause' : 'Play');
 }
 
-$('play').onclick = () => setPlaying(!playing);
-$('time').oninput = (e) => {
+/** Stops on a frame. */
+function goTo(frame) {
   if (!model?.action) return;
   setPlaying(false);
   // Finish any crossfade so scrubbing shows only the chosen clip.
   for (const c of model.clips) { const a = model.mixer.clipAction(c); if (a !== model.action) a.stop(); }
   model.action.stopFading().setEffectiveWeight(1);
-  model.action.time = e.target.value * model.action.getClip().duration * 0.9999;
+  frame = THREE.MathUtils.clamp(Math.round(frame) || 0, 0, frames);
+  model.action.time = Math.min(frame / model.fps, model.action.getClip().duration * 0.99999);
   model.mixer.update(0);
-};
-$('views').onclick = (e) => { const b = e.target.closest('[data-view]'); if (b) setView(b.dataset.view); };
+  showTime();
+}
+const step = (by) => goTo((Math.round($('time').valueAsNumber) + by + frames + 1) % (frames + 1));
+$('play').onclick = () => setPlaying(!playing);
+$('first').onclick = () => goTo(0);
+$('last').onclick = () => goTo(frames);
+$('back').onclick = () => step(-1);
+$('next').onclick = () => step(1);
+$('time').oninput = (e) => goTo(e.target.valueAsNumber);
+$('frame').onchange = (e) => { const f = e.target.valueAsNumber; e.target.blur(); goTo(f); };
+$('frame').onkeydown = (e) => { if (e.key === 'Enter') e.target.blur(); };
+
+// Frame numbers along the timeline, as many as fit.
+function drawRuler() {
+  const c = $('ruler'), g = c.getContext('2d'), k = Math.min(devicePixelRatio, 2), w = c.clientWidth, h = c.clientHeight;
+  c.width = w * k; c.height = h * k;
+  g.scale(k, k);
+  if (!frames) return;
+  const inset = (matchMedia('(pointer: coarse)').matches ? 14 : 8) / 2; // half the playhead
+  const x = (f) => inset + f / frames * (w - inset * 2);
+  const by = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000].find((n) => n / frames * w > 44) ?? frames;
+  const fine = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000].find((n) => n / frames * w > 5 && by % n === 0) ?? by;
+  g.font = '11px system-ui, sans-serif';
+  g.strokeStyle = g.fillStyle = css('--soft');
+  for (let f = 0; f <= frames; f += fine) {
+    const big = f % by === 0, px = Math.round(x(f)) + 0.5;
+    g.globalAlpha = big ? 0.9 : 0.35;
+    g.beginPath(); g.moveTo(px, h); g.lineTo(px, h - (big ? 11 : 6)); g.stroke();
+    if (big) { g.textAlign = f === 0 ? 'left' : x(f) > w - 16 ? 'right' : 'center'; g.fillText(f, f === 0 ? 3 : x(f) > w - 16 ? w - 3 : px, h - 15); }
+  }
+}
 
 // ---------------------------------------------------------------- characters
 let cast = [];
@@ -624,13 +775,61 @@ function markCurrent(name) {
   }
 }
 
-function openMenu(on) {
-  $('menu').hidden = !on;
-  $('pick').setAttribute('aria-expanded', on);
+const lists = [...document.querySelectorAll('.drop')].map((button) => ({ button, list: $(button.getAttribute('aria-controls')) }));
+function openList(which) { // a list, or null to close all
+  for (const { button, list } of lists) {
+    list.hidden = list !== which;
+    button.setAttribute('aria-expanded', list === which);
+  }
+  const box = which?.getBoundingClientRect();
+  if (box) which.style.maxHeight = `${innerHeight - box.top - 12}px`;
 }
-$('pick').onclick = () => openMenu($('menu').hidden);
-addEventListener('pointerdown', (e) => { if (!e.target.closest('#menu, #pick')) openMenu(false); });
-addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('menu').hidden) { openMenu(false); $('pick').focus(); } });
+for (const { button, list } of lists) {
+  button.onclick = () => openList(list.hidden ? list : null);
+  list.addEventListener('keydown', (e) => {
+    const by = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+    if (!by) return;
+    e.preventDefault();
+    const all = [...list.querySelectorAll('button, summary')].filter((b) => b.offsetParent);
+    all[(all.indexOf(document.activeElement) + by + all.length) % all.length].focus();
+  });
+}
+const openMenu = (on) => openList(on ? $('menu') : null);
+$('views').onclick = (e) => { const b = e.target.closest('[data-view]'); if (b) { openList(null); setView(b.dataset.view); } };
+$('cams').onclick = (e) => { const b = e.target.closest('[data-cam]'); if (b) { openList(null); setCamera(b.dataset.cam); } };
+addEventListener('pointerdown', (e) => { if (!e.target.closest('.list, .drop')) openList(null); });
+
+function openOptions(on) {
+  $('options').hidden = !on;
+  $('display').setAttribute('aria-expanded', on);
+  dock();
+}
+function dock() {
+  const a = !$('attributes').hidden, o = !$('options').hidden;
+  $('dock').hidden = !a && !o;
+  $('dock').classList.toggle('both', a && o);
+}
+$('display').onclick = () => openOptions($('options').hidden);
+$('close').onclick = () => { openOptions(false); $('display').focus(); };
+$('home').onclick = home;
+$('grid-toggle').onclick = () => display.set('grid', !display.opt.grid);
+
+// A clicked button gives the keyboard back, so Space plays instead of pressing it again.
+addEventListener('click', (e) => { if (e.detail) e.target.closest?.('button')?.blur(); });
+
+// Keys follow Houdini where it has one.
+const KEYS = {
+  ' ': () => $('play').click(), ArrowUp: () => $('play').click(), ArrowLeft: () => step(-1), ArrowRight: () => step(1),
+  w: () => setView(view === 'wire' ? 'shaded' : 'wire'), d: () => $('display').click(), g: () => $('grid-toggle').click(), f: home, h: home,
+  1: () => setCamera('persp'), 2: () => setCamera('top'), 3: () => setCamera('front'), 4: () => setCamera('right'),
+};
+addEventListener('keydown', (e) => {
+  const open = lists.find(({ list }) => !list.hidden);
+  if (e.key === 'Escape' && open) { openList(null); open.button.focus(); return; }
+  if (e.ctrlKey || e.metaKey || e.altKey || open || e.target.closest('input, select, summary') || (e.key === ' ' && e.target.closest('button'))) return;
+  const act = KEYS[e.key.length === 1 ? e.key.toLowerCase() : e.key];
+  if (act) { e.preventDefault(); act(); }
+});
 
 function pick(name) {
   const row = cast.find((r) => r.Name === name) ?? cast[0];
@@ -639,40 +838,59 @@ function pick(name) {
   return show(row, CHARACTERS + row.Fbx + VERSION);
 }
 
-$('file').onchange = async (e) => {
-  const file = e.target.files[0];
-  e.target.value = '';
-  if (!file) return;
+async function openFile(file) {
   const url = URL.createObjectURL(file);
   const title = file.name.replace(/\.fbx$/i, '').replace(/^SK_/, '');
   const ok = await show({ Title: title }, url);
   URL.revokeObjectURL(url);
   if (ok) markCurrent(null);
-};
+}
+$('file').onchange = (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) openFile(f); };
+// Files can be dropped on the viewport too: a model or a panorama.
+const field = $('viewport');
+for (const kind of ['dragover', 'dragleave', 'drop']) field.addEventListener(kind, (e) => {
+  e.preventDefault();
+  field.classList.toggle('dropping', kind === 'dragover');
+  const f = kind === 'drop' && e.dataTransfer.files[0];
+  if (f) /\.fbx$/i.test(f.name) ? openFile(f) : display.open(f);
+});
 addEventListener('hashchange', () => pick(decodeURIComponent(location.hash.slice(1))));
 
 // ---------------------------------------------------------------- loop
+const display = displayOptions({
+  renderer, scene, key, floor, say,
+  changed(opt, name, ink) {
+    const g = grid.material.uniforms;
+    g.ink.value.set(ink);
+    g.gridOn.value = +opt.grid;
+    g.axesOn.value = +opt.axes;
+    $('grid').hidden = !opt.grid;
+    if (lens.fov !== opt.fov) { lens.fov = opt.fov; home(); }
+    if (/back|colour|top|bottom|all/.test(name) && model) setView(view); // bones and lines take the ink colour
+  },
+});
+display.start();
+
 function resize() {
-  renderer.setSize(innerWidth, innerHeight, false);
-  liftView();
+  const w = field.clientWidth, h = field.clientHeight;
+  if (w === W && h === H || !w || !h) return;
+  W = w; H = h;
+  renderer.setSize(W, H, false);
+  drawRuler();
+  if (moved) shape(); else home();
 }
-function liftView() {
-  // Lift the character clear of the controls: on phones, and above the attribute panel.
-  const lift = (innerWidth < 900 ? Math.round(innerHeight * 0.05) : 0) + (view === 'attr' ? 60 : 0);
-  camera.setViewOffset(innerWidth, innerHeight, 0, lift, innerWidth, innerHeight);
-  camera.aspect = innerWidth / innerHeight;
-  camera.updateProjectionMatrix();
-}
-addEventListener('resize', resize);
 resize();
 setPlaying(playing);
 
 renderer.setAnimationLoop(() => {
   const dt = Math.min(clock.getDelta(), 0.1);
+  resize();
   orbit.update();
+  camera.updateMatrixWorld();
+  updateGnomon();
   if (model) {
     if (playing) model.mixer.update(dt * Number($('speed').value));
-    if (model.action && playing) $('time').value = model.action.time / model.action.getClip().duration;
+    if (model.action && playing) showTime();
     model.group.updateMatrixWorld(true);
     updateOverlay();
     updateLabels();

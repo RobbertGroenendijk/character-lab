@@ -63,6 +63,13 @@ class Rig:
                 m.bone(n + S, p, j[a] * x, j[b] * x, h)
         return j
 
+    def chain(self, bones, sides=('',)):
+        """Bones for any other body. bones: (name, parent, at, to, hint); with sides L and R, '*' in a name becomes the side."""
+        for S in sides:
+            x = vec(-1 if S == 'R' else 1, 1, 1)
+            for n, p, a, b, *h in bones:
+                self.m.bone(n.replace('*', S), p and p.replace('*', S), vec(*a) * x, vec(*b) * x, h[0] if h else (0, 1, 0))
+
     # ------------------------------------------------------------ bodies
     def core(self, part, chart, t0, t1, grow, w, rows=10, sides=20, mat='black', rib=.008):
         """A dark ribbed body. w: a bone, or a function from t to weights."""
@@ -148,6 +155,33 @@ class Rig:
         for q in (norm(u + v), norm(u - v)):
             part.block(at + ax * depth * .8, q, ax, (r * 1.7, depth * .34, r * .24), 'orange', bone, .1)
 
+    def joint(self, at, r, wide, bone, axis=(1, 0, 0), ring='orange', part=None):
+        """A drum with a disc on both ends."""
+        L, ax, at = part or self.L, norm(axis), vec(*at)
+        L.lathe(at - ax * wide / 2, ax, [(0, 0, 'dark'), (0, r * .92, 'steel'), (wide, r * .92, 'steel'), (wide, 0, 'dark')], bone, 22)
+        for q in (1, -1):
+            L.disc(at + ax * q * wide * .46, ax * q, r, bone, min(.05, r * .6), ring, 24)
+
+    def cap(self, at, r, mat, bone='clavicle_L', axis=(0, 1, 0)):
+        """A round hatch that closes the top of a shell."""
+        self.L.lathe(vec(*at), axis, [(-.02, r, mat), (r * .10, r * .97, mat), (r * .24, r * .78, mat), (r * .30, r * .52, 'dark'), (r * .26, r * .48, 'dark'), (r * .26, r * .40, mat), (r * .34, r * .34, mat), (r * .34, 0, mat)], bone, 24)
+
+    def paw(self, at, bone, parent, colour, size=1.0, toes=(-1, 0, 1), spread=.26, reach=.27):
+        """Blade toes that fan out from the ball of the foot."""
+        at, L, s = vec(*at), self.L, size
+        for k in toes:
+            d = norm(vec(np.sin(k * spread), 0, np.cos(k * spread)))
+            a = at + vec(k * .052 * s, 0, 0)
+            up = vec(0, 1, 0)
+            R3 = np.stack([np.cross(up, d), up, d], 1)
+            c = Chart([(-.05 * s, 0, -.030 * s, .036 * s, .036 * s, .046 * s, .034 * s, 2.5), (.06 * s, 0, -.036 * s, .041 * s, .041 * s, .044 * s, .034 * s, 2.6), (reach * .68 * s, 0, -.052 * s, .031 * s, .031 * s, .030 * s, .026 * s, 2.5),
+                       (reach * s, 0, -.072 * s, .012 * s, .012 * s, .012 * s, .012 * s, 2.3)], 'z', move=a, turn=R3)
+            self.plate('Toe%s%d' % (parent[:2].title(), k + 2), bone, c, [(0, .028 * s), (56, .028 * s), (88, .062 * s), (84, reach * .66 * s), (54, reach * .92 * s), (0, reach * .96 * s)], 'a', half=True, lift=.010 * s, flat=.3, thick=.014, facet=(.009 * s, .007 * s), marks=.3,
+                       colour=colour, seams=[[(-110, reach * .5 * s), (-20, reach * .45 * s), (20, reach * .45 * s), (110, reach * .5 * s)]], steps=False)
+            t = np.arange(14) * TWO / 14
+            L.loft([c.at(t, np.full(14, q), -.003) for q in np.linspace(-.04, reach * .985, 8) * s], 'dark', bone, smooth=.6)
+            L.lathe(a + vec(0, -.022 * s, 0) - R3[:, 0] * .040 * s, R3[:, 0], [(0, 0, 'steel'), (0, .030 * s, 'chrome'), (.080 * s, .030 * s, 'chrome'), (.080 * s, 0, 'steel')], bone, 16)
+
     # ------------------------------------------------------------ hands
     def link(self, a, b, up, w, h, bone, tip=False, skin=('chrome', 'steel', 'dark'), joint='chrome'):
         L = self.L
@@ -208,7 +242,7 @@ class Rig:
                     out['%s_%02d_%s' % (f, q, S)] = (0, 0, -s * (3 + 3 * wave(2, 1.2 + .4 * i + .3 * s)))
         return out
 
-    def export(self, here, preview=False, sink=.009, amount=1.0, look=None):
+    def export(self, here, preview=False, sink=.009, amount=1.0, look=None, move=None, planted=(('thigh_', 'calf_', 'foot_'),)):
         cm, bones, m, K = 100.0, [], self.m, self.K
         K.finish()
         for b in m.bones:
@@ -258,7 +292,7 @@ class Rig:
             for s, tag in ((1, ''),) if k == 'C' else ((1, '_L'), (-1, '_R')):
                 add('Body_Inside' + tag, b.V, b.F, b.N, b.st, b.mats, b.W, s)
         shift = lambda p: vec(.014 * np.sin(p), .006 * np.sin(2 * p) - sink, .005 * np.sin(p - .9))
-        clip = bake_motion(m, lambda p: self.move(p, amount), shift, [('thigh_' + S, 'calf_' + S, 'foot_' + S) for _, S in SIDES])
+        clip = bake_motion(m, move or (lambda p: self.move(p, amount)), shift, [tuple(n + S for n in q) for q in planted for _, S in SIDES])
         clip['pos'] = {k: v * cm for k, v in clip['pos'].items()}
         used = {x for q in meshes for x in q.mats}
         path = os.path.join(out, 'SK_%s.fbx' % self.name)

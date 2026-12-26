@@ -122,6 +122,8 @@ def occluders(K):
         if both:
             T.append(V[t] * (-1, 1, 1))
     for p in K.plates:
+        if getattr(p, 'aside', False):  # one-sided parts would shade the other side too, as both share a texture
+            continue
         add(p.V, p.F, p.mirror)
         if p.parts.F:
             add(p.parts.V, p.parts.F, p.mirror)

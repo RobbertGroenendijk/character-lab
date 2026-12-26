@@ -2,7 +2,7 @@
 //
 // The 3D loader keeps only what it needs to draw. This reads the same file again and finds every layer:
 // normals, UVs, colours, creases and so on, and the user data layer where programs such as Houdini put
-// their own attributes. geometry.userData.fbx (added to FBXLoader.js) links triangles to FBX corners.
+// their own attributes. geometry.userData.source (added to FBXLoader.js) links triangles to FBX corners.
 import * as THREE from 'three';
 import * as fflate from 'three/addons/libs/fflate.module.js';
 
@@ -163,7 +163,7 @@ export function collect(root, meshes) {
     found.get(key).domains.add(source.domain);
   };
 
-  for (const id of new Set(meshes.map((m) => m.geometry.userData.fbx?.id))) {
+  for (const id of new Set(meshes.map((m) => m.geometry.userData.source?.id))) {
     const geo = objects.get(id);
     if (!geo) continue;
     const signed = open(prop(geo, 'PolygonVertexIndex')) ?? [];
@@ -269,6 +269,62 @@ export function collect(root, meshes) {
   return { list, shapes };
 }
 
+/** The same for the other formats, from what their reader put on each mesh. There every vertex is a point. */
+export function collectBuffers(meshes) {
+  const found = new Map(), shapes = new Map(), steps = (n) => Uint32Array.from({ length: n }, (_, i) => i);
+  const add = (id, group, name, source) => {
+    const text = typeof source.values[0] === 'string';
+    source.kind ??= text ? 'text' : source.size === 1 ? 'number' : source.size === 2 ? 'uv' : source.size === 3 ? 'vector' : 'list';
+    const key = [group, name, source.kind, source.size].join('|');
+    if (!found.has(key)) found.set(key, { name, group, kind: source.kind, size: source.size, domain: source.domain, domains: new Set(), on: new Map() });
+    found.get(key).on.set(id, source);
+    found.get(key).domains.add(source.domain);
+  };
+  for (const mesh of meshes) {
+    const g = mesh.geometry, n = g.attributes.position.count, id = mesh.uuid, all = steps(n), skin = {};
+    // a mesh of its own even where two share their points: object properties differ
+    if (g.userData.source) { mesh.geometry = g.clone(); mesh.geometry.userData = {}; }
+    mesh.geometry.userData.source = { id, corners: all, transform: new THREE.Matrix4() };
+    shapes.set(id, { point: all, face: g.index ? null : all.map((v) => Math.floor(v / 3)), edges: [], sizes: { corner: n, point: n, object: 1 } });
+    for (const [name, a] of Object.entries(g.attributes)) {
+      if (name === 'shown' || a.count !== n) continue;
+      const size = a.itemSize, direct = !a.isInterleavedBufferAttribute && !a.normalized;
+      const values = direct ? a.array : Float32Array.from({ length: n * size }, (_, i) => a.getComponent(Math.floor(i / size), i % size));
+      const source = { values, index: null, size, domain: 'point' };
+      if (/^skin(Index|Weight)$/.test(name)) skin[name] = values;
+      else if (name === 'position') add(id, 'Structure', 'Position', source);
+      else if (name === 'normal') add(id, 'Normals', 'Normal', source);
+      else if (name === 'tangent') add(id, 'Normals', 'Tangent', { ...source, values: Float32Array.from({ length: n * 3 }, (_, i) => a.getComponent(Math.floor(i / 3), i % 3)), size: 3 });
+      else if (/^uv\d?$/.test(name)) add(id, 'UVs', 'UV ' + (+(name[2] ?? 0) + 1), source);
+      else if (/^texcoord_\d$/.test(name)) add(id, 'UVs', 'UV ' + (+name[9] + 1), source);
+      else if (/^color(_\d)?$/.test(name)) add(id, 'Colours', 'Colour ' + (+(name[6] ?? 0) + 1), { ...source, kind: 'color' });
+      else add(id, 'User data', name, source);
+    }
+    if (skin.skinIndex && skin.skinWeight) {
+      const who = new Array(n), total = new Float32Array(n), many = new Uint8Array(n);
+      for (let v = 0; v < n; v++) {
+        let most = 0;
+        who[v] = 'none';
+        for (let k = v * 4; k < v * 4 + 4; k++) { const w = skin.skinWeight[k]; if (w <= 0) continue; total[v] += w; many[v]++; if (w > most) { most = w; who[v] = mesh.skeleton?.bones[skin.skinIndex[k]]?.name || 'bone ' + skin.skinIndex[k]; } }
+      }
+      add(id, 'Skin', 'Strongest bone', { values: who, size: 1, domain: 'point' });
+      add(id, 'Skin', 'Bones per point', { values: many, size: 1, domain: 'point' });
+      add(id, 'Skin', 'Total weight', { values: total, size: 1, domain: 'point' });
+    }
+    const m = mesh.userData.shaded ?? mesh.material;
+    if (!Array.isArray(m)) add(id, 'Surface', 'Material', { values: [m.name || 'no name'], size: 1, domain: 'object' });
+    // extras on the object, or on the group right above it
+    for (const holder of [mesh.parent, mesh]) for (const [name, v] of Object.entries(holder?.userData ?? {})) {
+      const values = Array.isArray(v) ? v : [v];
+      if (/^(shaded|colors|wire|lines|unlit|name)$/.test(name) || !values.length || values.length > 4 || !(values.every(Number.isFinite) || (values.length === 1 && /^(string|boolean)$/.test(typeof v)))) continue;
+      add(id, 'Object properties', name, { values: values.map((x) => (typeof x === 'boolean' ? String(x) : x)), size: values.length, domain: 'object' });
+    }
+    add(id, 'Structure', 'Point number', { values: all, size: 1, domain: 'point' });
+    add(id, 'Structure', 'Object', { values: [mesh.name || mesh.parent?.name || 'no name'], size: 1, domain: 'object' });
+  }
+  return { list: [...found.values()].sort((a, b) => GROUPS.indexOf(a.group) - GROUPS.indexOf(b.group)), shapes };
+}
+
 // Some programs split a vector into v.x, v.y, v.z or v[0], v[1], v[2]. Offer the whole as well.
 function joined(parts) {
   const sets = new Map(), out = [];
@@ -289,7 +345,7 @@ function joined(parts) {
 
 // ================================================================ reading one value
 const slot = (layout, source, corner) => {
-  const i = { corner, point: layout.point[corner], face: layout.face[corner], object: 0 }[source.domain];
+  const i = { corner, point: layout.point[corner], face: layout.face?.[corner], object: 0 }[source.domain];
   return (source.index ? source.index[i] : i) * source.size;
 };
 
@@ -370,7 +426,7 @@ export class AttributeView {
   load(model) {
     if (this.model === model) return;
     this.model = model;
-    ({ list: this.list, shapes: this.shapes } = collect(parse(model.buffer), model.meshes));
+    ({ list: this.list, shapes: this.shapes } = model.kind === 'fbx' ? collect(parse(model.buffer), model.meshes) : collectBuffers(model.meshes));
     this.attr = this.list[0] ?? null;
     this.how = null;
   }
@@ -393,7 +449,7 @@ export class AttributeView {
     const tint = mode === 'colour' ? this.tint(attr) : null;
     for (const mesh of this.model.meshes) {
       this.drop(mesh);
-      const { corners } = mesh.geometry.userData.fbx ?? {}, id = mesh.geometry.userData.fbx?.id;
+      const { corners } = mesh.geometry.userData.source ?? {}, id = mesh.geometry.userData.source?.id;
       const layout = this.shapes.get(id), source = attr.on.get(id);
       if (lines) { if (source && layout) this.draw(mesh, layout, source, mode, high); continue; }
       const out = new Float32Array(mesh.geometry.attributes.position.count * 4);
@@ -447,7 +503,7 @@ export class AttributeView {
 
   /** Edges or arrows, as thin triangles that a wireframe draws as lines, so they follow the skin. */
   draw(mesh, layout, source, mode, longest) {
-    const g = mesh.geometry, { corners, transform } = g.userData.fbx;
+    const g = mesh.geometry, { corners, transform } = g.userData.source;
     const from = [], to = [], value = [];
     if (mode === 'edges') {
       const vertex = new Int32Array(layout.point.length).fill(-1);
@@ -513,12 +569,12 @@ export class AttributeView {
 
   /** What is stored under a tap. hit: a raycast result. */
   probe(hit) {
-    const { fbx } = hit.object.geometry.userData, layout = this.shapes.get(fbx?.id), source = this.attr.on.get(fbx?.id);
+    const { source: fbx } = hit.object.geometry.userData, layout = this.shapes.get(fbx?.id), source = this.attr.on.get(fbx?.id);
     if (!layout) return '';
     const vertex = [hit.face.a, hit.face.b, hit.face.c], near = [0, 1, 2].sort((a, b) => hit.barycoord.getComponent(b) - hit.barycoord.getComponent(a));
     const corner = fbx.corners[vertex[near[0]]], other = fbx.corners[vertex[near[1]]];
     let i = source && source.domain !== 'edge' ? slot(layout, source, corner) : -1;
-    let where = `point ${layout.point[corner]}, face ${layout.face[corner]}`;
+    let where = `point ${layout.point[corner]}${layout.face ? `, face ${layout.face[corner]}` : ''}`;
     if (source?.domain === 'edge') {
       const pair = [layout.point[corner], layout.point[other]].sort().join();
       for (let e = 0; e < layout.edges.length; e++) if (ends(layout, e).map((c) => layout.point[c]).sort().join() === pair) { i = (source.index ? source.index[e] : e) * source.size; where = `edge ${e}`; break; }

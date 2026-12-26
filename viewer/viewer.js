@@ -1,5 +1,4 @@
 import * as THREE from 'three';
-import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 const $ = (id) => document.getElementById(id);
@@ -8,6 +7,8 @@ const CHARACTERS = 'characters/';
 const VERSION = new URL(import.meta.url).search; // ?v=..., added by tools/build_site.py
 const { AttributeView, visualisers, tidy: brief, RAMP: SCALE } = await import('./attributes.js' + VERSION);
 const { displayOptions } = await import('./display.js' + VERSION);
+const { windows } = await import('./windows.js' + VERSION);
+const { openModel, kindOf, FORMATS } = await import('./formats.js' + VERSION);
 
 function say(text) {
   $('message').textContent = text || '';
@@ -88,40 +89,38 @@ let selected = null;   // the highlighted bone
 let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
 let request = 0;
 const clock = new THREE.Clock();
-const loader = new FBXLoader();
 
 // ---------------------------------------------------------------- loading
-async function show(row, url) {
+async function show(row, source) {
   const id = ++request;
   say('Loading ' + row.Title);
-  let group, buffer;
+  let opened;
   try {
-    const answer = await fetch(url);
-    if (!answer.ok) throw new Error(answer.status);
-    buffer = await answer.arrayBuffer(); // kept, so its attributes can be read later
-    group = loader.parse(buffer, THREE.LoaderUtils.extractUrlBase(url));
+    opened = await openModel(source, { renderer, late: () => { if (id === request) showMissing(opened?.missing); } });
   } catch (e) {
     console.error(e);
     if (id === request) {
       if (!model) $('title').textContent = 'Not loaded';
-      say(`${row.Title} could not be opened. Export it again as an FBX of version 7 or later.`);
+      // without its pictures a model still opens, so those are not what it needs
+      const lost = [...(e.missing ?? [])].filter((n) => !/\.(png|jpe?g|webp|ktx2|tga|avif)$/i.test(n)), format = FORMATS[kindOf(source.main?.name ?? source.url)]?.name;
+      say(lost.length ? `${row.Title} needs ${lost.slice(0, 3).join(', ')}${lost.length > 3 ? ' and more' : ''}. Choose those files together with it.` : `${row.Title} could not be opened as ${format}. Export it again and try once more.`);
     }
     return false;
   }
   if (id !== request) return false;
+  const { group, buffer, kind } = opened;
 
   const meshes = [];
-  group.traverse((o) => { if (o.isMesh) meshes.push(o); });
-  if (!meshes.length) {
-    say(`${row.Title} has no mesh in it.`);
+  let points = 0;
+  group.traverse((o) => { if (o.isMesh) meshes.push(o); else if (o.isPoints || o.isLine) points += o.geometry.attributes.position?.count ?? 0; });
+  if (!meshes.length && !points) {
+    say(`${row.Title} has nothing in it to show.`);
     return false;
   }
 
   clear();
-  // Show every file at real size in metres, whatever unit it was exported in.
-  group.scale.multiplyScalar((group.userData.unitScaleFactor ?? 1) / 100);
   // FBXLoader makes a copy of a bone for every mesh that uses it, nested inside the first. Keep one of each.
-  const outer = (b) => { while (b.parent?.isBone && b.parent.ID === b.ID) b = b.parent; return b; };
+  const outer = (b) => { while (b.ID !== undefined && b.parent?.isBone && b.parent.ID === b.ID) b = b.parent; return b; };
   for (const { skeleton } of meshes) if (skeleton) skeleton.bones = skeleton.bones.map(outer);
   const bones = [];
   group.traverse((o) => { if (o.isBone && outer(o) === o) bones.push(o); });
@@ -137,9 +136,9 @@ async function show(row, url) {
   }
   scene.add(group);
 
-  const clips = group.animations.filter((c) => c.duration > 0.01);
+  const clips = opened.clips.filter((c) => c.duration > 0.01);
   selected = null;
-  model = { title: row.Title, group, buffer, meshes, bones, clips, mixer: new THREE.AnimationMixer(group), action: null, overlay: overlayFor(bones) };
+  model = { title: row.Title, kind, file: (source.main?.name ?? source.url).split('/').pop().split('?')[0], unitless: opened.unitless, group, buffer, meshes, bones, clips, mixer: new THREE.AnimationMixer(group), action: null, overlay: overlayFor(bones) };
   scene.add(model.overlay.group);
   group.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(group);
@@ -150,8 +149,9 @@ async function show(row, url) {
   for (const { geometry: g } of meshes) tris += (g.index ? g.index.count : g.attributes.position.count) / 3;
   $('title').textContent = row.Title;
   $('grid').textContent = model.grid;
-  $('facts').textContent = `${box.getSize(new THREE.Vector3()).y.toFixed(2)} m tall, ` +
-    `${Math.round(tris).toLocaleString('en')} triangles, ${bones.length ? bones.length + (bones.length > 1 ? ' bones' : ' bone') : 'no skeleton'}`;
+  $('facts').textContent = `${+model.extent.y.toPrecision(3)} ${model.unitless ? 'units' : 'm'} tall, ` +
+    `${tris || !points ? Math.round(tris).toLocaleString('en') + ' triangles' : points.toLocaleString('en') + ' points'}, ${bones.length ? bones.length + (bones.length > 1 ? ' bones' : ' bone') : 'no skeleton'}`;
+  showMissing(opened.missing);
   document.title = `${row.Title} in the character viewer`;
 
   fillLabels();
@@ -166,16 +166,22 @@ async function show(row, url) {
   return true;
 }
 
+function showMissing(names) {
+  $('missing').hidden = !names?.size;
+  if (names?.size) $('missing').textContent = `Not found: ${[...names].slice(0, 3).join(', ')}${names.size > 3 ? ` and ${names.size - 3} more` : ''}`;
+}
+
 const each = (m, fn) => (Array.isArray(m) ? m.map(fn) : fn(m));
 
 function standard(m) {
   for (const t of [m.map, m.normalMap]) if (t) t.anisotropy = 8; // keeps fine lines sharp at an angle
+  if (m.isMeshStandardMaterial) return Object.assign(m, { polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }); // glTF brings the real thing
   return new THREE.MeshStandardMaterial({
     name: m.name, color: m.color, map: m.map, normalMap: m.normalMap, vertexColors: m.vertexColors,
     polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1, // room for wires on top
     emissive: m.emissive, emissiveIntensity: m.emissiveIntensity, emissiveMap: m.emissiveMap,
-    transparent: m.transparent, opacity: m.opacity, side: m.side,
-    metalness: /metal/i.test(m.name) ? 0.85 : 0, // FBX has no field for it, so it goes by the name
+    transparent: m.transparent, opacity: m.opacity, alphaTest: m.alphaTest, side: m.side, flatShading: m.flatShading,
+    metalness: /metal/i.test(m.name) ? 0.85 : 0, // these formats have no field for it, so it goes by the name
     roughness: m.shininess ? THREE.MathUtils.clamp(1 - Math.sqrt(m.shininess) / 10, 0.05, 1) : 0.8,
   });
 }
@@ -202,7 +208,8 @@ function frame(box) {
   // One metre suits anything from a child to a horse; go up or down tenfold beyond that.
   const step = 10 ** Math.round(Math.log10(r / 1.8));
   grid.material.uniforms.every.value = step;
-  model.grid = `${metres(step)} grid, fine lines ${metres(step / 10)}`;
+  const length = model.unitless ? (n) => `${+n.toPrecision(2)} unit` : metres;
+  model.grid = `${length(step)} grid, fine lines ${length(step / 10)}`;
   key.position.set(mid.x + r * 1.1, mid.y + r * 2, mid.z + r * 1.5);
   key.target.position.copy(mid);
   Object.assign(key.shadow.camera, { left: -r, right: r, top: r, bottom: -r, near: r * 0.1, far: r * 6 });
@@ -470,8 +477,10 @@ function wireOver(mesh) {
     const g = mesh.geometry, plain = new THREE.BufferGeometry();
     for (const k of ['position', 'skinIndex', 'skinWeight']) if (g.attributes[k]) plain.setAttribute(k, g.attributes[k]);
     plain.setIndex(g.index);
+    Object.assign(plain, { morphAttributes: g.morphAttributes, morphTargetsRelative: g.morphTargetsRelative });
     const w = mesh.userData.wire = mesh.isSkinnedMesh ? new THREE.SkinnedMesh(plain, wire) : new THREE.Mesh(plain, wire);
     if (mesh.isSkinnedMesh) w.bind(mesh.skeleton, mesh.bindMatrix);
+    w.morphTargetInfluences = mesh.morphTargetInfluences;
     w.frustumCulled = false;
     mesh.add(w);
   }
@@ -490,8 +499,7 @@ function setView(next) {
     b.setAttribute('aria-checked', on);
     if (on) $('view').firstElementChild.textContent = b.firstChild.textContent;
   }
-  $('attributes').hidden = view !== 'attr';
-  dock();
+  if (view === 'attr') panels.open('attributes'); else panels.close('attributes');
   if (!model) return;
   const ink = display.ink();
   wire.color.set(css('--ink'));
@@ -792,19 +800,19 @@ $('views').onclick = (e) => { const b = e.target.closest('[data-view]'); if (b) 
 $('cams').onclick = (e) => { const b = e.target.closest('[data-cam]'); if (b) { openList(null); setCamera(b.dataset.cam); } };
 addEventListener('pointerdown', (e) => { if (!e.target.closest('.list, .drop')) openList(null); });
 
-function openOptions(on) {
-  $('options').hidden = !on;
-  $('display').setAttribute('aria-expanded', on);
-  tick('options', on);
-  dock();
-}
-function dock() {
-  const a = !$('attributes').hidden, o = !$('options').hidden;
-  $('dock').hidden = !a && !o;
-  $('dock').classList.toggle('both', a && o);
-}
-$('display').onclick = () => openOptions($('options').hidden);
-$('close').onclick = () => { openOptions(false); $('display').focus(); };
+// ---------------------------------------------------------------- windows
+// To add one: a <section> in #panels, a line here, and a place in the first layout.
+const panels = windows({
+  area: $('area'), view: $('viewport'),
+  panels: [{ id: 'attributes', title: 'Attributes', el: $('attributes') }, { id: 'options', title: 'Display options', el: $('options') }],
+  start: () => ({ dir: 'row', kids: [{ view: true }, { dir: 'col', size: 290, kids: [{ tabs: ['attributes'] }, { tabs: ['options'] }] }] }),
+  changed(id, on) {
+    tick(id, on);
+    if (id === 'options') $('display').setAttribute('aria-expanded', on);
+    if (id === 'attributes' && on !== (view === 'attr')) setView(on ? 'attr' : 'shaded'); // the window and the view go together
+  },
+});
+$('display').onclick = () => panels.toggle('options');
 $('home').onclick = home;
 $('grid-toggle').onclick = () => display.set('grid', !display.opt.grid);
 
@@ -812,7 +820,10 @@ $('grid-toggle').onclick = () => display.set('grid', !display.opt.grid);
 addEventListener('click', (e) => { if (e.detail) e.target.closest?.('button')?.blur(); });
 
 // ---------------------------------------------------------------- application menus
-const tick = (item, on) => document.querySelector(`[data-do="${item}"]`).setAttribute('aria-checked', on);
+function tick(item, on) { document.querySelector(`[data-do="${item}"]`).setAttribute('aria-checked', on); }
+for (const id of ['attributes', 'options']) tick(id, panels.isOpen(id));
+if (panels.isOpen('attributes')) view = 'attr';
+$('display').setAttribute('aria-expanded', panels.isOpen('options'));
 function save(blob, name) {
   const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: name });
   a.click();
@@ -825,14 +836,15 @@ const DO = {
     renderer.render(scene, camera);
     renderer.domElement.toBlob((b) => save(b, (model?.title ?? 'viewport') + '.png'));
   },
-  fbx: () => model && save(new Blob([model.buffer]), model.title + '.fbx'),
-  options: () => openOptions($('options').hidden),
+  model: () => model && save(new Blob([model.buffer]), model.file),
+  options: () => panels.toggle('options'),
+  attributes: () => panels.toggle('attributes'),
+  reset: () => panels.reset(),
   full: () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()),
   keys: () => $('keys').showModal(),
   source: () => window.open('https://github.com/RobbertGroenendijk/character-lab', '_blank', 'noopener'),
 };
 $('app-bar').addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (b) { openList(null); DO[b.dataset.do](); } });
-tick('options', false);
 tick('full', false);
 if (!document.fullscreenEnabled) document.querySelector('[data-do="full"]').hidden = true; // iPhones
 document.addEventListener('fullscreenchange', () => tick('full', !!document.fullscreenElement));
@@ -856,24 +868,38 @@ function pick(name) {
   const row = cast.find((r) => r.Name === name) ?? cast[0];
   if (!row) return say('The catalog is empty. Add a character to characters/catalog.json.');
   markCurrent(row.Name);
-  return show(row, CHARACTERS + row.Fbx + VERSION);
+  return show(row, { url: CHARACTERS + row.Fbx + VERSION });
 }
 
-async function openFile(file) {
-  const url = URL.createObjectURL(file);
-  const title = file.name.replace(/\.fbx$/i, '').replace(/^SK_/, '');
-  const ok = await show({ Title: title }, url);
-  URL.revokeObjectURL(url);
-  if (ok) markCurrent(null);
+/** Files the reader chose. One is the model; the others are what it asks for, such as textures. */
+async function openFiles(files) {
+  const main = files.find((f) => kindOf(f.name));
+  if (!main) {
+    const picture = files.find((f) => /\.(hdr|exr|jpe?g|png)$/i.test(f.name));
+    if (picture) return display.open(picture);
+    return say(`${files[0]?.name ?? 'That'} is not a model this viewer can open. It reads ${Object.keys(FORMATS).join(', ')}.`);
+  }
+  if (await show({ Title: main.name.replace(/\.\w+$/, '').replace(/^SK_/, '') }, { main, files })) markCurrent(null);
 }
-$('file').onchange = (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) openFile(f); };
-// Files can be dropped on the viewport too: a model or a panorama.
+$('file').onchange = (e) => { const all = [...e.target.files]; e.target.value = ''; if (all.length) openFiles(all); };
+// Files and whole folders can be dropped on the viewport too.
 const field = $('viewport');
-for (const kind of ['dragover', 'dragleave', 'drop']) field.addEventListener(kind, (e) => {
+async function* within(entry) {
+  if (entry.isFile) yield await new Promise((ok, no) => entry.file(ok, no));
+  else for (const reader = entry.createReader(); ;) {
+    const some = await new Promise((ok, no) => reader.readEntries(ok, no));
+    if (!some.length) return;
+    for (const e of some) yield* within(e);
+  }
+}
+for (const kind of ['dragover', 'dragleave', 'drop']) field.addEventListener(kind, async (e) => {
   e.preventDefault();
   field.classList.toggle('dropping', kind === 'dragover');
-  const f = kind === 'drop' && e.dataTransfer.files[0];
-  if (f) /\.fbx$/i.test(f.name) ? openFile(f) : display.open(f);
+  if (kind !== 'drop') return;
+  const entries = [...e.dataTransfer.items].map((i) => i.webkitGetAsEntry?.()).filter(Boolean), all = [];
+  if (!entries.length) all.push(...e.dataTransfer.files);
+  for (const entry of entries) for await (const f of within(entry)) all.push(f);
+  if (all.length) openFiles(all);
 });
 addEventListener('hashchange', () => pick(decodeURIComponent(location.hash.slice(1))));
 

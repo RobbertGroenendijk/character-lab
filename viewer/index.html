@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1B1B1B">
 <title>Character viewer</title>
-<meta name="claude:search" content="A 3D character viewer for rigged FBX files. Pick an animation, scrub or slow it down, and switch between shaded, wireframe, skeleton, skin weight and attribute views. Has perspective and axis cameras, a frame timeline, and a choice of background colour, gradient or HDRI. Reads custom attributes (user data) by name. Opens your own FBX files. A technical model viewer in dark neutral grey.">
+<meta name="claude:search" content="A 3D character viewer for rigged FBX files. Pick an animation, scrub or slow it down, and switch between shaded, wireframe, skeleton, skin weight and attribute views. Has perspective and axis cameras, a frame timeline, and a choice of background colour, gradient or HDRI. Reads custom attributes (user data) by name. Opens your own FBX, glTF, OBJ, Collada, STL, PLY and 3MF files. Windows can be moved, docked and floated. A technical model viewer in dark neutral grey.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
 <script type="importmap">
@@ -21,18 +21,21 @@
     <div class="holder">
       <button class="drop" aria-expanded="false" aria-controls="file-menu">File</button>
       <div id="file-menu" class="list" role="menu" aria-label="File" hidden>
-        <button role="menuitem" data-do="open">Open FBX…<kbd>O</kbd></button>
+        <button role="menuitem" data-do="open">Open model…<kbd>O</kbd></button>
         <button role="menuitem" data-do="hdri">Load HDRI…</button>
         <hr>
         <button role="menuitem" data-do="image">Save image</button>
-        <button role="menuitem" data-do="fbx">Download this FBX</button>
+        <button role="menuitem" data-do="model">Download this model</button>
       </div>
     </div>
     <div class="holder">
       <button class="drop" aria-expanded="false" aria-controls="window-menu">Window</button>
       <div id="window-menu" class="list" role="menu" aria-label="Window" hidden>
+        <button role="menuitemcheckbox" data-do="attributes">Attributes</button>
         <button role="menuitemcheckbox" data-do="options">Display options<kbd>D</kbd></button>
         <button role="menuitemcheckbox" data-do="full">Full screen</button>
+        <hr>
+        <button role="menuitem" data-do="reset">Reset layout</button>
       </div>
     </div>
     <div class="holder">
@@ -45,6 +48,7 @@
   </div>
 </header>
 
+<div id="area">
 <main id="viewport">
   <canvas id="stage" aria-label="3D character. Drag to turn, pinch or scroll to zoom."></canvas>
   <svg id="leads" aria-hidden="true" hidden><path/></svg>
@@ -87,15 +91,16 @@
   <div id="info">
     <p id="facts"></p>
     <p id="grid"></p>
+    <p id="missing" hidden></p>
     <p id="hint" hidden>Tap a joint to see its weights</p>
   </div>
   <svg id="gnomon" viewBox="-40 -40 80 80" aria-hidden="true"></svg>
   <p id="message" role="status" hidden></p>
 </main>
+</div>
 
-<aside id="dock" hidden>
-  <section id="attributes" aria-label="Attributes" hidden>
-    <h2>Attributes</h2>
+<div id="panels" hidden>
+  <section id="attributes" aria-label="Attributes">
     <div class="pair">
       <select id="attr" aria-label="Attribute"></select>
       <select id="vis" aria-label="Visualiser"></select>
@@ -107,8 +112,7 @@
     <ul id="values" aria-label="Values"></ul>
     <p id="readout" role="status"></p>
   </section>
-  <section id="options" aria-label="Display options" hidden>
-    <div class="head"><h2>Display options</h2><button id="reset">Reset</button><button id="close" class="square" aria-label="Close display options"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
+  <section id="options" aria-label="Display options">
     <fieldset>
       <legend>Background</legend>
       <div class="tabs" role="group" aria-label="Background type">
@@ -152,8 +156,9 @@
       <legend>Camera</legend>
       <label class="row"><span>Field of view</span><input type="range" data-opt="fov" min="10" max="90" step="1"><output></output></label>
     </fieldset>
+    <button id="reset">Reset display options</button>
   </section>
-</aside>
+</div>
 
 <footer id="timeline" aria-label="Timeline">
   <div id="track"><canvas id="ruler" aria-hidden="true"></canvas><input id="time" type="range" min="0" max="1" step="any" value="0" aria-label="Frame"></div>
@@ -173,7 +178,7 @@
     </select>
   </div>
 </footer>
-<div id="pickers"><input id="file" type="file" accept=".fbx" tabindex="-1" aria-label="Open FBX"><input id="hdri" type="file" accept=".hdr,.exr,.jpg,.jpeg,.png" tabindex="-1" aria-label="Load HDRI"></div>
+<div id="pickers"><input id="file" type="file" multiple tabindex="-1" aria-label="Open model"><input id="hdri" type="file" accept=".hdr,.exr,.jpg,.jpeg,.png" tabindex="-1" aria-label="Load HDRI"></div>
 <dialog id="keys" aria-labelledby="keys-title">
   <form method="dialog"><div class="head"><h2 id="keys-title">Keyboard shortcuts</h2><button class="square" aria-label="Close"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div></form>
   <dl>
@@ -184,7 +189,7 @@
     <dt>D</dt><dd>Display options</dd>
     <dt>Space</dt><dd>Play or pause</dd>
     <dt>Left, Right</dt><dd>One frame back or on</dd>
-    <dt>O</dt><dd>Open FBX</dd>
+    <dt>O</dt><dd>Open model</dd>
   </dl>
 </dialog>
 <script type="module" src="viewer.js"></script>

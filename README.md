@@ -37,17 +37,32 @@ buttons in the viewport, the timeline at the bottom, display options at the side
 | 1, 2, 3, 4 | Perspective, top, front, right | Space or Up | Play, pause |
 | W | Wireframe on or off | Left, Right | One frame back or on |
 | G | Grid on or off | F or H | Frame the model |
-| D | Display options | O | Open FBX |
+| D | Display options | O | Open model |
 | ? | List of shortcuts | | |
 
 Display options hold the background (colour, gradient or HDRI), the environment light, key light, exposure, tone mapping, shadows,
 guides and field of view. The browser remembers them. Load your own panorama as `.hdr`, `.exr`, `.jpg` or `.png`, or drop
-it on the viewport. An FBX can be dropped there too. The code is in `viewer/display.js`.
+it on the viewport. The code is in `viewer/display.js`.
+
+### Windows
+
+Drag a window by its tab. Drop it at an edge to dock it, on another window to share its place as a tab, or over the middle of the
+viewport to let it float. Pull the lines between windows to resize them. The browser remembers the arrangement, and
+**Window > Reset layout** restores the first one. On a phone the windows share one stack under the model.
+
+To add a window: put a `<section>` in `#panels` in `index.html`, then add it to `panels` and `start` in the `windows({ ... })` call in
+`viewer.js`. The docking itself is `viewer/windows.js`.
+
+### File formats
+
+**File > Open model** or a drop on the viewport opens FBX, glTF and GLB (also with Draco, Meshopt or KTX2 compression), OBJ, Collada, STL,
+PLY (meshes and point clouds) and 3MF. Choose or drop textures, `.bin` and `.mtl` files together with the model; a whole folder can be dropped.
+OBJ, STL and PLY do not say what unit they use, so sizes are given in units. Readers load when first needed, from `viewer/formats.js`.
 
 ## Attributes
 
-The Attributes view lists everything stored on the geometry in an FBX and shows it on the model. **Open FBX** works for your
-own files, with or without a skeleton. Files stay in the browser.
+The Attributes view lists everything stored on the geometry and shows it on the model. Files you open stay in the browser. FBX is read
+completely, as below. For the other formats it shows what the reader passes on, including custom glTF attributes and PLY properties by name.
 
 - User data: attributes a program wrote itself, listed first under the names in the file (`UserDataName`)
 - Colours, UVs, normals, tangents, materials, smoothing, creases, holes, polygon groups and any other layer

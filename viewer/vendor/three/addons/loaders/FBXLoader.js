@@ -1685,7 +1685,7 @@ class GeometryParser {
 
 		const geoInfo = this.parseGeoNode( geoNode, skeleton );
 		const buffers = this.genBuffers( geoInfo );
-		geo.userData.fbx = { id: geoNode.id, corners: Uint32Array.from( buffers.corners ), transform: preTransform }; // character-lab
+		geo.userData.source = { id: geoNode.id, corners: Uint32Array.from( buffers.corners ), transform: preTransform }; // character-lab
 
 		const positionAttribute = new Float32BufferAttribute( buffers.vertex, 3 );
 

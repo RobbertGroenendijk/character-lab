@@ -11,7 +11,7 @@
 [hidden] { display: none !important; }
 html, body { height: 100%; overflow: hidden; }
 body {
-  position: fixed; inset: 0; display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) auto;
+  position: fixed; inset: 0; display: grid; grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
   background: var(--bar); color: var(--ink); font: 400 var(--text)/1.4 system-ui, sans-serif;
 }
 header, footer { grid-column: 1 / -1; padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); }
@@ -77,6 +77,7 @@ details[open] > summary::before { transform: rotate(90deg); }
 #view-bar .holder { display: flex; background: rgb(27 27 27 / .82); border-radius: 4px; pointer-events: auto; }
 #info { position: absolute; right: 12px; bottom: 10px; text-align: right; pointer-events: none; font-size: 12px; text-shadow: 0 0 3px var(--halo); font-variant-numeric: tabular-nums; }
 #viewport.busy #info { right: 8px; bottom: 8px; padding: 4px 8px; border-radius: 3px; background: rgb(24 24 24 / .62); color: #E4E4E4; text-shadow: none; }
+#missing { color: var(--accent); }
 #hint { margin-top: 6px; font-size: 13px; }
 #gnomon { position: absolute; left: 6px; bottom: 6px; width: 80px; height: 80px; pointer-events: none; font: 600 9px system-ui, sans-serif; }
 #gnomon g { pointer-events: auto; cursor: pointer; }
@@ -97,14 +98,35 @@ dialog::backdrop { background: rgb(0 0 0 / .5); }
 dl { display: grid; grid-template-columns: auto auto; gap: 6px 24px; margin-top: 6px; }
 dt { color: var(--soft); }
 
-/* ---- side panel */
-#dock { width: 290px; overflow-y: auto; background: var(--panel); border-left: 1px solid #000; }
-#dock section { padding: 8px 12px 14px; display: grid; gap: 8px; }
-#dock section + section { border-top: 1px solid #000; }
+/* ---- windows */
+#area { position: relative; display: flex; min-height: 0; background: #000; }
+#area > :is(.split, .window:not(.float), #viewport) { flex: 1 1 0; min-width: 0; min-height: 0; }
+.split { display: flex; min-width: 0; min-height: 0; }
+.split.along-col { flex-direction: column; }
+.split > * { min-width: 0; min-height: 0; }
+#viewport { min-width: 160px; min-height: 120px; }
+.splitter { flex: none; position: relative; z-index: 3; background: #000; touch-action: none; }
+.splitter.along-row { width: 3px; cursor: col-resize; }
+.splitter.along-col { height: 3px; cursor: row-resize; }
+.splitter::after { content: ""; position: absolute; inset: -3px; } /* easier to catch than it looks */
+@media (hover: hover) { .splitter:hover { background: var(--accent); } }
+.window { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--panel); }
+.window .body { flex: 1; min-height: 0; overflow: auto; }
+.tabbar { flex: none; display: flex; align-items: stretch; height: calc(var(--h) + 2px); background: var(--bar); }
+.tab { height: auto; border-radius: 0; color: var(--soft); cursor: grab; touch-action: none; user-select: none; overflow: hidden; text-overflow: ellipsis; }
+.tab[aria-selected="true"] { color: var(--ink); background: var(--panel); box-shadow: inset 0 2px var(--accent); }
+.shut { height: auto; border-radius: 0; color: var(--soft); }
+.float { position: absolute; z-index: 4; border: 1px solid #000; outline: 1px solid var(--line); border-radius: 4px; overflow: hidden; box-shadow: 0 10px 30px rgb(0 0 0 / .55); }
+.float .tabbar { cursor: move; touch-action: none; }
+.corner { position: absolute; right: 0; bottom: 0; width: 18px; height: 18px; cursor: nwse-resize; touch-action: none; background: linear-gradient(135deg, transparent 55%, var(--soft) 55% 62%, transparent 62% 75%, var(--soft) 75% 82%, transparent 82%); }
+#drop-hint { position: fixed; z-index: 20; background: rgb(255 154 31 / .22); border: 1px solid var(--accent); pointer-events: none; }
+#drag-tag { position: fixed; z-index: 21; left: 0; top: 0; padding: 4px 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 3px; pointer-events: none; }
+body.dragging, body.dragging * { cursor: grabbing !important; user-select: none; }
+.window section { padding: 8px 12px 14px; display: grid; gap: 8px; }
+#reset { justify-content: center; border: 1px solid var(--line); }
 h2 { font-size: inherit; font-weight: 600; line-height: var(--h); }
 .head { display: flex; align-items: center; margin-right: -6px; }
 .head h2 { flex: 1; }
-#reset { color: var(--soft); }
 fieldset { border: 0; border-top: 1px solid var(--line); padding: 8px 0 4px; min-width: 0; display: grid; gap: 4px; }
 legend { float: left; padding: 0; color: var(--soft); }
 legend + * { clear: both; }
@@ -153,11 +175,11 @@ input[type="color"] { height: calc(var(--h) - 4px); padding: 2px; background: va
   .holder:nth-last-of-type(-n+2) > .list { left: auto; right: 0; }
   #view-bar .holder > .list { left: 0; right: auto; }
   kbd { display: none; }
-  /* The options open below the model, so both stay in sight. */
-  body { grid-template: auto minmax(0, 1fr) auto auto / minmax(0, 1fr); }
-  #dock { width: auto; max-height: 40vh; border: 0; border-top: 1px solid #000; }
-  .head { position: sticky; top: 0; z-index: 1; margin: -8px -12px 0; padding: 4px 6px 0 12px; background: var(--panel); }
-  #dock.both #attributes { display: none; }
+  /* One stack of windows, below the model, so both stay in sight. */
+  #area { flex-direction: column; }
+  #area > .sheet { flex: none; }
+  .tab { cursor: pointer; }
+  [data-do="reset"], #window-menu hr { display: none !important; } /* nothing to rearrange here */
   #values { max-height: 66px; }
   #readout { min-height: 0; }
   #length { display: none; }

@@ -30,7 +30,7 @@ const sheet = (url) => el('link', { rel: 'stylesheet', href: url });
  * keys: 'host' listens while the program has the focus, 'page' also while nothing has.
  */
 export async function createShell(host, { modes, modules, services = {}, styles = [], mode, modeMenu = 'auto', store = null, keys = 'host' }) {
-  const scope = host.attachShadow({ mode: 'open' }), off = new AbortController(), { signal } = off, bus = events();
+  const scope = host.shadowRoot ?? host.attachShadow({ mode: 'open' }), off = new AbortController(), { signal } = off, bus = events();
   const menus = el('header', { className: 'bar menus' });
   const area = el('div', { className: 'area' }), foot = el('footer', { className: 'foot', hidden: true }), root = el('div', { className: 'shell', tabIndex: -1 }, menus, area, foot);
   const sheets = [new URL('shell.css' + VERSION, import.meta.url).href, ...styles].map(sheet);
@@ -228,7 +228,9 @@ export async function createShell(host, { modes, modules, services = {}, styles 
     const pressed = e.key.length === 1 ? e.key.toLowerCase() : e.key;
     if (pressed === '?') { e.preventDefault(); return showKeys(); }
     const hit = active().find((k) => k.keys.includes(pressed));
-    if (hit) { e.preventDefault(); hit.do(); }
+    if (!hit) return;
+    e.preventDefault();
+    if (!e.repeat || pressed.startsWith('Arrow')) hit.do(); // a key held down steps through frames, but does not flicker a switch
   }, { signal });
   // A clicked button gives the keyboard back, so Space plays instead of pressing it again.
   root.addEventListener('click', (e) => { if (e.detail && e.target.closest('button') && !help.open) root.focus({ preventScroll: true }); });
@@ -256,14 +258,14 @@ export async function createShell(host, { modes, modules, services = {}, styles 
       off.abort();
       watch.disconnect();
       for (const id of [...panes.keys()]) drop(id);
-      for (const s of made.values()) s?.dispose?.();
+      for (const s of [...made.values()].reverse()) s?.dispose?.(); // the last one made may lean on the others
       bus.clear();
       scope.replaceChildren();
     },
   };
 
   // The layout follows the size of the host, not of the page: it may be a small part of one.
-  const fit = () => { const small = host.clientWidth <= 700, was = size; size = small; root.classList.toggle('narrow', small); if (was !== null && was !== small) docks.draw(); };
+  const fit = () => { closePopup(); const small = host.clientWidth <= 700, was = size; size = small; root.classList.toggle('narrow', small); if (was !== null && was !== small) docks.draw(); };
   const watch = new ResizeObserver(fit);
   await loaded;
   fit();

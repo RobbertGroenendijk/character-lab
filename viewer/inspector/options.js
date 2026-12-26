@@ -71,8 +71,9 @@ export const options = {
     $('load').onclick = () => loadHdri(shell);
     $('reset').onclick = display.reset;
 
+    let listed = null; // the reader's own environment, when the menu was filled
     function fill() {
-      const { opt, own } = display;
+      const { opt, own = '' } = display;
       for (const f of fields) {
         const k = f.dataset.opt;
         if (f.type === 'checkbox') f.checked = opt[k]; else if (f.value !== String(opt[k])) f.value = opt[k];
@@ -81,7 +82,8 @@ export const options = {
       for (const b of all('[data-back]')) b.setAttribute('aria-pressed', b.dataset.back === opt.back);
       for (const d of all('[data-for]')) d.hidden = d.dataset.for !== opt.back;
       for (const b of $('swatches').children) b.setAttribute('aria-pressed', b.dataset.colour === opt.colour);
-      $('env').replaceChildren(new Option('Studio', 'studio'), ...Object.entries(HDRIS).map(([k, l]) => new Option(l, k)), ...(own ? [new Option(own, 'own')] : []));
+      if (listed !== own) $('env').replaceChildren(new Option('Studio', 'studio'), ...Object.entries(HDRIS).map(([k, l]) => new Option(l, k)), ...(own ? [new Option(own, 'own')] : []));
+      listed = own;
       $('env').value = opt.env;
     }
     const off = stage.on('display', fill);

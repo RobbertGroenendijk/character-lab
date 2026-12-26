@@ -1,7 +1,5 @@
 // How the stage looks: background, environment, lights and guides. The window for it is options.js.
 import * as THREE from 'three';
-import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
-import { EXRLoader } from 'three/addons/loaders/EXRLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const START = {
@@ -14,13 +12,18 @@ export const COLOURS = { Dark: '#2e2e2e', Black: '#000000', Grey: '#5a5a5a', Lig
 export const HDRIS = { royal_esplanade: 'Royal Esplanade (hall)', venice_sunset: 'Venice Sunset', quarry_01: 'Quarry (daylight)', moonless_golf: 'Moonless Golf (night)' };
 const TONES = { linear: THREE.LinearToneMapping, aces: THREE.ACESFilmicToneMapping, agx: THREE.AgXToneMapping, neutral: THREE.NeutralToneMapping };
 
-/** changed(options, name, ink) runs after every change. ink: a colour that reads on the background. */
+/** changed(options, ink) runs after every change. ink: a colour that reads on the background. */
 export function createDisplay({ renderer, scene, key, floor, say, memory, changed }) {
   const opt = { ...START, ...memory.get('display') };
   if (opt.env !== 'studio' && !HDRIS[opt.env]) opt.env = 'studio';
 
-  const maker = new THREE.PMREMGenerator(renderer);
-  const studio = maker.fromScene(new RoomEnvironment(), 0.04).texture;
+  function makeStudio() {
+    const maker = new THREE.PMREMGenerator(renderer), room = new RoomEnvironment(), { texture } = maker.fromScene(room, 0.04);
+    maker.dispose();
+    room.dispose();
+    return texture;
+  }
+  let studio = makeStudio();
   let hdri = null, held = null, own = null, asked = 0; // the panorama on show, which one it is, the reader's own file
 
   const strip = Object.assign(document.createElement('canvas'), { width: 2, height: 256 });
@@ -43,7 +46,7 @@ export function createDisplay({ renderer, scene, key, floor, say, memory, change
     return (opt.back === 'gradient' ? light(opt.bottom) * 0.7 + light(opt.top) * 0.3 : light(opt.colour)) > 0.5 ? '#1c1c1c' : '#e4e4e4';
   }
 
-  function apply(name) {
+  function apply() {
     const lit = !!hdri; // a panorama brings its own light, so the lamps step back
     scene.environment = hdri ?? studio;
     scene.environmentIntensity = (lit ? 1 : 0.45) * opt.ambient;
@@ -56,26 +59,27 @@ export function createDisplay({ renderer, scene, key, floor, say, memory, change
     renderer.toneMappingExposure = 2 ** opt.exposure;
     backdrop();
     memory.set('display', opt);
-    changed(opt, name, ink());
+    changed(opt, ink());
   }
 
   /** 'colour', 'gradient' or 'env'. */
   function background(kind) {
     opt.back = kind;
-    if (kind === 'env' && opt.env === 'studio') environment(own ? 'own' : Object.keys(HDRIS)[0]); else apply('back');
+    if (kind === 'env' && opt.env === 'studio') environment(own ? 'own' : Object.keys(HDRIS)[0]); else apply();
   }
-  function reset() { Object.assign(opt, START); environment('studio', 'all'); }
-  function set(name, value) { opt[name] = value; apply(name); }
+  function reset() { Object.assign(opt, START); environment('studio'); }
+  function set(name, value) { opt[name] = value; apply(); }
 
   // ---- panoramas
   async function read(url, name) {
     const kind = name.split('.').pop().toLowerCase();
-    const t = await (kind === 'hdr' ? new RGBELoader() : kind === 'exr' ? new EXRLoader() : new THREE.TextureLoader()).loadAsync(url);
+    const addon = { hdr: 'RGBELoader', exr: 'EXRLoader' }[kind], Loader = addon ? (await import(`three/addons/loaders/${addon}.js`))[addon] : THREE.TextureLoader;
+    const t = await new Loader().loadAsync(url);
     if (kind !== 'hdr' && kind !== 'exr') t.colorSpace = THREE.SRGBColorSpace;
     t.mapping = THREE.EquirectangularReflectionMapping;
     return t;
   }
-  async function environment(which, name = 'env') {
+  async function environment(which) {
     const id = ++asked, before = held ?? 'studio';
     opt.env = which;
     if (which !== held) {
@@ -89,7 +93,7 @@ export function createDisplay({ renderer, scene, key, floor, say, memory, change
           opt.env = before;
           if (opt.back === 'env' && before === 'studio') opt.back = 'colour';
           say('The environment could not be loaded. Check your connection and choose it again.');
-          return apply(name);
+          return apply();
         }
         if (id !== asked) return next.dispose();
         say('');
@@ -98,7 +102,7 @@ export function createDisplay({ renderer, scene, key, floor, say, memory, change
       hdri = next;
       held = which === 'studio' ? null : which;
     }
-    apply(name);
+    apply();
   }
   /** Shows a panorama of the reader's own. */
   async function open(file) {
@@ -121,5 +125,7 @@ export function createDisplay({ renderer, scene, key, floor, say, memory, change
 
   const ready = opt.env === 'studio' ? null : opt.env;
   if (ready) { opt.env = 'studio'; }
-  return { opt, set, open, ink, background, environment, reset, get own() { return own?.name; }, start() { apply('all'); if (ready) environment(ready); } };
+  /** The graphics card was reset. Three.js puts back what came from a file; this was drawn, so it is made again. */
+  function restore() { studio = makeStudio(); apply(); }
+  return { opt, set, open, restore, ink, background, environment, reset, get own() { return own?.name; }, start() { apply(); if (ready) environment(ready); } };
 }

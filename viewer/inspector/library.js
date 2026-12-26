@@ -22,7 +22,7 @@ export function createLibrary(shell, catalog) {
       const row = rows.find((r) => r.Name === name) ?? rows[0];
       if (!row) return stage.say('The catalog is empty. Add a character to characters/catalog.json.');
       current = row.Name;
-      return stage.openUrl(base + row.Fbx + (version ? '?' + version : ''), { title: row.Title, name: row.Name, clip: row.DefaultClip });
+      return stage.openUrl(base + row.Fbx + (row.Version ? '?v=' + row.Version : version ? '?' + version : ''), { title: row.Title, name: row.Name, clip: row.DefaultClip });
     },
     /** The menu: folders that open, with the current character marked. pick(name) runs on a choice. */
     items(pick) {

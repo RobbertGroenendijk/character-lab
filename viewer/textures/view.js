@@ -70,7 +70,8 @@ export const texture = {
 
     /** The UV triangles that use this image; for a file on its own, those of the whole model. */
     function layNet() {
-      const image = images.chosen, out = [], p = new THREE.Vector2();
+      const image = images.chosen, p = new THREE.Vector2(), parts = [];
+      let total = 0;
       net.geometry.dispose();
       net.geometry = new THREE.BufferGeometry();
       net.visible = false;
@@ -84,14 +85,20 @@ export const texture = {
           if (!uv) continue;
           t?.updateMatrix();
           const up = use ? image.up : !/^gl/.test(stage.model.kind);
-          for (let i = start; i < Math.min(start + n, count); i++) {
+          const end = Math.min(start + n, count), out = new Float32Array(Math.max(0, end - start) * 3);
+          for (let i = start, k = 0; i < end; i++) {
             p.fromBufferAttribute(uv, g.index ? g.index.getX(i) : i);
             if (t) p.applyMatrix3(t.matrix);
-            out.push(p.x, up ? 1 - p.y : p.y, 0);
+            out[k++] = p.x; out[k++] = up ? 1 - p.y : p.y; k++;
           }
+          parts.push(out);
+          total += out.length;
         }
       }
-      if (out.length) { net.geometry.setAttribute('position', new THREE.Float32BufferAttribute(out, 3)); net.visible = true; wires.uniforms.thick.value = out.length > 5e5 ? 0.25 : 0.55; }
+      const out = new Float32Array(total);
+      let at = 0;
+      for (const part of parts) { out.set(part, at); at += part.length; }
+      if (out.length) { net.geometry.setAttribute('position', new THREE.BufferAttribute(out, 3)); net.visible = true; wires.uniforms.thick.value = out.length > 5e5 ? 0.25 : 0.55; }
       note(out.length ? '' : 'The model has no UVs for this image.');
     }
 
@@ -182,6 +189,7 @@ export const texture = {
     canvas.onpointerleave = (e) => { if (e.pointerType === 'mouse') { spot = null; ask(); } };
     canvas.addEventListener('wheel', (e) => { e.preventDefault(); zoomAt(e.offsetX, e.offsetY, Math.exp(-Math.max(-60, Math.min(60, e.deltaMode ? e.deltaY * 20 : e.deltaY)) * 0.005)); }, { passive: false });
     canvas.ondblclick = fit;
+    canvas.addEventListener('webglcontextrestored', () => ask());
 
     // ---- buttons
     $('channels').append(...CHANNELS.map(([id, label, name]) => { const b = el('button', { textContent: label, title: name + (label.length === 1 ? ` (${label})` : id === 'rgb' ? ' (C)' : '') }); b.dataset.channel = id; b.onclick = () => images.set('channel', id); return b; }));

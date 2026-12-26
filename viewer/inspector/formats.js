@@ -79,20 +79,20 @@ function solo(geometry) {
  * Opens a model. source: { url } for a file on this site, or { main, files } for files the reader chose, where
  * files holds everything picked with it: textures, .bin and .mtl files, found by name.
  * Gives { group, clips, buffer, kind, unitless, missing, names }. names: address of a chosen file -> its name. missing fills up while textures load; late() runs when it does,
- * and loaded() when they are all there.
+ * and loaded() when they are all there. signal stops it.
  */
-export async function openModel(source, { renderer, late, loaded }) {
+export async function openModel(source, { renderer, late, loaded, signal }) {
   const name = source.main?.name ?? source.url, kind = kindOf(name), format = FORMATS[kind];
   if (!format) throw new Error('Unknown format');
   const missing = new Set(), links = [], names = new Map(), manager = new THREE.LoadingManager();
   const plain = (path) => { let p = path.split(/[?#]/)[0]; try { p = decodeURIComponent(p); } catch { /* a % that means itself */ } return p.split(/[\\/]/).pop(); };
   const chosen = (path) => files.get(plain(path).toLowerCase());
   const files = new Map((source.files ?? []).map((f) => [f.name.toLowerCase(), f]));
-  if (kind !== 'glb' && kind !== 'gltf') { const { TGALoader } = await addons('loaders/TGALoader.js'); manager.addHandler(/\.tga$/i, new TGALoader(manager)); }
   let base = '';
   if (source.url) base = THREE.LoaderUtils.extractUrlBase(source.url);
-  else manager.setURLModifier((url) => {
-    if (/^(blob|data):/.test(url)) return url;
+  manager.setURLModifier((url) => {
+    if (url.startsWith('blob:')) links.push(url); // a picture from inside the model: let go of it once it is read
+    if (source.url || /^(blob|data):/.test(url)) return url;
     const file = chosen(url);
     if (!file) { missing.add(plain(url)); late?.(); return 'data:,'; }
     const link = URL.createObjectURL(file);
@@ -103,9 +103,14 @@ export async function openModel(source, { renderer, late, loaded }) {
   manager.onError = (url) => { if (url !== 'data:,' && !url.startsWith('blob:')) { missing.add(plain(url)); late?.(); } };
   manager.onLoad = () => { for (const l of links.splice(0)) URL.revokeObjectURL(l); loaded?.(); };
 
-  const answer = source.url ? await fetch(source.url) : source.main;
+  const [answer] = await Promise.all([
+    source.url ? fetch(source.url, { signal }) : source.main,
+    /^gl/.test(kind) ? null : addons('loaders/TGALoader.js').then(({ TGALoader }) => manager.addHandler(/\.tga$/i, new TGALoader(manager))),
+    kind === 'fbx' && addons('loaders/FBXLoader.js'), // the reader comes in along with the file
+  ]);
   if (answer.ok === false) throw new Error(answer.status);
   const buffer = await answer.arrayBuffer(); // kept: its attributes are read later, and it can be saved again
+  signal?.throwIfAborted(); // reading takes a while, so not for a model nobody waits for
   const sibling = async (path) => {
     if (source.url) { const r = await fetch(base + path); if (r.ok) return r.arrayBuffer(); } else if (chosen(path)) return chosen(path).arrayBuffer();
     missing.add(plain(path));

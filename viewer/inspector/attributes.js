@@ -316,7 +316,7 @@ export function collectBuffers(meshes) {
     // extras on the object, or on the group right above it
     for (const holder of [mesh.parent, mesh]) for (const [name, v] of Object.entries(holder?.userData ?? {})) {
       const values = Array.isArray(v) ? v : [v];
-      if (/^(shaded|colors|wire|lines|unlit|name)$/.test(name) || !values.length || values.length > 4 || !(values.every(Number.isFinite) || (values.length === 1 && /^(string|boolean)$/.test(typeof v)))) continue;
+      if (/^(shaded|colors|wire|lines|unlit|heat|name)$/.test(name) || !values.length || values.length > 4 || !(values.every(Number.isFinite) || (values.length === 1 && /^(string|boolean)$/.test(typeof v)))) continue;
       add(id, 'Object properties', name, { values: values.map((x) => (typeof x === 'boolean' ? String(x) : x)), size: values.length, domain: 'object' });
     }
     add(id, 'Structure', 'Point number', { values: all, size: 1, domain: 'point' });
@@ -344,10 +344,11 @@ function joined(parts) {
 }
 
 // ================================================================ reading one value
-const slot = (layout, source, corner) => {
-  const i = { corner, point: layout.point[corner], face: layout.face?.[corner], object: 0 }[source.domain];
-  return (source.index ? source.index[i] : i) * source.size;
-};
+/** Gives a function from a corner to where its value starts. */
+function finder(layout, { domain, index, size }) {
+  const via = { point: layout.point, face: layout.face }[domain], one = domain === 'object';
+  return (corner) => { const i = one ? 0 : via ? via[corner] : corner; return (index ? index[i] : i) * size; };
+}
 
 // ================================================================ showing it
 const PARTS = { uv: 'UV', vector: 'XYZ', color: 'RGBA' };
@@ -417,10 +418,14 @@ const look = (more) => new THREE.ShaderMaterial({
 
 export class AttributeView {
   constructor() {
+    this.forget();
     this.skin = look({ side: THREE.DoubleSide });
     this.line = look({ wireframe: true });
     this.line.uniforms.form.value = 0;
   }
+
+  /** Lets go of the model, which holds a lot of memory. */
+  forget() { Object.assign(this, { model: null, list: [], shapes: new Map(), attr: null, how: null }); }
 
   /** Reads the file the first time its attributes are wanted. */
   load(model) {
@@ -453,11 +458,12 @@ export class AttributeView {
       const layout = this.shapes.get(id), source = attr.on.get(id);
       if (lines) { if (source && layout) this.draw(mesh, layout, source, mode, high); continue; }
       const out = new Float32Array(mesh.geometry.attributes.position.count * 4);
-      if (source && layout) for (let v = 0; v < corners.length; v++) {
-        const i = slot(layout, source, corners[v]);
+      const find = source && layout && finder(layout, source);
+      if (find) for (let v = 0; v < corners.length; v++) {
+        const i = find(corners[v]);
         if (!(i + source.size <= source.values.length)) continue;
         out[v * 4 + 3] = 1;
-        if (palette) out.set(palette.colour.get(source.values[i]), v * 4);
+        if (palette) { const c = palette.colour.get(source.values[i]); out[v * 4] = c[0]; out[v * 4 + 1] = c[1]; out[v * 4 + 2] = c[2]; }
         else if (tint) for (let k = 0; k < 3; k++) out[v * 4 + k] = tint(source.values[i + k], k);
         else if (mode === 'checker') { out[v * 4] = source.values[i]; out[v * 4 + 1] = source.values[i + 1]; }
         else out[v * 4] = number(source.values, i);
@@ -516,9 +522,9 @@ export class AttributeView {
     }
     const spots = [];
     if (mode === 'arrows') {
-      const seen = new Set();
+      const seen = new Set(), find = finder(layout, source);
       for (let v = 0; v < corners.length; v++) {
-        const i = slot(layout, source, corners[v]), key = layout.point[corners[v]] + '|' + [0, 1, 2].map((k) => Math.round(source.values[i + k] * 50)).join();
+        const i = find(corners[v]), key = layout.point[corners[v]] + '|' + [0, 1, 2].map((k) => Math.round(source.values[i + k] * 50)).join();
         if (!seen.has(key)) { seen.add(key); spots.push([v, i]); }
       }
     }
@@ -553,6 +559,7 @@ export class AttributeView {
     const over = mesh.isSkinnedMesh ? new THREE.SkinnedMesh(plain, this.line) : new THREE.Mesh(plain, this.line);
     if (mesh.isSkinnedMesh) over.bind(mesh.skeleton, mesh.bindMatrix);
     over.frustumCulled = false;
+    if (mesh.boundingSphere) over.boundingSphere = mesh.boundingSphere;
     mesh.add(over);
     mesh.userData.lines = over;
   }
@@ -573,7 +580,7 @@ export class AttributeView {
     if (!layout) return '';
     const vertex = [hit.face.a, hit.face.b, hit.face.c], near = [0, 1, 2].sort((a, b) => hit.barycoord.getComponent(b) - hit.barycoord.getComponent(a));
     const corner = fbx.corners[vertex[near[0]]], other = fbx.corners[vertex[near[1]]];
-    let i = source && source.domain !== 'edge' ? slot(layout, source, corner) : -1;
+    let i = source && source.domain !== 'edge' ? finder(layout, source)(corner) : -1;
     let where = `point ${layout.point[corner]}${layout.face ? `, face ${layout.face[corner]}` : ''}`;
     if (source?.domain === 'edge') {
       const pair = [layout.point[corner], layout.point[other]].sort().join();

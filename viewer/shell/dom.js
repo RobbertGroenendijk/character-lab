@@ -11,8 +11,8 @@ export function el(tag, set = {}, ...kids) {
 export function html(text) {
   const t = document.createElement('template');
   t.innerHTML = text.trim();
-  const root = t.content.firstElementChild;
-  return [root, (id) => root.querySelector('#' + id)];
+  const root = t.content.firstElementChild, byId = new Map([root, ...root.querySelectorAll('[id]')].map((e) => [e.id, e]));
+  return [root, (id) => byId.get(id)];
 }
 export const icon = (path) => `<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="${path}"/></svg>`;
 export const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -21,7 +21,7 @@ export const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 export function events() {
   const all = new Map();
   return {
-    on(name, run) { (all.get(name) ?? all.set(name, new Set()).get(name)).add(run); return () => all.get(name).delete(run); },
+    on(name, run) { (all.get(name) ?? all.set(name, new Set()).get(name)).add(run); return () => all.get(name)?.delete(run); },
     emit(name, ...what) { for (const run of [...(all.get(name) ?? [])]) run(...what); },
     clear() { all.clear(); },
   };

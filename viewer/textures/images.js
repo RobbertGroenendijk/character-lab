@@ -72,15 +72,18 @@ export function createImages(shell) {
     renderer.readRenderTargetPixels(target, 0, 0, w, h, raw);
     target.dispose();
     bus.emit('used'); // the canvas shows the view again after the next frame
-    return bytes ? raw : Float32Array.from(raw, THREE.DataUtils.fromHalfFloat);
+    if (bytes) return raw;
+    const out = new Float32Array(raw.length), { fromHalfFloat } = THREE.DataUtils;
+    for (let i = 0; i < raw.length; i++) out[i] = fromHalfFloat(raw[i]);
+    return out;
   }
-  /** Turns values into what the current channel and exposure show, as bytes. */
+  /** Turns values, or bytes, into what the current channel and exposure show. */
   function shown(image, data, channel) {
-    const out = new Uint8ClampedArray(data.length), gain = 2 ** look.exposure, k = 'rgba'.indexOf(channel);
-    const bend = (x) => (image.hdr ? (x *= gain, x <= 0.0031308 ? x * 12.92 : 1.055 * x ** (1 / 2.4) - 0.055) : x) * 255;
+    const out = new Uint8ClampedArray(data.length), gain = 2 ** look.exposure, k = 'rgba'.indexOf(channel), one = data instanceof Uint8Array ? 1 : 255;
+    const bend = (x) => (image.hdr ? (x *= gain, x <= 0.0031308 ? x * 12.92 : 1.055 * x ** (1 / 2.4) - 0.055) : x) * one;
     for (let i = 0; i < data.length; i += 4) {
-      for (let c = 0; c < 3; c++) out[i + c] = channel.length === 1 ? (k === 3 ? data[i + 3] * 255 : bend(data[i + k])) : bend(data[i + c]);
-      out[i + 3] = channel === 'rgba' ? data[i + 3] * 255 : 255;
+      for (let c = 0; c < 3; c++) out[i + c] = channel.length === 1 ? (k === 3 ? data[i + 3] * one : bend(data[i + k])) : bend(data[i + c]);
+      out[i + 3] = channel === 'rgba' ? data[i + 3] * one : 255;
     }
     return out;
   }
@@ -109,7 +112,8 @@ export function createImages(shell) {
     }
     return true;
   }
-  const fileName = (t) => { const src = t.image?.currentSrc || t.image?.src || '', known = stage.model?.names.get(src); return known ? known : /^(blob|data):/.test(src) ? '' : decodeURIComponent(src.split(/[?#]/)[0].split('/').pop()); };
+  const plain = (s) => { try { return decodeURIComponent(s); } catch { return s; } }; // a % that means itself
+  const fileName = (t) => { const src = t.image?.currentSrc || t.image?.src || '', known = stage.model?.names.get(src); return known ? known : /^(blob|data):/.test(src) ? '' : plain(src.split(/[?#]/)[0].split('/').pop()); };
   function fromModel() {
     const by = new Map();
     for (const mesh of stage.model?.meshes ?? []) for (const m of [mesh.userData.shaded].flat()) {
@@ -143,14 +147,18 @@ export function createImages(shell) {
     wait();
   }
   /** Textures load after the model, so look again until they are all there. */
-  function wait(tries = 100) {
+  function wait(tries = 0) {
     clearTimeout(timer);
+    const before = list.filter((i) => i.ready).length;
     const late = list.filter((i) => !i.ready && !describe(i)), fresh = list.filter((i) => i.ready && i.from === 'model' && i.file === undefined);
     fresh.forEach(merge);
+    // give up after 20 seconds, but not on one that is still coming in
+    const more = late.length && (tries < 100 || late.some((i) => i.texture.image?.complete === false));
+    if (more) timer = setTimeout(() => wait(tries + 1), tries < 100 ? 200 : 2000);
+    else for (const i of late) i.lost = true;
+    if (tries && more && !fresh.length && list.filter((i) => i.ready).length === before) return; // nothing new
     bus.emit('list', list);
     bus.emit('pick', chosen);
-    if (late.length && tries) timer = setTimeout(() => wait(tries - 1), 200);
-    else for (const i of late) i.lost = true;
   }
   function pick(image) {
     if (image === chosen) return;
@@ -219,17 +227,17 @@ export function createImages(shell) {
     /** Shows the chosen image on the model, or the model as it was. */
     onModel(on) { if (on) wear(chosen); else stage.showTexture(null); },
     /** The image as the current channel shows it, in full size, given to done(blob). */
-    picture(image, done) { const { width: w, height: h } = image; draw(shown(image, read(image, w, h), look.channel), w, h).toBlob(done); },
+    picture(image, done) { const { width: w, height: h } = image; draw(shown(image, read(image, w, h, { bytes: !image.hdr }), look.channel), w, h).toBlob(done); },
     /** Lowest, highest and average value of every channel and how often each value occurs, from a grid of samples. */
     measure(image) {
       if (image.stats) return image.stats;
-      const w = Math.min(image.width, 512), h = Math.min(image.height, 512), data = read(image, w, h), n = w * h, BINS = 64;
+      const w = Math.min(image.width, 512), h = Math.min(image.height, 512), data = read(image, w, h, { bytes: !image.hdr }), unit = image.hdr ? 1 : 1 / 255, n = w * h, BINS = 64;
       const top = image.hdr ? data.reduce((a, x, i) => (i % 4 < 3 && x > a ? x : a), 1) : 1;
       return (image.stats = { top, whole: w === image.width && h === image.height, channels: [0, 1, 2, 3].map((c) => {
         // bright images reach far above 1, so those are counted in stops: from 10 below white up to the brightest
         const bins = new Uint32Array(BINS), stops = image.hdr && c < 3, reach = 10 + Math.log2(top), place = (x) => (stops ? (x > 0 ? (Math.log2(x) + 10) / reach : 0) : x);
         let low = Infinity, high = -Infinity, sum = 0;
-        for (let i = c; i < data.length; i += 4) { const x = data[i]; low = Math.min(low, x); high = Math.max(high, x); sum += x; bins[Math.min(BINS - 1, Math.max(0, Math.floor(place(x) * BINS)))]++; }
+        for (let i = c; i < data.length; i += 4) { const x = data[i] * unit; low = Math.min(low, x); high = Math.max(high, x); sum += x; bins[Math.min(BINS - 1, Math.max(0, Math.floor(place(x) * BINS)))]++; }
         return { low, high, mean: sum / n, bins };
       }) });
     },

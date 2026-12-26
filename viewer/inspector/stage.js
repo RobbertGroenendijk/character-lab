@@ -45,7 +45,7 @@ export function createStage(shell) {
   const [field, $] = html(PAGE), bus = events();
   let left = 0, tick = 0, ready = false; // frames still to draw, the frame asked for, and whether all of this is set up
   const sight = new Set();
-  const emit = (...what) => { redraw(); bus.emit(...what); };
+  const emit = (...what) => { redraw(); bus.emit(...what); }; // whatever is told may change the shadow too
   const css = (name) => getComputedStyle(shell.root).getPropertyValue(name).trim();
   function say(text) {
     $('message').textContent = text || '';
@@ -56,15 +56,15 @@ export function createStage(shell) {
   try { renderer = new THREE.WebGLRenderer({ canvas: $('stage'), antialias: true }); } catch {
     throw new Error('This browser has 3D graphics (WebGL) turned off. Turn on hardware acceleration or open the page in another browser.');
   }
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.shadowMap.enabled = true;
+  renderer.shadowMap.autoUpdate = false; // drawing the shadow takes the whole model once more, so not for a turn of the camera
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
   const scene = new THREE.Scene();
   // Two cameras: one with perspective, one without for the views along an axis.
   const lens = new THREE.PerspectiveCamera(28, 1, 0.01, 200), flat = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.01, 200);
   let camera = lens;
-  let W = 1, H = 1; // the viewport in CSS pixels
+  let W = 1, H = 1, ratio = 0; // the viewport in CSS pixels
   const orbit = new OrbitControls(camera, renderer.domElement);
   orbit.enableDamping = true;
 
@@ -119,19 +119,21 @@ export function createStage(shell) {
   let selected = null;   // the highlighted bone
   let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
   let speed = 1, frames = 0; // frames: the last frame of the clip on show
-  let request = 0;
+  let request = 0, loading = null; // loading: stops the model on its way
   const clock = new THREE.Clock();
 
   // ---------------------------------------------------------------- loading
   async function show(row, source) {
     const id = ++request;
+    loading?.abort();
+    loading = new AbortController();
     say('Loading ' + row.Title);
     let opened;
     try {
-      opened = await openModel(source, { renderer, late: () => { if (id === request) showMissing(opened?.missing); }, loaded: redraw });
+      opened = await openModel(source, { renderer, late: () => { if (id === request) showMissing(opened?.missing); }, loaded: redraw, signal: loading.signal });
     } catch (e) {
-      console.error(e);
       if (id === request) {
+        console.error(e);
         if (!model) emit('failed');
         // without its pictures a model still opens, so those are not what it needs
         const lost = [...(e.missing ?? [])].filter((n) => !/\.(png|jpe?g|webp|ktx2|tga|avif)$/i.test(n)), format = FORMATS[kindOf(source.main?.name ?? source.url)]?.name;
@@ -159,10 +161,11 @@ export function createStage(shell) {
     const copies = [];
     group.traverse((o) => { if (o.isBone && outer(o) !== o) copies.push(o); });
     for (const o of copies) o.removeFromParent();
+    const made = new Map(), dress = (m) => made.get(m) ?? made.set(m, standard(m)).get(m); // meshes that share a material keep sharing it
     for (const mesh of meshes) {
       mesh.castShadow = mesh.receiveShadow = true;
       mesh.frustumCulled = false;
-      mesh.userData.shaded = each(mesh.material, standard);
+      mesh.userData.shaded = each(mesh.material, dress);
       mesh.userData.colors = mesh.geometry.getAttribute('color') ?? null;
       mesh.material = mesh.userData.shaded;
     }
@@ -174,6 +177,13 @@ export function createStage(shell) {
     scene.add(model.overlay.group);
     group.updateMatrixWorld(true);
     const box = new THREE.Box3().setFromObject(group);
+    // The bounds of a skinned mesh are those of one pose. Without them a tap finds the model in every pose, and
+    // Three.js does not have to work them out from every point.
+    for (const mesh of meshes) if (mesh.isSkinnedMesh) {
+      mesh.geometry.computeBoundingSphere();
+      mesh.boundingBox = null;
+      mesh.boundingSphere = new THREE.Sphere(mesh.geometry.boundingSphere.center, Infinity);
+    }
     frame(box);
     model.fps = rateOf(clips);
 
@@ -185,6 +195,7 @@ export function createStage(shell) {
     showMissing(opened.missing);
 
     fillLabels();
+    corners = null;
     frames = 0;
     const first = clips.find((c) => clipName(c) === row.DefaultClip) ?? clips[0];
     if (first) playClip(first, 0);
@@ -228,6 +239,7 @@ export function createStage(shell) {
     const drop = (m) => { for (const v of [...Object.values(m), ...Object.values(m.userData.unused ?? {})]) if (v?.isTexture) v.dispose(); m.dispose(); };
     for (const mesh of model.meshes) { mesh.userData.wire?.geometry.dispose(); mesh.userData.lines?.geometry.dispose(); mesh.geometry.dispose(); mesh.skeleton?.dispose(); each(mesh.userData.shaded, drop); if (mesh.userData.unlit) each(mesh.userData.unlit, (m) => m.dispose()); }
     model.overlay.group.traverse((o) => { o.geometry?.dispose(); o.material?.dispose(); });
+    attributes.forget();
     model = null;
   }
 
@@ -236,7 +248,7 @@ export function createStage(shell) {
   function frame(box) {
     const size = box.getSize(new THREE.Vector3());
     const mid = box.getCenter(new THREE.Vector3());
-    const r = Math.max(size.x, size.y, size.z);
+    const r = Math.max(size.x, size.y, size.z) || 1; // a single point has no size
     Object.assign(model, { size: r, mid, box, extent: size });
     floor.position.set(mid.x, box.min.y, mid.z);
     floor.scale.setScalar(r * 4);
@@ -270,6 +282,7 @@ export function createStage(shell) {
     orbit.mouseButtons.LEFT = side ? THREE.MOUSE.PAN : THREE.MOUSE.ROTATE;
     orbit.touches.ONE = side ? THREE.TOUCH.PAN : THREE.TOUCH.ROTATE;
     $('cam').firstElementChild.textContent = CAMERAS.find((c) => c?.[0] === cam)[1];
+    corners = null;
     layGrid(side);
     home();
   }
@@ -420,7 +433,7 @@ export function createStage(shell) {
   const ROW = 22, GAP = 12;
   const SPOTS = [[0, 0], [1, 0], [-1, 0], [0, 60], [1, 60], [-1, 60], [0, 110], [2, 0], [-2, 0], [2, 60], [-2, 60], [3, 60], [-3, 60]]
     .map(([row, out]) => ({ row, out }));
-  let labels = [];
+  let labels = [], corners = null; // corners: what names stay clear of, measured when it may have changed
 
   function fillLabels() {
     labels = model.bones.map((bone) => {
@@ -437,17 +450,20 @@ export function createStage(shell) {
     const named = on && display.opt.names;
     $('labels').hidden = !named;
     $('leads').toggleAttribute('hidden', !named);
-    if (!named) { for (const l of labels) l.shown = false; return; }
+    if (!named) { for (const l of labels) if (l.shown) { l.shown = false; l.el.classList.remove('shown'); } return; }
     // Sizes can only be read while the names are on the page.
     if (labels.length && !labels[0].width) for (const l of labels) l.width = l.el.offsetWidth;
     const top = 2, bottom = H - 2;
     p.copy(model.mid).project(camera);
     const middle = (p.x + 1) / 2 * W;
     // Names stay clear of the text and the axis cross in the corners.
-    const taken = [];
-    if (display.opt.info) taken.push({ left: $('info').offsetLeft - 4, up: $('info').offsetTop - 2, right: W, down: H });
-    for (const { offsetLeft: x, offsetWidth: w, offsetHeight: h } of $('view-bar').querySelectorAll('.holder')) taken.push({ left: x + 8, up: 0, right: x + w + 8, down: h + 10 });
-    if (display.opt.gnomon) taken.push({ left: 0, up: H - 88, right: 88, down: H });
+    if (!corners) {
+      corners = [];
+      if (display.opt.info) corners.push({ left: $('info').offsetLeft - 4, up: $('info').offsetTop - 2, right: W, down: H });
+      for (const { offsetLeft: x, offsetTop: y, offsetWidth: w, offsetHeight: h } of $('view-bar').querySelectorAll('.holder')) corners.push({ left: x + 8, up: 0, right: x + w + 8, down: y + h + 10 });
+      if (display.opt.gnomon) corners.push({ left: 0, up: H - 88, right: 88, down: H });
+    }
+    const taken = [...corners];
     let leads = '';
     // The highlighted bone picks its place first.
     const order = selected ? [...labels].sort((a, b) => (b.bone === selected) - (a.bone === selected)) : labels;
@@ -511,7 +527,7 @@ export function createStage(shell) {
       plain.setIndex(g.index);
       Object.assign(plain, { morphAttributes: g.morphAttributes, morphTargetsRelative: g.morphTargetsRelative });
       const w = mesh.userData.wire = mesh.isSkinnedMesh ? new THREE.SkinnedMesh(plain, wire) : new THREE.Mesh(plain, wire);
-      if (mesh.isSkinnedMesh) w.bind(mesh.skeleton, mesh.bindMatrix);
+      if (mesh.isSkinnedMesh) { w.bind(mesh.skeleton, mesh.bindMatrix); w.boundingSphere = mesh.boundingSphere; }
       w.morphTargetInfluences = mesh.morphTargetInfluences;
       w.frustumCulled = false;
       mesh.add(w);
@@ -538,22 +554,28 @@ export function createStage(shell) {
   }
   const uses = (m) => [...Object.values(m), ...Object.values(m.userData.unused ?? {})].some((v) => v?.isTexture && same.includes(v.source));
 
+  /** Bones and lines in a colour that reads on the background. */
+  function tint() {
+    if (!model) return;
+    const ink = display.ink(), { lines, dots } = model.overlay;
+    ghost.color.set(ink);
+    lines.material.color.set(ink);
+    dots.material.color.set(view === 'weights' && !selected ? '#2e2e2e' : ink); // the all-bones weight view is pale
+  }
+
   function setView(next) {
     if (next === 'texture' && !worn) next = 'shaded';
     if (view === 'attr' && next !== 'attr') attributes.hide();
     view = next;
+    corners = null;
     $('view').firstElementChild.textContent = VIEWS.find((v) => v?.[0] === view)[1];
     if (view === 'attr') shell.open('attributes'); else shell.close('attributes'); // the window and the view go together
     emit('view', view);
     if (!model) return;
-    const ink = display.ink();
+    tint();
     wire.color.set(css('--ink'));
     wire.opacity = view === 'wire' ? 0.55 : 0.16;
-    ghost.color.set(ink);
-    // The all-bones weight view is pale, so its joints are drawn dark.
     const { lines, dots, group } = model.overlay;
-    lines.material.color.set(ink);
-    dots.material.color.set(view === 'weights' && !selected ? '#2e2e2e' : ink);
     group.visible = view === 'bones' || view === 'weights';
     lines.visible = view === 'bones';
     dots.material.opacity = view === 'weights' ? 0.75 : 1;
@@ -595,7 +617,6 @@ export function createStage(shell) {
   function readValue(e) {
     if (!attributes.attr) return;
     caster.setFromCamera(new THREE.Vector2(e.offsetX / W * 2 - 1, 1 - e.offsetY / H * 2), camera);
-    for (const mesh of model.meshes) if (mesh.isSkinnedMesh) mesh.boundingSphere = null; // the pose may have changed
     const hit = caster.intersectObjects(model.meshes.filter((m) => m.visible), false)[0];
     emit('read', hit ? attributes.probe(hit) : null);
   }
@@ -604,28 +625,30 @@ export function createStage(shell) {
   // colour, blended by weight, so hard edges and stray vertices stand out.
   const RAMP = ['#27348b', '#1f9fb4', '#7ccf5a', '#ffd23f', '#e5322d'].map((c) => new THREE.Color(c));
   function weightColors(mesh) {
-    const { skinIndex, skinWeight, position } = mesh.geometry.attributes;
-    const chosen = selected;
-    const at = mesh.skeleton.bones.indexOf(chosen);
-    const own = mesh.skeleton.bones.map((b) => model.bones.indexOf(b)).map((i) => new THREE.Color().setHSL((i * 0.618) % 1, 0.7, i % 2 ? 0.45 : 0.65));
-    const out = new Float32Array(position.count * 3);
-    const c = new THREE.Color();
-    for (let v = 0; v < position.count; v++) {
-      if (chosen) {
+    const { skinIndex, skinWeight, position: { count } } = mesh.geometry.attributes, known = mesh.userData.heat;
+    if (known?.bone === selected) return known.colours;
+    const out = new Float32Array(count * 3).fill(0.23), colours = new THREE.BufferAttribute(out, 3);
+    mesh.userData.heat = { bone: selected, colours };
+    if (!mesh.skeleton || !skinIndex || !skinWeight) return colours; // a part that no bone moves stays grey
+    const plain = (a) => (a.isInterleavedBufferAttribute || a.normalized ? Float32Array.from({ length: count * 4 }, (_, i) => a.getComponent(i >> 2, i & 3)) : a.array);
+    const joints = plain(skinIndex), weights = plain(skinWeight), { bones } = mesh.skeleton, last = RAMP.length - 1;
+    if (selected) {
+      const at = bones.indexOf(selected);
+      for (let v = 0; v < count; v++) {
         let w = 0;
-        for (let k = 0; k < 4; k++) if (skinIndex.getComponent(v, k) === at) w += skinWeight.getComponent(v, k);
-        const x = THREE.MathUtils.clamp(w, 0, 1) * (RAMP.length - 1), i = Math.min(Math.floor(x), RAMP.length - 2);
-        c.copy(RAMP[i]).lerp(RAMP[i + 1], x - i);
-      } else {
-        c.setRGB(0, 0, 0);
-        for (let k = 0; k < 4; k++) {
-          const o = own[skinIndex.getComponent(v, k)], w = skinWeight.getComponent(v, k);
-          if (o) { c.r += o.r * w; c.g += o.g * w; c.b += o.b * w; }
-        }
+        for (let k = v * 4; k < v * 4 + 4; k++) if (joints[k] === at) w += weights[k];
+        const x = Math.min(Math.max(w, 0), 1) * last, i = Math.min(Math.floor(x), last - 1), a = RAMP[i], b = RAMP[i + 1], t = x - i;
+        out[v * 3] = a.r + (b.r - a.r) * t; out[v * 3 + 1] = a.g + (b.g - a.g) * t; out[v * 3 + 2] = a.b + (b.b - a.b) * t;
       }
-      c.toArray(out, v * 3);
+      return colours;
     }
-    return new THREE.BufferAttribute(out, 3);
+    const own = bones.map((b) => { const i = model.bones.indexOf(b); return new THREE.Color().setHSL((i * 0.618) % 1, 0.7, i % 2 ? 0.45 : 0.65); });
+    for (let v = 0; v < count; v++) {
+      let r = 0, g = 0, b = 0;
+      for (let k = v * 4; k < v * 4 + 4; k++) { const w = weights[k], o = w && own[joints[k]]; if (o) { r += o.r * w; g += o.g * w; b += o.b * w; } }
+      out[v * 3] = r; out[v * 3 + 1] = g; out[v * 3 + 2] = b;
+    }
+    return colours;
   }
 
   // Tap a name or a joint to highlight its bone, tap it again or tap elsewhere to clear.
@@ -726,7 +749,7 @@ export function createStage(shell) {
   // ---------------------------------------------------------------- loop
   const display = createDisplay({
     renderer, scene, key, floor, say, memory: shell.memory,
-    changed(opt, name, ink) {
+    changed(opt, ink) {
       const g = grid.material.uniforms;
       g.ink.value.set(ink);
       g.gridOn.value = +opt.grid;
@@ -739,7 +762,8 @@ export function createStage(shell) {
       $('gnomon').toggleAttribute('hidden', !opt.gnomon);
       $('grid-toggle').setAttribute('aria-pressed', opt.grid);
       if (lens.fov !== opt.fov) { lens.fov = opt.fov; home(); }
-      if (/back|colour|top|bottom|all/.test(name) && model) setView(view); // bones and lines take the ink colour
+      corners = null;
+      tint();
       emit('display', opt);
     },
   });
@@ -747,22 +771,29 @@ export function createStage(shell) {
 
   function resize() {
     const w = field.clientWidth, h = field.clientHeight;
-    if (w === W && h === H || !w || !h) return;
-    W = w; H = h;
+    const k = Math.min(devicePixelRatio, 2);
+    if (w === W && h === H && k === ratio || !w || !h) return;
+    W = w; H = h; ratio = k;
+    corners = null;
+    renderer.setPixelRatio(ratio);
     renderer.setSize(W, H, false);
     if (moved) shape(); else home();
   }
-  const watch = new ResizeObserver(() => redraw());
+  const watch = new ResizeObserver(() => draw());
   watch.observe(field);
-  orbit.addEventListener('change', () => redraw());
+  orbit.addEventListener('change', () => draw());
+  addEventListener('resize', () => draw(), { signal: shell.signal }); // also another screen, with other pixels
+  renderer.domElement.addEventListener('webglcontextrestored', () => { display.restore(); redraw(); }); // phones take it back from a page that was away
   setCamera('persp');
   $('view').firstElementChild.textContent = VIEWS[0][1];
 
-  // It works only while there is something to do. A change asks for a few frames; turning that
-  // runs out and names of bones on their way ask for more. An animation plays only while a timeline is on show. Otherwise nothing runs at all.
-  function redraw(frames = 8) { left = Math.max(left, frames); run(); }
+  // It works only while there is something to do. A change asks for a few frames; turning that runs out and names of
+  // bones on their way ask for more. An animation plays only while a timeline is on show. Otherwise nothing runs.
+  function draw() { left = Math.max(left, 8); run(); }
+  /** After a change to the scene: draws it again, with its shadow. */
+  function redraw() { renderer.shadowMap.needsUpdate = true; draw(); }
   /** What of the stage is on show: 'view', the viewport, or 'time', a timeline. */
-  function attend(what, on) { if (on) sight.add(what); else sight.delete(what); if (on) redraw(); }
+  function attend(what, on) { if (on) sight.add(what); else sight.delete(what); if (on) draw(); }
   const busy = () => (sight.has('time') && playing && !!model?.action) || (sight.has('view') && left > 0);
   function run() { if (ready && !tick && busy()) { clock.getDelta(); tick = requestAnimationFrame(onFrame); } }
   function onFrame() {
@@ -793,6 +824,6 @@ export function createStage(shell) {
     get speed() { return speed; }, set speed(x) { speed = x; },
     /** The viewport as a picture, given to done(blob). It has to be taken right after it is drawn. */
     picture(done) { renderer.render(scene, camera); renderer.domElement.toBlob(done); },
-    dispose() { request++; sight.clear(); cancelAnimationFrame(tick); watch.disconnect(); stopWatching(); clear(); orbit.dispose(); renderer.dispose(); renderer.forceContextLoss(); bus.clear(); },
+    dispose() { request++; loading?.abort(); sight.clear(); cancelAnimationFrame(tick); watch.disconnect(); stopWatching(); clear(); orbit.dispose(); renderer.dispose(); renderer.forceContextLoss(); bus.clear(); },
   };
 }

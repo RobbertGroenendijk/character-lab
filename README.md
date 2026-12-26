@@ -144,7 +144,7 @@ do not touch it. Shortcuts work only while it has the focus. More than one can b
 
 ```html
 <script type="importmap">
-{ "imports": { "three": "./viewer/vendor/three/build/three.module.js", "three/addons/": "./viewer/vendor/three/addons/" } }
+{ "imports": { "three": "./viewer/vendor/three/build/three.module.min.js", "three/addons/": "./viewer/vendor/three/addons/" } }
 </script>
 <div id="here" style="width: 800px; height: 600px"></div>
 <script type="module">

@@ -5,6 +5,7 @@ export const viewport = {
     const stage = shell.use('stage'), key = (keys, show, label, run) => ({ keys, show, label, do: run });
     return {
       el: stage.el,
+      shown: () => stage.attend('view', true), hidden: () => stage.attend('view', false),
       keys: [
         key(['1'], '1', 'Perspective', () => stage.setCamera('persp')), key(['2'], '2', 'Top', () => stage.setCamera('top')),
         key(['3'], '3', 'Front', () => stage.setCamera('front')), key(['4'], '4', 'Right', () => stage.setCamera('right')),

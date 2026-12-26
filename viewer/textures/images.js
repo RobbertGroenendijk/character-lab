@@ -208,7 +208,8 @@ export function createImages(shell) {
     bus.emit('pick', chosen);
   }
 
-  const off = stage.on('model', refresh);
+  let sleeping = false, behind = false; // behind: another model came while asleep
+  const off = stage.on('model', () => { if (sleeping) behind = true; else refresh(); });
   refresh();
 
   return {
@@ -232,6 +233,16 @@ export function createImages(shell) {
         return { low, high, mean: sum / n, bins };
       }) });
     },
+    /** No window needs it: stop looking, and give the memory on the graphics card back. */
+    sleep() {
+      sleeping = true;
+      clearTimeout(timer);
+      if (stage.view === 'texture') stage.showTexture(null);
+      list.forEach(free);
+      renderer.setSize(1, 1, false);
+      bus.emit('sleep');
+    },
+    wake() { sleeping = false; if (behind) { behind = false; refresh(); } else wait(); },
     dispose() { clearTimeout(timer); off(); list.forEach(free); for (const i of list) if (i.from === 'file') { i.texture.dispose(); i.dressed?.texture.dispose(); } renderer.dispose(); renderer.forceContextLoss(); bus.clear(); },
   };
 }

@@ -33,7 +33,9 @@ export const details = {
       box.innerHTML = `<svg viewBox="0 0 ${n} 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30${path}V30Z" fill="${ink}"/></svg>`;
       return box.firstChild;
     }
+    let visible = false;
     function fill() {
+      if (!visible) return; // measuring takes a moment, so only when somebody looks
       const image = images.chosen;
       if (!image?.ready) { root.replaceChildren(el('p', { textContent: image ? 'This image is not there yet.' : 'Choose a texture to see its details.' })); return; }
       const say = (x) => (image.hdr ? String(Math.abs(x) < 0.0005 ? 0 : +x.toPrecision(3)) : String(Math.round(x * 255)));
@@ -52,7 +54,6 @@ export const details = {
         ...(whole ? [] : [el('p', { textContent: 'Measured on 512 samples each way.' })]), ...(image.hdr ? [el('p', { textContent: 'The graphs run in stops, up to the brightest value.' })] : []));
     }
     const off = images.on('pick', fill);
-    fill();
-    return { el: root, dispose: off };
+    return { el: root, shown() { visible = true; fill(); }, hidden() { visible = false; }, dispose: off };
   },
 };

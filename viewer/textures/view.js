@@ -27,7 +27,7 @@ export const texture = {
     canvas.setAttribute('aria-label', 'Texture. Drag to move, pinch or scroll to zoom.');
     root.prepend(canvas);
     let W = 1, H = 1, ratio = 1, zoom = 1, x = 0, y = 0; // zoom: CSS pixels per texel. x, y: the top left corner of the image
-    let stale = true, moved = false, spot = null, shownImage = null;
+    let frame = 0, visible = false, drawing = false, moved = false, spot = null, shownImage = null;
 
     // ---- drawing
     const eye = new THREE.Camera(), scene = new THREE.Scene();
@@ -127,7 +127,7 @@ export const texture = {
       zoom = Math.min((W - 32) / image.width, (H - top - low) / image.height) / (look.tile ? 3 : 1);
       x = (W - image.width * zoom) / 2;
       y = top + (H - top - low - image.height * zoom) / 2;
-      stale = true;
+      ask();
     }
     function zoomAt(px, py, by) {
       const image = images.chosen;
@@ -136,7 +136,8 @@ export const texture = {
       x = px - (px - x) * next / zoom;
       y = py - (py - y) * next / zoom;
       zoom = next;
-      moved = stale = true;
+      moved = true;
+      ask();
     }
 
     // ---- the value under the pointer
@@ -162,7 +163,7 @@ export const texture = {
     canvas.onpointerdown = (e) => { canvas.setPointerCapture(e.pointerId); fingers.set(e.pointerId, [e.offsetX, e.offsetY]); start = fingers.size === 1 ? [e.offsetX, e.offsetY] : null; };
     canvas.onpointermove = (e) => {
       const was = fingers.get(e.pointerId), now = [e.offsetX, e.offsetY];
-      if (!was) { if (e.pointerType === 'mouse') { spot = now; stale = true; } return; }
+      if (!was) { if (e.pointerType === 'mouse') { spot = now; ask(); } return; }
       const other = [...fingers].find(([id]) => id !== e.pointerId)?.[1];
       if (other) {
         const far = (a) => Math.hypot(a[0] - other[0], a[1] - other[1]);
@@ -171,13 +172,14 @@ export const texture = {
       } else { x += now[0] - was[0]; y += now[1] - was[1]; }
       fingers.set(e.pointerId, now);
       if (e.pointerType === 'mouse') spot = now;
-      moved = stale = true;
+      moved = true;
+      ask();
     };
     canvas.onpointerup = canvas.onpointercancel = (e) => {
       fingers.delete(e.pointerId);
-      if (start && e.type === 'pointerup' && Math.hypot(e.offsetX - start[0], e.offsetY - start[1]) < 6) { spot = [e.offsetX, e.offsetY]; stale = true; }
+      if (start && e.type === 'pointerup' && Math.hypot(e.offsetX - start[0], e.offsetY - start[1]) < 6) { spot = [e.offsetX, e.offsetY]; ask(); }
     };
-    canvas.onpointerleave = (e) => { if (e.pointerType === 'mouse') { spot = null; stale = true; } };
+    canvas.onpointerleave = (e) => { if (e.pointerType === 'mouse') { spot = null; ask(); } };
     canvas.addEventListener('wheel', (e) => { e.preventDefault(); zoomAt(e.offsetX, e.offsetY, Math.exp(-Math.max(-60, Math.min(60, e.deltaMode ? e.deltaY * 20 : e.deltaY)) * 0.005)); }, { passive: false });
     canvas.ondblclick = fit;
 
@@ -196,7 +198,7 @@ export const texture = {
       $('tile').setAttribute('aria-pressed', look.tile);
       $('wear').setAttribute('aria-pressed', stage.view === 'texture');
       if ($('light').hidden === !!images.chosen?.hdr) { $('light').hidden = !images.chosen?.hdr; if (!moved) fit(); }
-      stale = true;
+      ask();
     }
     let uvs = look.uv;
     function another() {
@@ -214,32 +216,37 @@ export const texture = {
       if (kind === 'drop' && e.dataTransfer.files.length) tryOpen(shell, [...e.dataTransfer.files]);
     });
 
-    const off = [images.on('pick', another), images.on('look', () => { if (uvs !== look.uv) { uvs = look.uv; layNet(); } dress(); }), images.on('used', () => { stale = true; }), stage.on('view', dress), shell.on('image trouble', (text) => { if (text) note(text); })];
+    const off = [images.on('pick', another), images.on('look', () => { if (uvs !== look.uv) { uvs = look.uv; layNet(); } dress(); }), images.on('used', () => { if (!drawing) ask(); }), stage.on('view', dress), shell.on('image trouble', (text) => { if (text) note(text); })];
     another();
 
-    let frame = 0;
-    (function loop() {
-      frame = requestAnimationFrame(loop);
-      if (!root.isConnected || !root.clientWidth) return;
+    // One frame for a change, and none while nothing changes or nobody can see it.
+    function ask() { if (visible && !frame) frame = requestAnimationFrame(step); }
+    function step() {
+      frame = 0;
+      if (!visible || !root.clientWidth) return;
       const k = Math.min(devicePixelRatio, 2);
-      if (root.clientWidth !== W || root.clientHeight !== H || k !== ratio) {
+      if (root.clientWidth !== W || root.clientHeight !== H || k !== ratio || canvas.width !== Math.floor(root.clientWidth * k)) {
         W = root.clientWidth; H = root.clientHeight; ratio = k;
         renderer.setPixelRatio(ratio);
         renderer.setSize(W, H, false);
         if (!moved) fit();
-        stale = true;
       }
-      if (stale) { stale = false; draw(); stale = false; }
-    })();
+      drawing = true;
+      draw();
+      drawing = false;
+    }
+    const watch = new ResizeObserver(ask);
+    watch.observe(root);
 
     const key = (k, show, label, run) => ({ keys: [k], show, label, do: run });
     return {
       el: root,
+      shown() { visible = true; ask(); }, hidden() { visible = false; cancelAnimationFrame(frame); frame = 0; },
       keys: [
         key('c', 'C', 'All colours', () => images.set('channel', 'rgb')), ...CHANNELS.slice(2).map(([id, label, name]) => key(id, label, name, () => images.set('channel', look.channel === id ? 'rgb' : id))),
         key('u', 'U', 'UVs of the model', () => flip('uv')), key('t', 'T', 'Repeat', () => $('tile').click()), key('m', 'M', 'Show on the model', () => $('wear').click()), key('f', 'F', 'Fit in the window', fit),
       ],
-      dispose() { cancelAnimationFrame(frame); off.forEach((f) => f()); net.geometry.dispose(); },
+      dispose() { cancelAnimationFrame(frame); watch.disconnect(); off.forEach((f) => f()); net.geometry.dispose(); },
     };
   },
 };

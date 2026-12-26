@@ -87,6 +87,7 @@ export const timeline = {
     play();
     return {
       el: root,
+      shown() { stage.attend('time', true); time(); }, hidden: () => stage.attend('time', false),
       keys: [
         { keys: [' ', 'ArrowUp'], show: 'Space', label: 'Play or pause', do: toggle },
         { keys: ['ArrowLeft'], show: 'Left', label: 'One frame back', do: () => stage.step(-1) },

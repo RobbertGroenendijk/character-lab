@@ -57,18 +57,16 @@ const inspector = {
     shut: ['attributes', 'options'],
   },
 };
-// Starts empty: open the windows you need and put them where you like.
-const workspace = { id: 'workspace', title: 'Workspace', main: 'viewport', create: parts, layout: {} };
 
 /**
- * Puts the program in an element. Takes the options of createShell too, such as mode, modeBar, store and keys.
+ * Puts the program in an element. Takes the options of createShell too, such as mode, modeMenu, store and keys.
  * catalog: address of a catalog.json with characters, or null.
  * modes, modules, services: more of your own, next to these.
  */
 export async function createApp(host, { catalog = null, modes = [], modules = [], services = {}, ...rest } = {}) {
   const version = new URL(import.meta.url).search;
   const shell = await createShell(host, {
-    modes: [inspector, textures.textureMode(parts), workspace, ...modes], modules: [viewport, attributes, options, timeline, ...textures.modules, ...modules],
+    modes: [inspector, textures.textureMode(parts), ...modes], modules: [viewport, attributes, options, timeline, ...textures.modules, ...modules],
     services: { stage: createStage, library: (s) => (catalog ? createLibrary(s, catalog) : null), ...textures.services, ...services },
     styles: [new URL('inspector/inspector.css' + version, import.meta.url).href, ...textures.styles], ...rest,
   });

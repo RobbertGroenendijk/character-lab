@@ -1,9 +1,12 @@
-// The program around the windows: a bar to switch modes, menus, docking windows and shortcuts.
+// The program around the windows: a menu to switch modes, menus, docking windows and shortcuts.
 // It knows nothing about 3D. What it shows comes from three kinds of parts:
 //
 //   mode     a task, such as inspecting a model: which windows start open and where, and which menus there are
 //   module   a window you can open in any mode
 //   service  something several modules share, such as the model on show; made when first asked for
+//
+// Only what is on show works. A window hears when it comes into sight and leaves it, and a service sleeps while no open
+// window of the current mode needs it.
 //
 // Everything sits in a shadow root on the host element, so its styles and ids stay apart from the page around it.
 import { windows } from './windows.js';
@@ -18,17 +21,18 @@ const sheet = (url) => el('link', { rel: 'stylesheet', href: url });
  *   layout: { tree, floats, shut }, see windows.js. main: the module that fills what others leave. footer: a module that
  *   stays along the bottom. create gives { lead, menus, keys }, all optional.
  * modules: [{ id, title, many, create(shell, id) }]
- *   create gives { el, keys, opened(), closed(), dispose() }. Only el is needed. many: allow more than one.
- * services: { name: (shell) => service }. A service may have dispose().
+ *   create gives { el, keys, opened(), closed(), shown(), hidden(), dispose() }. Only el is needed. many: allow more than one.
+ *   opened and closed: the window itself. shown and hidden: whether it can be seen, so not under another tab. Do work only then.
+ * services: { name: (shell) => service }. A service may have sleep(), wake() and dispose().
  * styles: addresses of extra style sheets.
- * mode: the first one. modeBar: 'auto' hides it when there is one mode, or true or false.
+ * mode: the first one. modeMenu: 'auto' hides it when there is one mode, or true or false.
  * store: a name for what the browser remembers, or null to remember nothing.
  * keys: 'host' listens while the program has the focus, 'page' also while nothing has.
  */
-export async function createShell(host, { modes, modules, services = {}, styles = [], mode, modeBar = 'auto', store = null, keys = 'host' }) {
+export async function createShell(host, { modes, modules, services = {}, styles = [], mode, modeMenu = 'auto', store = null, keys = 'host' }) {
   const scope = host.attachShadow({ mode: 'open' }), off = new AbortController(), { signal } = off, bus = events();
-  const bar = el('nav', { className: 'modes', role: 'tablist', 'aria-label': 'Modes' }), menus = el('header', { className: 'bar menus' });
-  const area = el('div', { className: 'area' }), foot = el('footer', { className: 'foot', hidden: true }), root = el('div', { className: 'shell', tabIndex: -1 }, bar, menus, area, foot);
+  const menus = el('header', { className: 'bar menus' });
+  const area = el('div', { className: 'area' }), foot = el('footer', { className: 'foot', hidden: true }), root = el('div', { className: 'shell', tabIndex: -1 }, menus, area, foot);
   const sheets = [new URL('shell.css' + VERSION, import.meta.url).href, ...styles].map(sheet);
   const loaded = Promise.all(sheets.map((s) => new Promise((done) => { s.onload = s.onerror = done; })));
   root.style.visibility = 'hidden'; // until its styles are there
@@ -92,14 +96,32 @@ export async function createShell(host, { modes, modules, services = {}, styles 
   // ---- services and modules
   const made = new Map(), panes = new Map(); // service name -> service, window id -> pane
   const kind = (id) => modules.find((m) => m.id === id.split('#')[0]);
+  // Who asked for what while it was being made, to know which services a window needs.
+  const asking = [], needs = new Map(), asleep = new Set();
+  function making(who, make) {
+    const set = new Set();
+    needs.set(who, set);
+    asking.push(set);
+    try { return make(); } finally { asking.pop(); }
+  }
   function use(name) {
-    if (!made.has(name)) made.set(name, services[name](shell));
+    asking.at(-1)?.add('service ' + name);
+    if (!made.has(name)) made.set(name, making('service ' + name, () => services[name](shell)));
     return made.get(name);
+  }
+  function rest() { // services nobody here needs go to sleep
+    const wanted = new Set(), want = (who) => { for (const n of needs.get(who) ?? []) if (!wanted.has(n)) { wanted.add(n); want(n); } };
+    for (const id of [...open, current.footer]) want(id);
+    for (const [name, s] of made) {
+      const off = !wanted.has('service ' + name);
+      if (off === asleep.has(name)) continue;
+      if (off) { asleep.add(name); s?.sleep?.(); } else { asleep.delete(name); s?.wake?.(); }
+    }
   }
   function pane(id) {
     if (!panes.has(id)) {
       let p;
-      try { p = kind(id).create(shell, id); } catch (e) {
+      try { p = making(id, () => kind(id).create(shell, id)); } catch (e) {
         console.error(e);
         p = { el: el('p', { className: 'trouble', role: 'alert', textContent: e.message || 'This window could not be opened.' }) };
       }
@@ -109,10 +131,10 @@ export async function createShell(host, { modes, modules, services = {}, styles 
     return panes.get(id);
   }
   const title = (id) => { const n = id.split('#')[1]; return kind(id).title + (n ? ' ' + n : ''); };
-  function drop(id) { panes.get(id)?.dispose?.(); panes.delete(id); }
+  function drop(id) { panes.get(id)?.dispose?.(); panes.delete(id); needs.delete(id); seen.delete(id); }
 
   // ---- windows
-  let current = null, open = new Set(), size = null;
+  let current = null, open = new Set(), seen = new Set(), size = null;
   const parts = new Map(); // mode -> what its create gave; here and not on the mode, as a page may hold two programs
   const offered = () => modules.filter((m) => m.id !== current.footer);
   const choices = (node) => offered().map((m) => ({ label: m.title, do: () => spawn(m.id, node) }));
@@ -121,11 +143,15 @@ export async function createShell(host, { modes, modules, services = {}, styles 
     add: (node, button) => popup(button, choices(root.classList.contains('narrow') ? undefined : node)),
     empty: () => el('div', { className: 'empty' }, el('p', { textContent: 'No windows open. Add one to start.' }), el('div', { className: 'choices' }, ...offered().map((m) => { const b = el('button', { textContent: m.title }); b.onclick = () => spawn(m.id); return b; }))),
     drawn() {
-      const now = new Set(docks.list()), before = open;
+      const now = new Set(docks.list()), before = open, saw = seen;
       open = now;
       memory.set('layout ' + current.id, docks.state);
       for (const id of before) if (!now.has(id)) panes.get(id)?.closed?.();
+      seen = new Set([...panes].filter(([, p]) => p.el.isConnected).map(([id]) => id));
+      for (const id of saw) if (!seen.has(id)) panes.get(id)?.hidden?.();
       for (const id of now) if (!before.has(id)) pane(id).opened?.();
+      rest();
+      for (const id of seen) if (!saw.has(id)) panes.get(id)?.shown?.();
       bus.emit('windows', [...now]);
     },
   });
@@ -140,6 +166,8 @@ export async function createShell(host, { modes, modules, services = {}, styles 
   function shut(id) { const many = id.includes('#'); docks.close(id, many); if (many) drop(id); }
 
   // ---- modes
+  const modeName = el('span'), switcher = menu(el('button', { className: 'mode drop', title: 'Switch mode' }, modeName), () => modes.map((m) => ({ label: m.title, radio: true, checked: m === current, do: () => setMode(m.id) })));
+  switcher.hidden = modeMenu === 'auto' ? modes.length < 2 : !modeMenu;
   function setMode(id) {
     const next = modes.find((m) => m.id === id);
     if (!next || next === current) return;
@@ -147,8 +175,8 @@ export async function createShell(host, { modes, modules, services = {}, styles 
     current = next;
     if (!parts.has(next)) parts.set(next, next.create?.(shell) ?? {});
     const { lead } = parts.get(next);
-    for (const b of bar.children) b.setAttribute('aria-selected', b.dataset.mode === id);
-    menus.replaceChildren(...(lead ? [lead] : []), ...menuButtons(next));
+    modeName.textContent = next.title;
+    menus.replaceChildren(...(switcher.hidden ? [] : [switcher]), ...(lead ? [lead] : []), ...menuButtons(next));
     foot.hidden = !next.footer;
     foot.replaceChildren(...(next.footer ? [pane(next.footer).el] : []));
     const known = (w) => !!kind(w) && w !== next.footer;
@@ -226,8 +254,6 @@ export async function createShell(host, { modes, modules, services = {}, styles 
     },
   };
 
-  bar.append(...modes.map((m) => { const b = el('button', { textContent: m.title, role: 'tab', 'aria-selected': false }); b.dataset.mode = m.id; b.onclick = () => setMode(m.id); return b; }));
-  bar.hidden = modeBar === 'auto' ? modes.length < 2 : !modeBar;
   // The layout follows the size of the host, not of the page: it may be a small part of one.
   const fit = () => { const small = host.clientWidth <= 700, was = size; size = small; root.classList.toggle('narrow', small); if (was !== null && was !== small) docks.draw(); };
   const watch = new ResizeObserver(fit);

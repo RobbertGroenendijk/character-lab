@@ -34,7 +34,7 @@ Open http://localhost:8000. **File > Open model** loads a file from your compute
 
 ## The viewport
 
-Laid out like Houdini and Unreal: modes in the top bar, below it the character list and the File, Window and Help menus, camera
+Laid out like Houdini and Unreal: the mode, the character list and the File, Window and Help menus in the top bar, camera
 and shading buttons in the viewport, the timeline at the bottom.
 
 | Key | Does | Key | Does |
@@ -98,9 +98,12 @@ When two windows use the same key, the one under the mouse gets it.
 
 The program is built like Houdini's desktops and panes.
 
-- A **mode** is a task with a layout to start from, menus and shortcuts. There are three: *Model inspector*, *Texture inspector*, and *Workspace*, which starts empty.
+- A **mode** is a task with a layout to start from, menus and shortcuts. There are two: *Model inspector* and *Texture inspector*.
 - A **module** is a kind of window. Every mode can open every module.
 - A **service** is something modules share. The `stage` service holds the model, camera and playback, so all windows follow the same model. `images` holds the textures.
+
+Only what is on show works. The 3D view draws when something changes, an animation plays only while a timeline is on show, and a service
+sleeps when no open window of the current mode needs it: outside the texture inspector `images` stops and frees its graphics memory.
 
 To add a module, make an object and list it in `viewer/app.js`:
 
@@ -115,6 +118,7 @@ export const notes = {
       el: box,                             // the only part that is needed
       keys: [{ keys: ['n'], show: 'N', label: 'Say hello', do() {} }],
       opened() {}, closed() {},            // the window opened or closed
+      shown() {}, hidden() {},             // it came into sight or left it: do work only in between
       dispose: off,                        // the window is gone for good
     };
   },
@@ -149,6 +153,7 @@ do not touch it. Shortcuts work only while it has the focus. More than one can b
   app.model.on('model', (m) => console.log(m.title));
   await app.model.openUrl('robot.glb');    // or openFiles([...]) with File objects
   app.open('attributes');                  // close, toggle, setMode, dispose
+  app.model.redraw();                      // after changing the 3D scene yourself
 </script>
 ```
 
@@ -156,7 +161,7 @@ do not touch it. Shortcuts work only while it has the focus. More than one can b
 | --- | --- |
 | `catalog` | Address of a `catalog.json`, for the list of characters |
 | `modes`, `modules`, `services` | Your own, next to the ones here |
-| `mode`, `modeBar` | The first mode; whether the bar with modes shows |
+| `mode`, `modeMenu` | The first mode; whether the menu with modes shows |
 | `store` | A name under which the browser remembers layouts and settings. Left out, nothing is kept |
 | `keys` | `'page'` lets shortcuts work when nothing has the focus, for a page of its own |
 

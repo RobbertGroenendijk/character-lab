@@ -56,18 +56,19 @@ export const attributes = {
       }
       about();
     }
+    const range = (low, high) => { data.range(low, high); stage.redraw(); };
     const about = () => { $('readout').textContent = data.attr ? data.about(data.attr) + '. Tap the model to read a value.' : stage.model ? 'This file has no attributes to show.' : 'Open a model to see its attributes.'; };
     function fit() {
       const { low, high } = stage.legend;
       $('low').value = tidy(low);
       $('high').value = tidy(high);
-      data.range(low, high);
+      range(low, high);
     }
     $('attr').onchange = (e) => stage.showAttribute(data.list[e.target.value]);
     $('vis').onchange = (e) => stage.showAttribute(data.attr, e.target.value);
     $('low').oninput = $('high').oninput = () => {
       const low = $('low').valueAsNumber, high = $('high').valueAsNumber;
-      if (low <= high) data.range(low, high);
+      if (low <= high) range(low, high);
     };
     $('fit').onclick = fit;
     const off = [stage.on('attribute', draw), stage.on('read', (text) => { if (text) $('readout').textContent = text; else about(); })];

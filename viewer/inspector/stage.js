@@ -42,7 +42,10 @@ const PAGE = `
 </main>`;
 
 export function createStage(shell) {
-  const [field, $] = html(PAGE), bus = events(), { emit } = bus;
+  const [field, $] = html(PAGE), bus = events();
+  let left = 0, tick = 0, ready = false; // frames still to draw, the frame asked for, and whether all of this is set up
+  const sight = new Set();
+  const emit = (...what) => { redraw(); bus.emit(...what); };
   const css = (name) => getComputedStyle(shell.root).getPropertyValue(name).trim();
   function say(text) {
     $('message').textContent = text || '';
@@ -125,7 +128,7 @@ export function createStage(shell) {
     say('Loading ' + row.Title);
     let opened;
     try {
-      opened = await openModel(source, { renderer, late: () => { if (id === request) showMissing(opened?.missing); } });
+      opened = await openModel(source, { renderer, late: () => { if (id === request) showMissing(opened?.missing); }, loaded: redraw });
     } catch (e) {
       console.error(e);
       if (id === request) {
@@ -477,6 +480,7 @@ export function createStage(shell) {
           const dx = b.left - x, dy = b.up - y, ease = wasShown ? 0.25 : 1;
           l.dx += (dx - l.dx) * ease;
           l.dy += (dy - l.dy) * ease;
+          if (Math.abs(dx - l.dx) + Math.abs(dy - l.dy) > 0.3) left = Math.max(left, 2); // still on its way
           if (b.spot !== l.spot) l.wait = 0;
           Object.assign(l, { shown: true, side: b.side, spot: b.spot });
           l.el.style.transform = `translate(${(x + l.dx).toFixed(1)}px, ${(y + l.dy).toFixed(1)}px)`;
@@ -748,13 +752,26 @@ export function createStage(shell) {
     renderer.setSize(W, H, false);
     if (moved) shape(); else home();
   }
+  const watch = new ResizeObserver(() => redraw());
+  watch.observe(field);
+  orbit.addEventListener('change', () => redraw());
   setCamera('persp');
   $('view').firstElementChild.textContent = VIEWS[0][1];
 
-  renderer.setAnimationLoop(() => {
+  // It works only while there is something to do. A change asks for a few frames; turning that
+  // runs out and names of bones on their way ask for more. An animation plays only while a timeline is on show. Otherwise nothing runs at all.
+  function redraw(frames = 8) { left = Math.max(left, frames); run(); }
+  /** What of the stage is on show: 'view', the viewport, or 'time', a timeline. */
+  function attend(what, on) { if (on) sight.add(what); else sight.delete(what); if (on) redraw(); }
+  const busy = () => (sight.has('time') && playing && !!model?.action) || (sight.has('view') && left > 0);
+  function run() { if (ready && !tick && busy()) { clock.getDelta(); tick = requestAnimationFrame(onFrame); } }
+  function onFrame() {
+    tick = busy() ? requestAnimationFrame(onFrame) : 0;
+    if (!tick) return;
     const dt = Math.min(clock.getDelta(), 0.1);
-    if (model && playing) { model.mixer.update(dt * speed); if (model.action) emit('time', now()); }
-    if (!field.isConnected || !field.clientWidth) return; // its window is closed or under another tab
+    if (model && playing && sight.has('time')) { model.mixer.update(dt * speed); if (model.action) emit('time', now()); }
+    if (!sight.has('view') || !field.clientWidth) return;
+    left--;
     resize();
     orbit.update();
     camera.updateMatrixWorld();
@@ -765,15 +782,17 @@ export function createStage(shell) {
       updateLabels();
     }
     renderer.render(scene, camera);
-  });
+  }
+  ready = true;
+  run();
 
   return {
-    el: field, on: bus.on, say, openUrl, openFiles, display, attributes, showAttribute, showTexture, setView, setCamera, home, playClip, setPlaying, goTo, step, clipName, visualisers,
+    el: field, on: bus.on, say, openUrl, openFiles, display, attributes, showAttribute, showTexture, setView, setCamera, home, redraw, attend, playClip, setPlaying, goTo, step, clipName, visualisers,
     get model() { return model; }, get view() { return view; }, get legend() { return legend; },
     get playing() { return playing; }, get frames() { return frames; }, get frame() { return now(); },
     get speed() { return speed; }, set speed(x) { speed = x; },
     /** The viewport as a picture, given to done(blob). It has to be taken right after it is drawn. */
     picture(done) { renderer.render(scene, camera); renderer.domElement.toBlob(done); },
-    dispose() { request++; renderer.setAnimationLoop(null); stopWatching(); clear(); orbit.dispose(); renderer.dispose(); renderer.forceContextLoss(); bus.clear(); },
+    dispose() { request++; sight.clear(); cancelAnimationFrame(tick); watch.disconnect(); stopWatching(); clear(); orbit.dispose(); renderer.dispose(); renderer.forceContextLoss(); bus.clear(); },
   };
 }

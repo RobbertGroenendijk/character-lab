@@ -78,9 +78,10 @@ function solo(geometry) {
 /**
  * Opens a model. source: { url } for a file on this site, or { main, files } for files the reader chose, where
  * files holds everything picked with it: textures, .bin and .mtl files, found by name.
- * Gives { group, clips, buffer, kind, unitless, missing, names }. names: address of a chosen file -> its name. missing fills up while textures load; late() runs when it does.
+ * Gives { group, clips, buffer, kind, unitless, missing, names }. names: address of a chosen file -> its name. missing fills up while textures load; late() runs when it does,
+ * and loaded() when they are all there.
  */
-export async function openModel(source, { renderer, late }) {
+export async function openModel(source, { renderer, late, loaded }) {
   const name = source.main?.name ?? source.url, kind = kindOf(name), format = FORMATS[kind];
   if (!format) throw new Error('Unknown format');
   const missing = new Set(), links = [], names = new Map(), manager = new THREE.LoadingManager();
@@ -100,7 +101,7 @@ export async function openModel(source, { renderer, late }) {
     return link;
   });
   manager.onError = (url) => { if (url !== 'data:,' && !url.startsWith('blob:')) { missing.add(plain(url)); late?.(); } };
-  manager.onLoad = () => { for (const l of links.splice(0)) URL.revokeObjectURL(l); };
+  manager.onLoad = () => { for (const l of links.splice(0)) URL.revokeObjectURL(l); loaded?.(); };
 
   const answer = source.url ? await fetch(source.url) : source.main;
   if (answer.ok === false) throw new Error(answer.status);

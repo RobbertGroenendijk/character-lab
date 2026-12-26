@@ -66,7 +66,7 @@ export const timeline = {
       c.width = w * k; c.height = h * k;
       g.scale(k, k);
       if (!frames) return;
-      const inset = (matchMedia('(pointer: coarse)').matches ? 14 : 8) / 2; // half the playhead
+      const inset = (matchMedia('(pointer: coarse)').matches ? 15 : 11) / 2; // half the playhead
       const x = (f) => inset + f / frames * (w - inset * 2);
       const by = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000].find((n) => n / frames * w > 44) ?? frames;
       const fine = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000].find((n) => n / frames * w > 5 && by % n === 0) ?? by;
@@ -75,8 +75,8 @@ export const timeline = {
       for (let f = 0; f <= frames; f += fine) {
         const big = f % by === 0, px = Math.round(x(f)) + 0.5;
         g.globalAlpha = big ? 0.9 : 0.35;
-        g.beginPath(); g.moveTo(px, h); g.lineTo(px, h - (big ? 11 : 6)); g.stroke();
-        if (big) { g.textAlign = f === 0 ? 'left' : x(f) > w - 16 ? 'right' : 'center'; g.fillText(f, f === 0 ? 3 : x(f) > w - 16 ? w - 3 : px, h - 15); }
+        g.beginPath(); g.moveTo(px, h); g.lineTo(px, h - (big ? 9 : 5)); g.stroke();
+        if (big) { g.textAlign = f === 0 ? 'left' : x(f) > w - 16 ? 'right' : 'center'; g.fillText(f, f === 0 ? 3 : x(f) > w - 16 ? w - 3 : px, h - 13); }
       }
     }
     const off = [stage.on('model', fill), stage.on('clip', () => { if ($('clips').options.length === stage.model.clips.length) clip(); }), stage.on('time', time), stage.on('play', play)];

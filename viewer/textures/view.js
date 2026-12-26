@@ -97,7 +97,7 @@ export const texture = {
 
     function draw() {
       const image = images.chosen, u = paper.uniforms, ready = !!image?.ready;
-      renderer.setClearColor(shade('--field'));
+      renderer.setClearColor(shade('--well'));
       sheet.visible = ready;
       if (ready) {
         images.setUp(u, image);
@@ -109,7 +109,7 @@ export const texture = {
         u.corner.value.set(x * ratio, y * ratio);
         u.high.value = H * ratio;
         u.edge.value = ratio;
-        u.back.value.set(shade('--field')).convertLinearToSRGB();
+        u.back.value.set(shade('--well')).convertLinearToSRGB();
         wires.uniforms.page.value.set(W * ratio, H * ratio);
         wires.uniforms.ink.value.set(shade('--accent')).convertLinearToSRGB();
       }

@@ -10,7 +10,7 @@ const PAGE = `
   </div>
   <div id="range">
     <input id="low" type="number" step="any" aria-label="Lowest value"><span id="ramp" aria-hidden="true"></span>
-    <input id="high" type="number" step="any" aria-label="Highest value"><button id="fit">Fit</button>
+    <input id="high" type="number" step="any" aria-label="Highest value"><button id="fit" class="solid">Fit</button>
   </div>
   <ul id="values" aria-label="Values"></ul>
   <p id="readout" role="status"></p>

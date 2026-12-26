@@ -8,7 +8,7 @@ export const textures = {
   id: 'textures', title: 'Textures',
   create(shell) {
     const images = shell.use('images'), rows = el('div', { className: 'images', role: 'listbox', 'aria-label': 'Textures' });
-    const more = el('button', { className: 'framed', textContent: 'Open image' });
+    const more = el('button', { className: 'solid', textContent: 'Open image' });
     more.onclick = () => openImages(shell);
     const root = el('div', { className: 'form' }, rows, more);
 

@@ -24,7 +24,7 @@ const PAGE = `
   <fieldset>
     <legend>Environment</legend>
     <div class="pair env"><select id="env" aria-label="Environment"></select>
-      <button id="load">Load HDRI</button></div>
+      <button id="load" class="solid">Load HDRI</button></div>
     <label class="row"><span>Rotation</span><input type="range" data-opt="turn" min="0" max="360" step="1"><output></output></label>
     <label class="row"><span>Intensity</span><input type="range" data-opt="ambient" min="0" max="3" step="0.05"><output></output></label>
   </fieldset>
@@ -47,7 +47,7 @@ const PAGE = `
     <legend>Camera</legend>
     <label class="row"><span>Field of view</span><input type="range" data-opt="fov" min="10" max="90" step="1"><output></output></label>
   </fieldset>
-  <button id="reset">Reset display options</button>
+  <button id="reset" class="solid">Reset display options</button>
 </section>`;
 const WORDS = {
   turn: (v) => v + '°', fov: (v) => v + '°', exposure: (v) => (v > 0 ? '+' : '') + (+v).toFixed(1),

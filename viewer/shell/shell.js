@@ -141,7 +141,7 @@ export async function createShell(host, { modes, modules, services = {}, styles 
   const docks = windows({
     root, area, scope, title, body: (id) => pane(id).el, main: () => current.main ?? null, narrow: () => root.classList.contains('narrow'),
     add: (node, button) => popup(button, choices(root.classList.contains('narrow') ? undefined : node)),
-    empty: () => el('div', { className: 'empty' }, el('p', { textContent: 'No windows open. Add one to start.' }), el('div', { className: 'choices' }, ...offered().map((m) => { const b = el('button', { textContent: m.title }); b.onclick = () => spawn(m.id); return b; }))),
+    empty: () => el('div', { className: 'empty' }, el('p', { textContent: 'No windows open. Add one to start.' }), el('div', { className: 'choices' }, ...offered().map((m) => { const b = el('button', { className: 'solid', textContent: m.title }); b.onclick = () => spawn(m.id); return b; }))),
     drawn() {
       const now = new Set(docks.list()), before = open, saw = seen;
       open = now;
@@ -212,11 +212,19 @@ export async function createShell(host, { modes, modules, services = {}, styles 
     help.replaceChildren(el('div', { className: 'head' }, el('h2', { textContent: 'Keyboard shortcuts' }), x), ...[[current.title, parts.get(current).keys ?? []], ...holders().map((id) => [title(id), panes.get(id).keys])].filter(([, list]) => list.length).map(([name, list]) => el('section', {}, el('h3', { textContent: name }), el('dl', {}, ...list.filter((k) => k.show).flatMap((k) => [el('dt', { textContent: k.show }), el('dd', { textContent: k.label })])))));
     help.showModal();
   }
+  /** Does this control use the key itself? A slider needs the arrows and a tick box Space, a text field needs everything. */
+  function takes(control, key) {
+    const at = control.closest?.('input, select, textarea, summary, button, [contenteditable]');
+    if (!at) return false;
+    if (at.type === 'range') return /^(Arrow|Page|Home|End)/.test(key);
+    if (at.type === 'checkbox' || at.tagName === 'BUTTON') return key === ' ';
+    return true;
+  }
   addEventListener('keydown', (e) => {
     const from = e.composedPath()[0], inside = e.composedPath().includes(host);
     if (!inside && !(keys === 'page' && (from === document.body || from === document.documentElement))) return;
     if (e.key === 'Escape' && up) { const { button } = up; closePopup(); button.focus(); return; }
-    if (help.open || up || e.ctrlKey || e.metaKey || e.altKey || from.closest?.('input, select, textarea, summary, [contenteditable]') || (e.key === ' ' && from.closest?.('button'))) return;
+    if (help.open || up || e.ctrlKey || e.metaKey || e.altKey || takes(from, e.key)) return;
     const pressed = e.key.length === 1 ? e.key.toLowerCase() : e.key;
     if (pressed === '?') { e.preventDefault(); return showKeys(); }
     const hit = active().find((k) => k.keys.includes(pressed));

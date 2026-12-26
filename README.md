@@ -165,7 +165,7 @@ do not touch it. Shortcuts work only while it has the focus. More than one can b
 | `store` | A name under which the browser remembers layouts and settings. Left out, nothing is kept |
 | `keys` | `'page'` lets shortcuts work when nothing has the focus, for a page of its own |
 
-Set `--accent`, `--bar`, `--panel`, `--field`, `--line`, `--lift`, `--ink` or `--soft` on the element to match your own colours.
+Set `--accent`, `--bar`, `--panel`, `--raised`, `--field`, `--lift`, `--well`, `--line`, `--ink` or `--soft` on the element to match your own colours.
 A desktop program can show `index.html` in a web view and drive it through `window.app`, which is the same object. The files have to come
 from a web server or the program's own scheme: browsers do not load modules from `file://`.
 

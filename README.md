@@ -152,6 +152,13 @@ cable work, idle and export. Each design is one file: `characters/mechanical/<na
 Citadel (213,000 triangles) has rounded shells, Corvid (214,000) stands in a crouch, Warden (149,000) wears plates over folded cloth.
 In Unreal, treat their normal maps and the `M_Machinery_Metal` material as described for Rampart. Warden has no metal parts.
 
+## Herald and Mastiff
+
+Two new designs in one shared style, made from ideas of the others. Herald (181,000 triangles) walks on two spring-heeled legs and carries
+a shield on its left shoulder only. Mastiff (203,000) walks on four. Its 30 bones include a jaw and a tail; the front legs are called
+upperarm, lowerarm, hand and fingers, the hind legs thigh, calf, foot and toe. `Rig.chain()` in `tools/mech/frame.py` makes such a skeleton,
+and `Rig.export(planted=...)` keeps any set of legs on the ground during the idle.
+
 ## Unreal
 
 Import `SK_<Name>.fbx` as a skeletal mesh with a new skeleton, and turn on **Convert Scene Unit** for files from Blender, which

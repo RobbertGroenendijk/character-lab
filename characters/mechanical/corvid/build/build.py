@@ -137,7 +137,7 @@ for q in (1, -1):
     C.disc(mask.at(np.radians(104 * q), .36, .0), mask.turn @ vec(q, 0, 0), .040, 'head', .030, 'steel', 20)
     e = np.radians(np.array([66, 74, 84]) * q)
     V = np.vstack([mask.at(e, np.array([.335, .345, .36]), .010), mask.at(e, np.array([.352, .368, .378]), .010)])
-    C.add(V, [[0, 1, 4, 3], [1, 2, 5, 4]] if q < 0 else [[3, 4, 1, 0], [4, 5, 2, 1]], None, 'glow', 'head')
+    C.add(V, [[0, 1, 4, 3], [1, 2, 5, 4]] if q > 0 else [[3, 4, 1, 0], [4, 5, 2, 1]], None, 'glow', 'head')
     C.piston(vec(.11 * q, 2.56, .02), vec(.075 * q, 2.52, .36), .018, ('chest', 'head'), 'steel')
     C.piston(vec(.13 * q, 2.44, .06), vec(.07 * q, 2.42, .42), .016, ('chest', 'head'), 'steel')
 C.bellows([vec(0, 2.50, .04), vec(0, 2.56, .18), vec(0, 2.56, .32)], .072, ('chest', 'head'), 'black', 10, 16)

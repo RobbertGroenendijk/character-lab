@@ -64,5 +64,17 @@
     "Title": "Warden",
     "Fbx": "mechanical/warden/export/SK_Warden.fbx",
     "DefaultClip": "Idle"
+  },
+  {
+    "Name": "Herald",
+    "Title": "Herald",
+    "Fbx": "mechanical/herald/export/SK_Herald.fbx",
+    "DefaultClip": "Idle"
+  },
+  {
+    "Name": "Mastiff",
+    "Title": "Mastiff",
+    "Fbx": "mechanical/mastiff/export/SK_Mastiff.fbx",
+    "DefaultClip": "Idle"
   }
 ]

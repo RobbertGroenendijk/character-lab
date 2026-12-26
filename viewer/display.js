@@ -104,6 +104,7 @@ export function displayOptions({ renderer, scene, key, floor, say, changed }) {
     if (opt.back === 'env' && opt.env === 'studio') environment(own ? 'own' : Object.keys(HDRIS)[0]); else apply('back');
   };
   $('env').onchange = (e) => environment(e.target.value);
+  $('load').onclick = () => $('hdri').click();
   $('hdri').onchange = (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) open(f); };
   $('reset').onclick = () => { Object.assign(opt, START); environment('studio', 'all'); };
 

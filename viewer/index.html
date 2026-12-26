@@ -15,13 +15,41 @@
 </head>
 <body>
 <header>
-  <div class="bar" id="file-bar">
+  <div class="bar" id="app-bar">
     <h1><button id="pick" class="drop" aria-expanded="false" aria-controls="menu"><span id="title">Loading</span></button></h1>
     <nav id="menu" class="list" aria-label="Characters" hidden></nav>
-    <label class="open">Open FBX<input id="file" type="file" accept=".fbx"></label>
-    <button id="armor" aria-pressed="true" title="Show or hide the armour" hidden>Armour</button>
+    <div class="holder">
+      <button class="drop" aria-expanded="false" aria-controls="file-menu">File</button>
+      <div id="file-menu" class="list" role="menu" aria-label="File" hidden>
+        <button role="menuitem" data-do="open">Open FBX…<kbd>O</kbd></button>
+        <button role="menuitem" data-do="hdri">Load HDRI…</button>
+        <hr>
+        <button role="menuitem" data-do="image">Save image</button>
+        <button role="menuitem" data-do="fbx">Download this FBX</button>
+      </div>
+    </div>
+    <div class="holder">
+      <button class="drop" aria-expanded="false" aria-controls="window-menu">Window</button>
+      <div id="window-menu" class="list" role="menu" aria-label="Window" hidden>
+        <button role="menuitemcheckbox" data-do="options">Display options<kbd>D</kbd></button>
+        <button role="menuitemcheckbox" data-do="full">Full screen</button>
+      </div>
+    </div>
+    <div class="holder">
+      <button class="drop" aria-expanded="false" aria-controls="help-menu">Help</button>
+      <div id="help-menu" class="list" role="menu" aria-label="Help" hidden>
+        <button role="menuitem" data-do="keys">Keyboard shortcuts<kbd>?</kbd></button>
+        <button role="menuitem" data-do="source">Source on GitHub</button>
+      </div>
+    </div>
   </div>
-  <div class="bar" id="view-bar" role="toolbar" aria-label="Viewport">
+</header>
+
+<main id="viewport">
+  <canvas id="stage" aria-label="3D character. Drag to turn, pinch or scroll to zoom."></canvas>
+  <svg id="leads" aria-hidden="true" hidden><path/></svg>
+  <div id="labels" role="group" aria-label="Bones" hidden></div>
+  <div id="view-bar" role="toolbar" aria-label="Viewport">
     <div class="holder">
       <button id="cam" class="drop" aria-expanded="false" aria-controls="cams" title="Camera"><span>Perspective</span></button>
       <div id="cams" class="list" role="menu" aria-label="Camera" hidden>
@@ -50,16 +78,12 @@
       </div>
     </div>
     <span class="space"></span>
+    <div class="holder">
     <button id="home" class="square" title="Frame the model (F)" aria-label="Frame the model"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5V2h3M11 2h3v3M14 11v3h-3M5 14H2v-3M8 6v4M6 8h4"/></svg></button>
     <button id="grid-toggle" class="square" title="Grid (G)" aria-label="Grid" aria-pressed="true"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2h12v12H2zM6 2v12M10 2v12M2 6h12M2 10h12"/></svg></button>
     <button id="display" class="square" title="Display options (D)" aria-label="Display options" aria-expanded="false" aria-controls="options"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4.5h5M11 4.5h3M2 11.5h3M9 11.5h5M9 2.5v4M7 9.5v4"/></svg></button>
+    </div>
   </div>
-</header>
-
-<main id="viewport">
-  <canvas id="stage" aria-label="3D character. Drag to turn, pinch or scroll to zoom."></canvas>
-  <svg id="leads" aria-hidden="true" hidden><path/></svg>
-  <div id="labels" role="group" aria-label="Bones" hidden></div>
   <div id="info">
     <p id="facts"></p>
     <p id="grid"></p>
@@ -105,7 +129,7 @@
     <fieldset>
       <legend>Environment</legend>
       <div class="pair env"><select id="env" aria-label="Environment"></select>
-        <label class="open">Load HDRI<input id="hdri" type="file" accept=".hdr,.exr,.jpg,.jpeg,.png"></label></div>
+        <button id="load">Load HDRI</button></div>
       <label class="row"><span>Rotation</span><input type="range" data-opt="turn" min="0" max="360" step="1"><output></output></label>
       <label class="row"><span>Intensity</span><input type="range" data-opt="ambient" min="0" max="3" step="0.05"><output></output></label>
     </fieldset>
@@ -149,6 +173,20 @@
     </select>
   </div>
 </footer>
+<div id="pickers"><input id="file" type="file" accept=".fbx" tabindex="-1" aria-label="Open FBX"><input id="hdri" type="file" accept=".hdr,.exr,.jpg,.jpeg,.png" tabindex="-1" aria-label="Load HDRI"></div>
+<dialog id="keys" aria-labelledby="keys-title">
+  <form method="dialog"><div class="head"><h2 id="keys-title">Keyboard shortcuts</h2><button class="square" aria-label="Close"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div></form>
+  <dl>
+    <dt>1 2 3 4</dt><dd>Perspective, top, front, right</dd>
+    <dt>F</dt><dd>Frame the model</dd>
+    <dt>W</dt><dd>Wireframe on or off</dd>
+    <dt>G</dt><dd>Grid on or off</dd>
+    <dt>D</dt><dd>Display options</dd>
+    <dt>Space</dt><dd>Play or pause</dd>
+    <dt>Left, Right</dt><dd>One frame back or on</dd>
+    <dt>O</dt><dd>Open FBX</dd>
+  </dl>
+</dialog>
 <script type="module" src="viewer.js"></script>
 </body>
 </html>

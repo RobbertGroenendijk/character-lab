@@ -20,7 +20,7 @@ try {
   renderer = new THREE.WebGLRenderer({ canvas: $('stage'), antialias: true });
 } catch (e) {
   $('title').textContent = 'Not loaded';
-  $('timeline').hidden = $('view-bar').hidden = true;
+  $('timeline').hidden = $('view-bar').hidden = $('app-bar').hidden = true;
   say('This browser has 3D graphics (WebGL) turned off. Turn on hardware acceleration or open the page in another browser.');
   throw e;
 }
@@ -139,7 +139,7 @@ async function show(row, url) {
 
   const clips = group.animations.filter((c) => c.duration > 0.01);
   selected = null;
-  model = { group, buffer, meshes, bones, clips, mixer: new THREE.AnimationMixer(group), action: null, overlay: overlayFor(bones) };
+  model = { title: row.Title, group, buffer, meshes, bones, clips, mixer: new THREE.AnimationMixer(group), action: null, overlay: overlayFor(bones) };
   scene.add(model.overlay.group);
   group.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(group);
@@ -155,8 +155,6 @@ async function show(row, url) {
   document.title = `${row.Title} in the character viewer`;
 
   fillLabels();
-  $('armor').hidden = !meshes.some(isArmor);
-  setArmor(true);
   fillClips(row.DefaultClip);
   ghost.opacity = meshes.length > 20 ? 0.07 : 0.35; // many separate plates overlap
   for (const b of $('views').children) {
@@ -261,9 +259,10 @@ function home() {
   if (!model) return shape();
   const { mid, extent: e, size: r } = model, side = SIDES[cam];
   orbit.target.copy(mid);
+  const room = H / Math.max(H - 104, H * 0.6); // stay between the buttons and the text
   if (side) {
     const n = side.findIndex((x) => x), wide = n === 0 ? e.z : e.x, tall = n === 1 ? e.z : e.y;
-    half = Math.max(tall, wide * H / W) * 0.5 * 1.15;
+    half = Math.max(tall * room, wide * H / W * 1.1) * 0.5;
     flat.zoom = 1;
     flat.near = r * 0.01; flat.far = r * 20;
     flat.position.set(...side).multiplyScalar(r * 5).add(mid);
@@ -272,7 +271,7 @@ function home() {
   } else {
     const tan = Math.tan(THREE.MathUtils.degToRad(lens.fov / 2));
     const wide = e.x * 0.92 + e.z * 0.38; // as seen from the starting angle
-    const d = Math.max(e.y * 0.5 / tan, wide * 0.5 / (tan * W / H)) * 1.16 + e.z * 0.45;
+    const d = Math.max(e.y * 0.5 / tan * room, wide * 0.5 / (tan * W / H) * 1.12) + e.z * 0.45;
     lens.position.set(mid.x + d * 0.38, mid.y + d * 0.14, mid.z + d * 0.92);
     lens.near = d / 100; lens.far = d * 20 + r * 10;
     orbit.minDistance = d * 0.08; orbit.maxDistance = d * 4;
@@ -408,7 +407,8 @@ function updateLabels() {
   const middle = (p.x + 1) / 2 * W;
   // Names stay clear of the text and the axis cross in the corners.
   const taken = [];
-  if (display.opt.info) taken.push({ left: 0, up: 0, right: $('info').offsetWidth + 14, down: $('info').offsetHeight + 12 });
+  if (display.opt.info) taken.push({ left: $('info').offsetLeft - 4, up: $('info').offsetTop - 2, right: W, down: H });
+  for (const { offsetLeft: x, offsetWidth: w, offsetHeight: h } of $('view-bar').querySelectorAll('.holder')) taken.push({ left: x + 8, up: 0, right: x + w + 8, down: h + 10 });
   if (display.opt.gnomon) taken.push({ left: 0, up: H - 88, right: 88, down: H });
   let leads = '';
   // The highlighted bone picks its place first.
@@ -481,14 +481,6 @@ const ghost = new THREE.MeshStandardMaterial({ color: '#ffffff', transparent: tr
 const heat = new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false });
 const clay = new THREE.MeshStandardMaterial({ color: '#b5b2ae', roughness: 0.75, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
 const unlit = (m) => new THREE.MeshBasicMaterial({ color: m.color, map: m.map ?? m.emissiveMap, vertexColors: m.vertexColors, transparent: m.transparent, opacity: m.opacity, side: m.side });
-
-// Characters with separate armour (meshes named Armor_...) get a button to take it off.
-const isArmor = (mesh) => mesh.name.startsWith('Armor_');
-function setArmor(on) {
-  $('armor').setAttribute('aria-pressed', on);
-  for (const mesh of model?.meshes ?? []) if (isArmor(mesh)) mesh.visible = on;
-}
-$('armor').onclick = () => setArmor($('armor').getAttribute('aria-pressed') !== 'true');
 
 function setView(next) {
   if (view === 'attr' && next !== 'attr') attributes.hide();
@@ -786,6 +778,7 @@ function openList(which) { // a list, or null to close all
 }
 for (const { button, list } of lists) {
   button.onclick = () => openList(list.hidden ? list : null);
+  button.onpointerenter = (e) => { if (e.pointerType === 'mouse' && lists.some((l) => !l.list.hidden && l.button.closest('header') && button.closest('header'))) openList(list); };
   list.addEventListener('keydown', (e) => {
     const by = { ArrowDown: 1, ArrowUp: -1 }[e.key];
     if (!by) return;
@@ -802,6 +795,7 @@ addEventListener('pointerdown', (e) => { if (!e.target.closest('.list, .drop')) 
 function openOptions(on) {
   $('options').hidden = !on;
   $('display').setAttribute('aria-expanded', on);
+  tick('options', on);
   dock();
 }
 function dock() {
@@ -817,16 +811,43 @@ $('grid-toggle').onclick = () => display.set('grid', !display.opt.grid);
 // A clicked button gives the keyboard back, so Space plays instead of pressing it again.
 addEventListener('click', (e) => { if (e.detail) e.target.closest?.('button')?.blur(); });
 
+// ---------------------------------------------------------------- application menus
+const tick = (item, on) => document.querySelector(`[data-do="${item}"]`).setAttribute('aria-checked', on);
+function save(blob, name) {
+  const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: name });
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+}
+const DO = {
+  open: () => $('file').click(),
+  hdri: () => $('hdri').click(),
+  image() { // the picture has to be taken right after it is drawn
+    renderer.render(scene, camera);
+    renderer.domElement.toBlob((b) => save(b, (model?.title ?? 'viewport') + '.png'));
+  },
+  fbx: () => model && save(new Blob([model.buffer]), model.title + '.fbx'),
+  options: () => openOptions($('options').hidden),
+  full: () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()),
+  keys: () => $('keys').showModal(),
+  source: () => window.open('https://github.com/RobbertGroenendijk/character-lab', '_blank', 'noopener'),
+};
+$('app-bar').addEventListener('click', (e) => { const b = e.target.closest('[data-do]'); if (b) { openList(null); DO[b.dataset.do](); } });
+tick('options', false);
+tick('full', false);
+if (!document.fullscreenEnabled) document.querySelector('[data-do="full"]').hidden = true; // iPhones
+document.addEventListener('fullscreenchange', () => tick('full', !!document.fullscreenElement));
+
 // Keys follow Houdini where it has one.
 const KEYS = {
   ' ': () => $('play').click(), ArrowUp: () => $('play').click(), ArrowLeft: () => step(-1), ArrowRight: () => step(1),
   w: () => setView(view === 'wire' ? 'shaded' : 'wire'), d: () => $('display').click(), g: () => $('grid-toggle').click(), f: home, h: home,
+  o: DO.open, '?': DO.keys,
   1: () => setCamera('persp'), 2: () => setCamera('top'), 3: () => setCamera('front'), 4: () => setCamera('right'),
 };
 addEventListener('keydown', (e) => {
   const open = lists.find(({ list }) => !list.hidden);
   if (e.key === 'Escape' && open) { openList(null); open.button.focus(); return; }
-  if (e.ctrlKey || e.metaKey || e.altKey || open || e.target.closest('input, select, summary') || (e.key === ' ' && e.target.closest('button'))) return;
+  if ($('keys').open || e.ctrlKey || e.metaKey || e.altKey || open || e.target.closest('input, select, summary') || (e.key === ' ' && e.target.closest('button'))) return;
   const act = KEYS[e.key.length === 1 ? e.key.toLowerCase() : e.key];
   if (act) { e.preventDefault(); act(); }
 });

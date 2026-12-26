@@ -29,14 +29,16 @@ Open http://localhost:8000. **Open FBX** loads a file from your computer without
 
 ## The viewport
 
-Laid out like Houdini and Unreal: camera and shading menus on top, the timeline always at the bottom, display options at the side.
+Laid out like Houdini and Unreal: the character list and the File, Window and Help menus in the top bar, camera and shading
+buttons in the viewport, the timeline at the bottom, display options at the side.
 
 | Key | Does | Key | Does |
 |---|---|---|---|
 | 1, 2, 3, 4 | Perspective, top, front, right | Space or Up | Play, pause |
 | W | Wireframe on or off | Left, Right | One frame back or on |
 | G | Grid on or off | F or H | Frame the model |
-| D | Display options | | |
+| D | Display options | O | Open FBX |
+| ? | List of shortcuts | | |
 
 Display options hold the background (colour, gradient or HDRI), the environment light, key light, exposure, tone mapping, shadows,
 guides and field of view. The browser remembers them. Load your own panorama as `.hdr`, `.exr`, `.jpg` or `.png`, or drop
@@ -114,7 +116,7 @@ detail, written next to it as `SK_<Name>_High.fbx` and kept out of Git.
 
 Every armour piece is its own mesh, named `Armor_...`, bound to one bone. The kit has two kinds: `shell` makes thick curved
 plates with crisp edges, panel gaps and slits, and `layers` covers a surface with several of them over each other (Harrow uses these), `skin` makes thin flat sheets that lap over each other. The insides are `Inner_Cables` and
-`Inner_Parts`. The viewer shows an **Armour** button for characters built this way.
+`Inner_Parts`. That keeps armour and inside apart in Unreal.
 
 **In Houdini:** use the FBX Character Import SOP and keep Convert Units on. It gives the mesh, the rest skeleton and
 the animated skeleton; feed those to a Joint Deform SOP to see it move. **In Unreal:** these files are already in

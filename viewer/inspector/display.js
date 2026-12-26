@@ -1,25 +1,22 @@
-// The display options: background, environment, lights and guides. Choices are kept in the browser.
+// How the stage looks: background, environment, lights and guides. The window for it is options.js.
 import * as THREE from 'three';
 import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 import { EXRLoader } from 'three/addons/loaders/EXRLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-const $ = (id) => document.getElementById(id);
-const KEY = 'character-lab display';
 const START = {
   back: 'colour', colour: '#2e2e2e', top: '#8f9ba6', bottom: '#2b2f33', blur: 0,
   env: 'studio', turn: 0, ambient: 1, key: 1, exposure: 0, tone: 'linear', shadows: true,
   grid: true, axes: true, gnomon: true, info: true, names: true, fov: 28,
 };
-const COLOURS = { Dark: '#2e2e2e', Black: '#000000', Grey: '#5a5a5a', Light: '#b4b4b4', White: '#ffffff', Blue: '#3d4f63' };
+export const COLOURS = { Dark: '#2e2e2e', Black: '#000000', Grey: '#5a5a5a', Light: '#b4b4b4', White: '#ffffff', Blue: '#3d4f63' };
 // All four are CC0 from polyhaven.com.
-const HDRIS = { royal_esplanade: 'Royal Esplanade (hall)', venice_sunset: 'Venice Sunset', quarry_01: 'Quarry (daylight)', moonless_golf: 'Moonless Golf (night)' };
+export const HDRIS = { royal_esplanade: 'Royal Esplanade (hall)', venice_sunset: 'Venice Sunset', quarry_01: 'Quarry (daylight)', moonless_golf: 'Moonless Golf (night)' };
 const TONES = { linear: THREE.LinearToneMapping, aces: THREE.ACESFilmicToneMapping, agx: THREE.AgXToneMapping, neutral: THREE.NeutralToneMapping };
 
 /** changed(options, name, ink) runs after every change. ink: a colour that reads on the background. */
-export function displayOptions({ renderer, scene, key, floor, say, changed }) {
-  const opt = { ...START };
-  try { Object.assign(opt, JSON.parse(localStorage.getItem(KEY)) ?? {}); } catch { /* private window: start fresh */ }
+export function createDisplay({ renderer, scene, key, floor, say, memory, changed }) {
+  const opt = { ...START, ...memory.get('display') };
   if (opt.env !== 'studio' && !HDRIS[opt.env]) opt.env = 'studio';
 
   const maker = new THREE.PMREMGenerator(renderer);
@@ -58,56 +55,16 @@ export function displayOptions({ renderer, scene, key, floor, say, changed }) {
     renderer.toneMapping = TONES[opt.tone] ?? TONES.linear;
     renderer.toneMappingExposure = 2 ** opt.exposure;
     backdrop();
-    const over = ink(), box = $('viewport');
-    box.style.setProperty('--over', over);
-    box.style.setProperty('--halo', over === '#e4e4e4' ? 'rgb(0 0 0 / .6)' : 'rgb(255 255 255 / .6)');
-    box.classList.toggle('busy', opt.back !== 'colour');
-    $('info').hidden = !opt.info;
-    $('gnomon').toggleAttribute('hidden', !opt.gnomon);
-    $('grid-toggle').setAttribute('aria-pressed', opt.grid);
-    fill();
-    try { localStorage.setItem(KEY, JSON.stringify(opt)); } catch { /* not kept, still works */ }
-    changed(opt, name, over);
+    memory.set('display', opt);
+    changed(opt, name, ink());
   }
 
-  // ---- the panel
-  const words = {
-    turn: (v) => v + '°', fov: (v) => v + '°', exposure: (v) => (v > 0 ? '+' : '') + (+v).toFixed(1),
-    blur: (v) => Math.round(v * 100) + '%', ambient: (v) => (+v).toFixed(2), key: (v) => (+v).toFixed(2),
-  };
-  const fields = [...document.querySelectorAll('[data-opt]')];
-  function fill() {
-    for (const f of fields) {
-      const k = f.dataset.opt;
-      if (f.type === 'checkbox') f.checked = opt[k]; else if (f.value !== String(opt[k])) f.value = opt[k];
-      if (f.nextElementSibling?.tagName === 'OUTPUT') f.nextElementSibling.textContent = words[k](opt[k]);
-    }
-    for (const b of document.querySelectorAll('[data-back]')) b.setAttribute('aria-pressed', b.dataset.back === opt.back);
-    for (const d of document.querySelectorAll('[data-for]')) d.hidden = d.dataset.for !== opt.back;
-    for (const b of $('swatches').children) b.setAttribute('aria-pressed', b.dataset.colour === opt.colour);
-    $('env').replaceChildren(new Option('Studio', 'studio'), ...Object.entries(HDRIS).map(([k, l]) => new Option(l, k)), ...(own ? [new Option(own.name, 'own')] : []));
-    $('env').value = opt.env;
+  /** 'colour', 'gradient' or 'env'. */
+  function background(kind) {
+    opt.back = kind;
+    if (kind === 'env' && opt.env === 'studio') environment(own ? 'own' : Object.keys(HDRIS)[0]); else apply('back');
   }
-  for (const f of fields) f.addEventListener('input', () => {
-    set(f.dataset.opt, f.type === 'checkbox' ? f.checked : f.type === 'range' ? f.valueAsNumber : f.value);
-  });
-  $('swatches').append(...Object.entries(COLOURS).map(([name, colour]) => {
-    const b = document.createElement('button');
-    b.style.background = b.dataset.colour = colour;
-    b.title = name;
-    b.setAttribute('aria-label', name);
-    b.onclick = () => set('colour', colour);
-    return b;
-  }));
-  for (const b of document.querySelectorAll('[data-back]')) b.onclick = () => {
-    opt.back = b.dataset.back;
-    if (opt.back === 'env' && opt.env === 'studio') environment(own ? 'own' : Object.keys(HDRIS)[0]); else apply('back');
-  };
-  $('env').onchange = (e) => environment(e.target.value);
-  $('load').onclick = () => $('hdri').click();
-  $('hdri').onchange = (e) => { const f = e.target.files[0]; e.target.value = ''; if (f) open(f); };
-  $('reset').onclick = () => { Object.assign(opt, START); environment('studio', 'all'); };
-
+  function reset() { Object.assign(opt, START); environment('studio', 'all'); }
   function set(name, value) { opt[name] = value; apply(name); }
 
   // ---- panoramas
@@ -126,7 +83,7 @@ export function displayOptions({ renderer, scene, key, floor, say, changed }) {
       if (which === 'own') next = own.texture;
       else if (which !== 'studio') {
         say('Loading ' + HDRIS[which]);
-        try { next = await read(`hdri/${which}_1k.hdr`, 'a.hdr'); } catch (e) {
+        try { next = await read(new URL(`../hdri/${which}_1k.hdr`, import.meta.url).href, 'a.hdr'); } catch (e) {
           console.error(e);
           if (id !== asked) return;
           opt.env = before;
@@ -164,5 +121,5 @@ export function displayOptions({ renderer, scene, key, floor, say, changed }) {
 
   const ready = opt.env === 'studio' ? null : opt.env;
   if (ready) { opt.env = 'studio'; }
-  return { opt, set, open, ink, start() { apply('all'); if (ready) environment(ready); } };
+  return { opt, set, open, ink, background, environment, reset, get own() { return own?.name; }, start() { apply('all'); if (ready) environment(ready); } };
 }

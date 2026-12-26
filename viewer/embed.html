@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viewer in another page</title>
+<link rel="icon" href="data:,">
+<style>
+  /* The host has a look of its own. None of it reaches the viewer, apart from the accent it sets on purpose. */
+  body { margin: 0; padding: 24px; background: #f2f2f0; color: #222; font: 17px/1.5 Georgia, serif; }
+  button { font: inherit; padding: 6px 14px; margin: 0 8px 8px 0; background: #fff; border: 1px solid #999; border-radius: 0; }
+  #here { height: min(640px, 75vh); max-width: 1100px; margin: 12px 0; --accent: #4DB6FF; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/build/three.module.js", "three/addons/": "./vendor/three/addons/",
+  "three/addons/loaders/FBXLoader.js": "./vendor/three/addons/loaders/FBXLoader.js" } }
+</script>
+</head>
+<body>
+<h1>A page with the viewer in it</h1>
+<p>These buttons belong to the page and drive the viewer.</p>
+<div id="controls"></div>
+<div id="here"></div>
+<p>On show: <output id="shown">nothing yet</output></p>
+<script type="module">
+  import { createApp } from './app.js';
+
+  const app = await createApp(document.getElementById('here'), { catalog: 'characters/catalog.json' });
+  app.model.on('model', (m) => { document.getElementById('shown').textContent = m.title; });
+  const button = (text, run) => { const b = document.createElement('button'); b.textContent = text; b.onclick = run; document.getElementById('controls').append(b); };
+  button('Open Vigil', () => app.library.open('Vigil'));
+  button('Open Mastiff', () => app.library.open('Mastiff'));
+  button('Attributes', () => app.toggle('attributes'));
+  button('Play or pause', () => app.model.setPlaying(!app.model.playing));
+  await app.library.open('Vigil');
+</script>
+</body>
+</html>

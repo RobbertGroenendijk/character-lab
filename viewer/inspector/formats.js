@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 
 const addons = (name) => import('three/addons/' + name);
-const near = (path) => new URL('./vendor/three/addons/libs/' + path, import.meta.url).href;
+const near = (path) => new URL('../vendor/three/addons/libs/' + path, import.meta.url).href;
 
 /** What can be opened. unit: metres per unit, or null when the format does not say. up: the axis that points up. */
 export const FORMATS = {

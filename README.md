@@ -11,6 +11,10 @@ characters/
   <name>/export/          SK_<Name>.fbx, plus textures if any
   <name>/build/           scripts that generate the character, if any
 viewer/                   web viewer (Three.js, no build step, no install)
+  app.js                  which modes, windows and services there are
+  shell/                  modes, menus, docking windows and shortcuts; knows nothing about 3D
+  inspector/              the model inspector: stage, viewport, attributes, display options, timeline
+  page.js, index.html     this website; embed.html shows the viewer inside another page
 tools/
   validate_fbx.py         checks skeleton, skin weights and names
   build_site.py           assembles the site
@@ -25,12 +29,12 @@ tools/
 python3 tools/build_site.py --serve
 ```
 
-Open http://localhost:8000. **Open FBX** loads a file from your computer without adding it to the repo.
+Open http://localhost:8000. **File > Open model** loads a file from your computer without adding it to the repo.
 
 ## The viewport
 
-Laid out like Houdini and Unreal: the character list and the File, Window and Help menus in the top bar, camera and shading
-buttons in the viewport, the timeline at the bottom, display options at the side.
+Laid out like Houdini and Unreal: modes in the top bar, below it the character list and the File, Window and Help menus, camera
+and shading buttons in the viewport, the timeline at the bottom.
 
 | Key | Does | Key | Does |
 |---|---|---|---|
@@ -42,22 +46,19 @@ buttons in the viewport, the timeline at the bottom, display options at the side
 
 Display options hold the background (colour, gradient or HDRI), the environment light, key light, exposure, tone mapping, shadows,
 guides and field of view. The browser remembers them. Load your own panorama as `.hdr`, `.exr`, `.jpg` or `.png`, or drop
-it on the viewport. The code is in `viewer/display.js`.
+it on the viewport. The code is in `viewer/inspector/display.js`.
 
 ### Windows
 
-Drag a window by its tab. Drop it at an edge to dock it, on another window to share its place as a tab, or over the middle of the
-viewport to let it float. Pull the lines between windows to resize them. The browser remembers the arrangement, and
-**Window > Reset layout** restores the first one. On a phone the windows share one stack under the model.
-
-To add a window: put a `<section>` in `#panels` in `index.html`, then add it to `panels` and `start` in the `windows({ ... })` call in
-`viewer.js`. The docking itself is `viewer/windows.js`.
+**+** in a tab bar or the Window menu opens a window. Drag it by its tab: to an edge to dock it, on another tab bar to share its place, or
+over the middle of the viewport to let it float. Pull the lines between windows to resize them. The browser remembers the arrangement of
+every mode, and **Window > Reset layout** restores the first one. In a narrow space, such as a phone, windows share one stack under the viewport.
 
 ### File formats
 
 **File > Open model** or a drop on the viewport opens FBX, glTF and GLB (also with Draco, Meshopt or KTX2 compression), OBJ, Collada, STL,
 PLY (meshes and point clouds) and 3MF. Choose or drop textures, `.bin` and `.mtl` files together with the model; a whole folder can be dropped.
-OBJ, STL and PLY do not say what unit they use, so sizes are given in units. Readers load when first needed, from `viewer/formats.js`.
+OBJ, STL and PLY do not say what unit they use, so sizes are given in units. Readers load when first needed, from `viewer/inspector/formats.js`.
 
 ## Attributes
 
@@ -72,7 +73,77 @@ Visualisers are ramp (with a range you can set), by value, colour, lines, checke
 read the stored value. `v.x`, `v.y`, `v.z` written as three attributes are also offered as one vector `v`.
 
 What ends up in the file depends on the program that exports it. "Test shape" in the menu carries one attribute of every sort,
-made by `tools/attribute_sample.py`. The reader is `viewer/attributes.js`.
+made by `tools/attribute_sample.py`. The reader is `viewer/inspector/attributes.js`.
+
+## Modes, modules and services
+
+The program is built like Houdini's desktops and panes.
+
+- A **mode** is a task with a layout to start from, menus and shortcuts. There are two: *Model inspector*, and *Workspace*, which starts empty.
+- A **module** is a kind of window. Every mode can open every module.
+- A **service** is something modules share. The `stage` service holds the model, camera and playback, so all windows follow the same model.
+
+To add a module, make an object and list it in `viewer/app.js`:
+
+```js
+export const notes = {
+  id: 'notes', title: 'Notes',
+  many: true,                              // optional: allow more than one
+  create(shell) {
+    const stage = shell.use('stage'), box = document.createElement('div');
+    const off = stage.on('model', (m) => { box.textContent = m.title; });
+    return {
+      el: box,                             // the only part that is needed
+      keys: [{ keys: ['n'], show: 'N', label: 'Say hello', do() {} }],
+      opened() {}, closed() {},            // the window opened or closed
+      dispose: off,                        // the window is gone for good
+    };
+  },
+};
+```
+
+A mode is as short. `layout` is plain data, described at the top of `viewer/shell/windows.js`:
+
+```js
+const review = {
+  id: 'review', title: 'Review',
+  main: 'viewport',                        // fills the space the others leave
+  footer: 'timeline',                      // stays along the bottom
+  layout: { tree: { dir: 'row', kids: [{ tabs: ['viewport'] }, { tabs: ['notes'], size: 290 }] } },
+  create: (shell) => ({ menus: [], keys: [] }),
+};
+```
+
+## Embed it in another program
+
+The viewer fills any element, also a small one, and lives in a shadow root: its styles and ids do not touch the page around it, and theirs
+do not touch it. Shortcuts work only while it has the focus. More than one can be on a page. `viewer/embed.html` is a working example.
+
+```html
+<script type="importmap">
+{ "imports": { "three": "./viewer/vendor/three/build/three.module.js", "three/addons/": "./viewer/vendor/three/addons/" } }
+</script>
+<div id="here" style="width: 800px; height: 600px"></div>
+<script type="module">
+  import { createApp } from './viewer/app.js';
+  const app = await createApp(document.querySelector('#here'), { mode: 'inspector', modules: [], modes: [] });
+  app.model.on('model', (m) => console.log(m.title));
+  await app.model.openUrl('robot.glb');    // or openFiles([...]) with File objects
+  app.open('attributes');                  // close, toggle, setMode, dispose
+</script>
+```
+
+| Option | Does |
+| --- | --- |
+| `catalog` | Address of a `catalog.json`, for the list of characters |
+| `modes`, `modules`, `services` | Your own, next to the ones here |
+| `mode`, `modeBar` | The first mode; whether the bar with modes shows |
+| `store` | A name under which the browser remembers layouts and settings. Left out, nothing is kept |
+| `keys` | `'page'` lets shortcuts work when nothing has the focus, for a page of its own |
+
+Set `--accent`, `--bar`, `--panel`, `--field`, `--line`, `--lift`, `--ink` or `--soft` on the element to match your own colours.
+A desktop program can show `index.html` in a web view and drive it through `window.app`, which is the same object. The files have to come
+from a web server or the program's own scheme: browsers do not load modules from `file://`.
 
 ## Which tool for what
 

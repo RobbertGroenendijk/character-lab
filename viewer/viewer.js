@@ -7,6 +7,7 @@ const $ = (id) => document.getElementById(id);
 const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 const CHARACTERS = 'characters/';
 const VERSION = new URL(import.meta.url).search; // ?v=..., added by tools/build_site.py
+const { AttributeView, visualisers, tidy: brief, RAMP: SCALE } = await import('./attributes.js' + VERSION);
 
 function say(text) {
   $('message').textContent = text || '';
@@ -90,23 +91,26 @@ const loader = new FBXLoader();
 async function show(row, url) {
   const id = ++request;
   say('Loading ' + row.Title);
-  let group;
+  let group, buffer;
   try {
-    group = await loader.loadAsync(url);
+    const answer = await fetch(url);
+    if (!answer.ok) throw new Error(answer.status);
+    buffer = await answer.arrayBuffer(); // kept, so its attributes can be read later
+    group = loader.parse(buffer, THREE.LoaderUtils.extractUrlBase(url));
   } catch (e) {
     console.error(e);
     if (id === request) {
       if (!model) $('title').textContent = 'Not loaded';
-      say(`${row.Title} could not be opened. Export it again as a binary FBX.`);
+      say(`${row.Title} could not be opened. Export it again as an FBX of version 7 or later.`);
     }
     return false;
   }
   if (id !== request) return false;
 
   const meshes = [];
-  group.traverse((o) => { if (o.isSkinnedMesh) meshes.push(o); });
+  group.traverse((o) => { if (o.isMesh) meshes.push(o); });
   if (!meshes.length) {
-    say(`${row.Title} has no skinned mesh. Export the mesh and its skeleton together.`);
+    say(`${row.Title} has no mesh in it.`);
     return false;
   }
 
@@ -115,7 +119,7 @@ async function show(row, url) {
   group.scale.multiplyScalar((group.userData.unitScaleFactor ?? 1) / 100);
   // FBXLoader makes a copy of a bone for every mesh that uses it, nested inside the first. Keep one of each.
   const outer = (b) => { while (b.parent?.isBone && b.parent.ID === b.ID) b = b.parent; return b; };
-  for (const { skeleton } of meshes) skeleton.bones = skeleton.bones.map(outer);
+  for (const { skeleton } of meshes) if (skeleton) skeleton.bones = skeleton.bones.map(outer);
   const bones = [];
   group.traverse((o) => { if (o.isBone && outer(o) === o) bones.push(o); });
   const copies = [];
@@ -132,7 +136,7 @@ async function show(row, url) {
 
   const clips = group.animations.filter((c) => c.duration > 0.01);
   selected = null;
-  model = { group, meshes, bones, clips, mixer: new THREE.AnimationMixer(group), action: null, overlay: overlayFor(bones) };
+  model = { group, buffer, meshes, bones, clips, mixer: new THREE.AnimationMixer(group), action: null, overlay: overlayFor(bones) };
   scene.add(model.overlay.group);
   group.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(group);
@@ -143,7 +147,7 @@ async function show(row, url) {
   $('title').textContent = row.Title;
   $('grid').textContent = model.grid;
   $('facts').textContent = `${box.getSize(new THREE.Vector3()).y.toFixed(2)} m tall, ` +
-    `${Math.round(tris).toLocaleString('en')} triangles, ${bones.length} bones`;
+    `${Math.round(tris).toLocaleString('en')} triangles, ${bones.length ? bones.length + (bones.length > 1 ? ' bones' : ' bone') : 'no skeleton'}`;
   document.title = `${row.Title} in the character viewer`;
 
   fillLabels();
@@ -151,6 +155,10 @@ async function show(row, url) {
   setArmor(true);
   fillClips(row.DefaultClip);
   ghost.opacity = meshes.length > 20 ? 0.07 : 0.35; // many separate plates overlap
+  for (const b of $('views').children) {
+    if (/bones|weights/.test(b.dataset.view)) b.hidden = !bones.length;
+    if (b.hidden && b.dataset.view === view) view = 'shaded';
+  }
   setView(view);
   say('');
   return true;
@@ -174,7 +182,7 @@ function clear() {
   model.mixer.stopAllAction();
   scene.remove(model.group, model.overlay.group);
   const drop = (m) => { for (const v of Object.values(m)) if (v?.isTexture) v.dispose(); m.dispose(); };
-  for (const mesh of model.meshes) { mesh.userData.wire?.geometry.dispose(); mesh.geometry.dispose(); mesh.skeleton.dispose(); each(mesh.userData.shaded, drop); }
+  for (const mesh of model.meshes) { mesh.userData.wire?.geometry.dispose(); mesh.userData.lines?.geometry.dispose(); mesh.geometry.dispose(); mesh.skeleton?.dispose(); each(mesh.userData.shaded, drop); }
   model.overlay.group.traverse((o) => { o.geometry?.dispose(); o.material?.dispose(); });
   model = null;
 }
@@ -365,10 +373,10 @@ const solid = new THREE.MeshStandardMaterial({ color: '#3a3b3e', roughness: 0.9,
 function wireOver(mesh) {
   if (!mesh.userData.wire) {
     const g = mesh.geometry, plain = new THREE.BufferGeometry();
-    for (const k of ['position', 'skinIndex', 'skinWeight']) plain.setAttribute(k, g.attributes[k]);
+    for (const k of ['position', 'skinIndex', 'skinWeight']) if (g.attributes[k]) plain.setAttribute(k, g.attributes[k]);
     plain.setIndex(g.index);
-    const w = mesh.userData.wire = new THREE.SkinnedMesh(plain, wire);
-    w.bind(mesh.skeleton, mesh.bindMatrix);
+    const w = mesh.userData.wire = mesh.isSkinnedMesh ? new THREE.SkinnedMesh(plain, wire) : new THREE.Mesh(plain, wire);
+    if (mesh.isSkinnedMesh) w.bind(mesh.skeleton, mesh.bindMatrix);
     w.frustumCulled = false;
     mesh.add(w);
   }
@@ -386,6 +394,7 @@ function setArmor(on) {
 $('armor').onclick = () => setArmor($('armor').getAttribute('aria-pressed') !== 'true');
 
 function setView(next) {
+  if (view === 'attr' && next !== 'attr') attributes.hide();
   view = next;
   for (const b of $('views').children) b.setAttribute('aria-pressed', b.dataset.view === view);
   if (!model) return;
@@ -399,17 +408,84 @@ function setView(next) {
   lines.visible = view === 'bones';
   dots.material.opacity = view === 'weights' ? 0.75 : 1;
   $('hint').hidden = view !== 'weights' || !!selected;
+  $('attributes').hidden = view !== 'attr';
+  if (view === 'attr') showAttributes();
   for (const mesh of model.meshes) {
     const g = mesh.geometry;
     if (view === 'weights') g.setAttribute('color', weightColors(mesh));
     else if (mesh.userData.colors) g.setAttribute('color', mesh.userData.colors);
     else g.deleteAttribute('color');
-    const m = { wire: solid, bones: ghost, weights: heat }[view];
+    const m = { wire: solid, bones: ghost, weights: heat, attr: attributes.lines ? solid : attributes.skin }[view];
     if (view === 'wire' || mesh.userData.wire) wireOver(mesh).visible = view === 'wire';
     // A mesh with several materials needs one entry per material slot.
     mesh.material = !m ? mesh.userData.shaded : Array.isArray(mesh.userData.shaded) ? mesh.userData.shaded.map(() => m) : m;
     mesh.castShadow = view !== 'wire';
   }
+  liftView();
+}
+
+// ---------------------------------------------------------------- attributes
+// The menu is filled from the file: standard layers and whatever a program stored under its own name.
+const attributes = new AttributeView();
+let legend = null;
+function showAttributes() {
+  if (attributes.model !== model) {
+    try { attributes.load(model); } catch (e) { console.error(e); attributes.list = []; attributes.attr = null; }
+    const groups = new Map();
+    attributes.list.forEach((a, i) => {
+      if (!groups.has(a.group)) groups.set(a.group, Object.assign(document.createElement('optgroup'), { label: a.group }));
+      groups.get(a.group).append(new Option(a.name, i));
+    });
+    $('attr').replaceChildren(...groups.values());
+  }
+  if (!attributes.attr) { $('readout').textContent = 'This file has no attributes to show.'; return; }
+  if (!attributes.how) fillVisualisers();
+  drawAttribute();
+}
+function fillVisualisers() {
+  const ways = visualisers(attributes.attr);
+  $('vis').replaceChildren(...ways.map(([id, label]) => new Option(label, id)));
+  $('vis').disabled = ways.length < 2;
+  attributes.how = ways[0][0];
+}
+function drawAttribute() {
+  legend = attributes.show(attributes.attr, attributes.how);
+  $('range').hidden = legend.kind !== 'range';
+  $('values').hidden = legend.kind !== 'values';
+  if (legend.kind === 'range') fitRange();
+  if (legend.kind === 'values') {
+    const most = 60;
+    $('values').replaceChildren(...legend.items.slice(0, most).map(({ value, colour }) => {
+      const li = document.createElement('li'), chip = document.createElement('i');
+      chip.style.background = `rgb(${colour.map((c) => Math.round(c * 255)).join()})`;
+      li.append(chip, brief(value) || '(empty)');
+      return li;
+    }));
+    if (legend.items.length > most) $('values').append(Object.assign(document.createElement('li'), { textContent: `and ${(legend.items.length - most).toLocaleString('en')} more` }));
+  }
+  $('readout').textContent = attributes.about(attributes.attr) + '. Tap the model to read a value.';
+}
+function fitRange() {
+  $('low').value = brief(legend.low);
+  $('high').value = brief(legend.high);
+  attributes.range(legend.low, legend.high);
+}
+$('ramp').style.background = `linear-gradient(to right, ${SCALE.join()})`;
+$('attr').onchange = (e) => { attributes.attr = attributes.list[e.target.value]; fillVisualisers(); setView('attr'); };
+$('vis').onchange = (e) => { attributes.how = e.target.value; setView('attr'); };
+$('low').oninput = $('high').oninput = () => {
+  const low = $('low').valueAsNumber, high = $('high').valueAsNumber;
+  if (low <= high) attributes.range(low, high);
+};
+$('fit').onclick = fitRange;
+
+const caster = new THREE.Raycaster();
+function readValue(e) {
+  if (!attributes.attr) return;
+  caster.setFromCamera(new THREE.Vector2(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2), camera);
+  for (const mesh of model.meshes) if (mesh.isSkinnedMesh) mesh.boundingSphere = null; // the pose may have changed
+  const hit = caster.intersectObjects(model.meshes.filter((m) => m.visible), false)[0];
+  $('readout').textContent = hit ? attributes.probe(hit) : attributes.about(attributes.attr) + '. Tap the model to read a value.';
 }
 
 // One bone picked: cold to hot by its weight. None picked: every bone gets its own
@@ -445,7 +521,9 @@ function weightColors(mesh) {
 let down = null;
 renderer.domElement.addEventListener('pointerdown', (e) => { down = e.isPrimary ? [e.clientX, e.clientY] : null; });
 renderer.domElement.addEventListener('pointerup', (e) => {
-  if (!model?.overlay.group.visible || !down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;
+  if (!model || !down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6) return;
+  if (view === 'attr') return readValue(e);
+  if (!model.overlay.group.visible) return;
   const hit = labels.find((l) => l.shown && e.clientX > l.rect.left - 4 && e.clientX < l.rect.right + 4 && e.clientY > l.rect.up && e.clientY < l.rect.down);
   let best = hit?.bone ?? null, near = 26;
   if (!hit) for (const b of model.bones) {
@@ -497,7 +575,7 @@ $('time').oninput = (e) => {
   model.action.time = e.target.value * model.action.getClip().duration * 0.9999;
   model.mixer.update(0);
 };
-$('views').onclick = (e) => { if (e.target.dataset.view) setView(e.target.dataset.view); };
+$('views').onclick = (e) => { const b = e.target.closest('[data-view]'); if (b) setView(b.dataset.view); };
 
 // ---------------------------------------------------------------- characters
 let cast = [];
@@ -576,8 +654,11 @@ addEventListener('hashchange', () => pick(decodeURIComponent(location.hash.slice
 // ---------------------------------------------------------------- loop
 function resize() {
   renderer.setSize(innerWidth, innerHeight, false);
-  // On phones, lift the character clear of the controls.
-  const lift = innerWidth < 900 ? Math.round(innerHeight * 0.05) : 0;
+  liftView();
+}
+function liftView() {
+  // Lift the character clear of the controls: on phones, and above the attribute panel.
+  const lift = (innerWidth < 900 ? Math.round(innerHeight * 0.05) : 0) + (view === 'attr' ? 60 : 0);
   camera.setViewOffset(innerWidth, innerHeight, 0, lift, innerWidth, innerHeight);
   camera.aspect = innerWidth / innerHeight;
   camera.updateProjectionMatrix();

@@ -76,5 +76,10 @@
     "Title": "Mastiff",
     "Fbx": "mechanical/mastiff/export/SK_Mastiff.fbx",
     "DefaultClip": "Idle"
+  },
+  {
+    "Name": "AttributeSample",
+    "Title": "Test shape",
+    "Fbx": "tests/attribute_sample/export/SK_AttributeSample.fbx"
   }
 ]

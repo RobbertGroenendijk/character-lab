@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2E2E2E">
 <title>Character viewer</title>
-<meta name="claude:search" content="A 3D character viewer for rigged FBX files. Pick an animation, scrub or slow it down, and switch between shaded, wireframe, skeleton and skin weight views. Opens your own FBX files. A technical model viewer in dark neutral grey.">
+<meta name="claude:search" content="A 3D character viewer for rigged FBX files. Pick an animation, scrub or slow it down, and switch between shaded, wireframe, skeleton skin weight and attribute views. Reads custom attributes (user data) by name. Opens your own FBX files. A technical model viewer in dark neutral grey.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
 <script type="importmap">
-{ "imports": { "three": "./vendor/three/build/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+{ "imports": { "three": "./vendor/three/build/three.module.js", "three/addons/": "./vendor/three/addons/",
+  "three/addons/loaders/FBXLoader.js": "./vendor/three/addons/loaders/FBXLoader.js" } }
 </script>
 </head>
 <body>
@@ -34,11 +35,24 @@
 
 <section id="controls" aria-label="Viewer controls">
   <p id="hint" hidden>Tap a joint to see its weights</p>
+  <div id="attributes" hidden>
+    <div class="pair">
+      <select id="attr" aria-label="Attribute"></select>
+      <select id="vis" aria-label="Visualiser"></select>
+    </div>
+    <div id="range">
+      <input id="low" type="number" step="any" aria-label="Lowest value"><span id="ramp" aria-hidden="true"></span>
+      <input id="high" type="number" step="any" aria-label="Highest value"><button id="fit">Fit</button>
+    </div>
+    <ul id="values" aria-label="Values"></ul>
+    <p id="readout" role="status"></p>
+  </div>
   <div id="views" role="group" aria-label="View">
     <button data-view="shaded" aria-pressed="true">Shaded</button>
-    <button data-view="wire" aria-pressed="false">Wireframe</button>
+    <button data-view="wire" aria-pressed="false">Wire<span class="wide">frame</span></button>
     <button data-view="bones" aria-pressed="false">Skeleton</button>
     <button data-view="weights" aria-pressed="false">Weights</button>
+    <button data-view="attr" aria-pressed="false">Attributes</button>
   </div>
   <div id="motion">
     <div id="clips" role="group" aria-label="Animation"></div>

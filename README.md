@@ -14,6 +14,7 @@ viewer/                   web viewer (Three.js, no build step, no install)
 tools/
   validate_fbx.py         checks skeleton, skin weights and names
   build_site.py           assembles the site
+  attribute_sample.py     makes the test shape for the Attributes view
   export_from_blender.py  .blend to FBX with the right settings
   game_fbx.py             .blend to a light FBX for the engine
 ```
@@ -25,6 +26,21 @@ python3 tools/build_site.py --serve
 ```
 
 Open http://localhost:8000. **Open FBX** loads a file from your computer without adding it to the repo.
+
+## Attributes
+
+The Attributes view lists everything stored on the geometry in an FBX and shows it on the model. **Open FBX** works for your
+own files, with or without a skeleton. Files stay in the browser.
+
+- User data: attributes a program wrote itself, listed first under the names in the file (`UserDataName`)
+- Colours, UVs, normals, tangents, materials, smoothing, creases, holes, polygon groups and any other layer
+- Skin weights, blend shapes, custom object properties, and point, corner and face numbers
+
+Visualisers are ramp (with a range you can set), by value, colour, lines, checker, length and single parts. Tap the model to
+read the stored value. `v.x`, `v.y`, `v.z` written as three attributes are also offered as one vector `v`.
+
+What ends up in the file depends on the program that exports it. "Test shape" in the menu carries one attribute of every sort,
+made by `tools/attribute_sample.py`. The reader is `viewer/attributes.js`.
 
 ## Which tool for what
 
@@ -171,4 +187,5 @@ picker, the animation controls and the stage.
 
 ## Third-party code
 
-`viewer/vendor/three` is Three.js r177, MIT licence.
+`viewer/vendor/three` is Three.js r177, MIT licence. `FBXLoader.js` has a few lines marked `character-lab`: it remembers which FBX corner
+every vertex came from, for the Attributes view.

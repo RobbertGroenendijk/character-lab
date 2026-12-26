@@ -36,7 +36,7 @@ version = digest.hexdigest()[:10]
 page = os.path.join(SITE, 'index.html')
 with open(page) as f:
     html = f.read()
-for name in ('style.css', 'viewer.js'):
+for name in ('style.css', 'viewer.js', './vendor/three/addons/loaders/FBXLoader.js'):  # the loader carries a change of ours
     assert '"%s"' % name in html, name
     html = html.replace('"%s"' % name, '"%s?v=%s"' % (name, version))
 with open(page, 'w') as f:

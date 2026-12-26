@@ -23,9 +23,15 @@ FILE_ID = bytes.fromhex('28b32aebb624ccc2bfc8b02aa92bfcf1')
 
 class Mesh:
     """name, V (n,3), polys [vertex indices], normals and uvs per polygon corner, mats (one name per polygon),
-    weights {bone index: (vertex indices, weights)}"""
+    weights {bone index: (vertex indices, weights)}
 
-    def __init__(self, name, V, polys, normals, uvs, mats, weights):
+    user    attributes of your own: {name: (type, mapping, values)}, such as {'density': ('Float', 'ByVertice', array)}.
+            mapping is ByVertice (points), ByPolygonVertex (corners) or ByPolygon (faces); values may be text
+    colors  {name: (corners, 4)}
+    props   custom properties on the object: {name: number or text}"""
+
+    def __init__(self, name, V, polys, normals, uvs, mats, weights, user=None, colors=None, props=None):
+        self.user, self.colors, self.props = user or {}, colors or {}, props or {}
         self.name, self.V, self.polys, self.normals = name, V, polys, normals
         self.uvs, self.mats, self.weights = uvs, mats, weights
 
@@ -185,7 +191,8 @@ def write(path, bones, meshes, materials, clips):
     pose = [(bone_ids[i], flat(w)) for i, w in enumerate(world)]
     for mesh in meshes:
         used = list(dict.fromkeys(mesh.mats))
-        mi = model(mesh.name, 'Mesh', ('Lcl Translation', 'Lcl Translation', '', 'A', 0.0, 0.0, 0.0))
+        mi = model(mesh.name, 'Mesh', ('Lcl Translation', 'Lcl Translation', '', 'A', 0.0, 0.0, 0.0),
+                   *((k, 'KString', '', 'AU', v) if isinstance(v, str) else (k, 'double', 'Number', 'AU', float(v)) for k, v in mesh.props.items()))
         link(mi, Long(0))
         gi, g = obj('Geometry', mesh.name, 'Geometry', 'Mesh')
         link(gi, mi)
@@ -200,8 +207,8 @@ def write(path, bones, meshes, materials, clips):
         signed[ends] = -signed[ends] - 1
         g.add('PolygonVertexIndex', signed)
 
-        def layer(kind, version, mapping, reference, name=''):
-            e = g.add(kind, 0)
+        def layer(kind, version, mapping, reference, name='', at=0):
+            e = g.add(kind, at)
             e.add('Version', version); e.add('Name', name)
             e.add('MappingInformationType', mapping); e.add('ReferenceInformationType', reference)
             return e
@@ -211,12 +218,34 @@ def write(path, bones, meshes, materials, clips):
         uv.add('UVIndex', np.arange(len(idx), dtype='i4'))
         layer('LayerElementMaterial', 101, 'ByPolygon', 'IndexToDirect').add(
             'Materials', np.array([used.index(m) for m in mesh.mats], 'i4'))
-        la = g.add('Layer', 0)
-        la.add('Version', 100)
-        for kind in ('LayerElementNormal', 'LayerElementUV', 'LayerElementMaterial'):
-            e = la.add('LayerElement')
-            e.add('Type', kind); e.add('TypedIndex', 0)
+        extra = []
+        for k, (name, c) in enumerate(mesh.colors.items()):
+            layer('LayerElementColor', 101, 'ByPolygonVertex', 'Direct', name, k).add('Colors', np.asarray(c, 'f8').ravel())
+            extra.append(('LayerElementColor', k))
+        # user data: one layer per mapping, one array per attribute, the way the FBX SDK and Houdini write it
+        for k, mapping in enumerate(dict.fromkeys(m for _, m, _ in mesh.user.values())):
+            e = layer('LayerElementUserData', 101, mapping, 'Direct', 'UserDataLayer%d' % k, k)
+            e.add('UserDataId', k)
+            for name, (kind, where, values) in mesh.user.items():
+                if where == mapping:
+                    a = e.add('UserDataArray')
+                    a.add('UserDataType', kind); a.add('UserDataName', name)
+                    if isinstance(values[0], str):
+                        a.add('UserData', *values)
+                    else:
+                        values = np.asarray(values)
+                        a.add('UserData', values.astype('i4' if values.dtype.kind == 'i' else 'f8').ravel())
+            extra.append(('LayerElementUserData', k))
+        for i in range(1 + max([k for _, k in extra], default=0)):
+            la = g.add('Layer', i)
+            la.add('Version', 100)
+            for kind, k in [(n, 0) for n in ('LayerElementNormal', 'LayerElementUV', 'LayerElementMaterial')] + extra:
+                if k == i:
+                    e = la.add('LayerElement')
+                    e.add('Type', kind); e.add('TypedIndex', k)
 
+        if not mesh.weights:
+            continue
         si, skin = obj('Deformer', mesh.name, 'Deformer', 'Skin')
         skin.add('Version', 101); skin.add('Link_DeformAcuracy', 50.0)
         link(si, gi)

@@ -1685,6 +1685,7 @@ class GeometryParser {
 
 		const geoInfo = this.parseGeoNode( geoNode, skeleton );
 		const buffers = this.genBuffers( geoInfo );
+		geo.userData.fbx = { id: geoNode.id, corners: Uint32Array.from( buffers.corners ), transform: preTransform }; // character-lab
 
 		const positionAttribute = new Float32BufferAttribute( buffers.vertex, 3 );
 
@@ -1861,6 +1862,8 @@ class GeometryParser {
 			materialIndex: [],
 			vertexWeights: [],
 			weightsIndices: [],
+			corners: [], // character-lab: the FBX polygon corner behind every vertex
+			firstCorner: 0,
 		};
 
 		let polygonIndex = 0;
@@ -2022,6 +2025,7 @@ class GeometryParser {
 
 			if ( endOfFace ) {
 
+				buffers.firstCorner = polygonVertexIndex - faceLength + 1; // character-lab
 				scope.genFace( buffers, geoInfo, facePositionIndexes, materialIndex, faceNormals, faceColors, faceUVs, faceWeights, faceWeightIndices, faceLength );
 
 				polygonIndex ++;
@@ -2140,6 +2144,8 @@ class GeometryParser {
 		}
 
 		for ( const [ i0, i1, i2 ] of triangles ) {
+
+			buffers.corners.push( buffers.firstCorner + i0, buffers.firstCorner + i1, buffers.firstCorner + i2 ); // character-lab
 
 			buffers.vertex.push( geoInfo.vertexPositions[ facePositionIndexes[ i0 * 3 ] ] );
 			buffers.vertex.push( geoInfo.vertexPositions[ facePositionIndexes[ i0 * 3 + 1 ] ] );

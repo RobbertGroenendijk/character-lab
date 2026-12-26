@@ -78,15 +78,16 @@ function solo(geometry) {
 /**
  * Opens a model. source: { url } for a file on this site, or { main, files } for files the reader chose, where
  * files holds everything picked with it: textures, .bin and .mtl files, found by name.
- * Gives { group, clips, buffer, kind, unitless, missing }. missing fills up while textures load; late() runs when it does.
+ * Gives { group, clips, buffer, kind, unitless, missing, names }. names: address of a chosen file -> its name. missing fills up while textures load; late() runs when it does.
  */
 export async function openModel(source, { renderer, late }) {
   const name = source.main?.name ?? source.url, kind = kindOf(name), format = FORMATS[kind];
   if (!format) throw new Error('Unknown format');
-  const missing = new Set(), links = [], manager = new THREE.LoadingManager();
+  const missing = new Set(), links = [], names = new Map(), manager = new THREE.LoadingManager();
   const plain = (path) => { let p = path.split(/[?#]/)[0]; try { p = decodeURIComponent(p); } catch { /* a % that means itself */ } return p.split(/[\\/]/).pop(); };
   const chosen = (path) => files.get(plain(path).toLowerCase());
   const files = new Map((source.files ?? []).map((f) => [f.name.toLowerCase(), f]));
+  if (kind !== 'glb' && kind !== 'gltf') { const { TGALoader } = await addons('loaders/TGALoader.js'); manager.addHandler(/\.tga$/i, new TGALoader(manager)); }
   let base = '';
   if (source.url) base = THREE.LoaderUtils.extractUrlBase(source.url);
   else manager.setURLModifier((url) => {
@@ -95,6 +96,7 @@ export async function openModel(source, { renderer, late }) {
     if (!file) { missing.add(plain(url)); late?.(); return 'data:,'; }
     const link = URL.createObjectURL(file);
     links.push(link);
+    names.set(link, file.name);
     return link;
   });
   manager.onError = (url) => { if (url !== 'data:,' && !url.startsWith('blob:')) { missing.add(plain(url)); late?.(); } };
@@ -122,5 +124,5 @@ export async function openModel(source, { renderer, late }) {
     if (o.isLight) o.visible = false; // the display options light the scene
     if (o.isMesh && !o.geometry.attributes.normal && ![o.material].flat().some((m) => m.flatShading)) o.geometry.computeVertexNormals();
   });
-  return { group, clips, buffer, kind, unitless: format.unit === null, missing };
+  return { group, clips, buffer, kind, unitless: format.unit === null, missing, names };
 }

@@ -171,13 +171,17 @@ export async function createShell(host, { modes, modules, services = {}, styles 
   const toggle = (id) => (docks.isOpen(id) ? shut(id) : spawn(id));
 
   // ---- shortcuts: { keys: ['f'], show: 'F', label, do() }, from the mode and from every window on show
-  const active = () => [...(parts.get(current).keys ?? []), ...[...open, ...(current.footer ? [current.footer] : [])].flatMap((id) => panes.get(id)?.keys ?? [])];
+  // Two windows may use the same key: the one under the mouse goes first, as in Houdini.
+  let near = null;
+  root.addEventListener('pointerover', (e) => { const p = e.target.closest('.pane'); if (p) near = [...panes].find(([, x]) => x.el === p)?.[0] ?? null; });
+  const holders = () => [...open, ...(current.footer ? [current.footer] : [])].filter((id) => panes.get(id)?.keys?.length).sort((a, b) => (b === near) - (a === near));
+  const active = () => [...holders().flatMap((id) => panes.get(id).keys), ...(parts.get(current).keys ?? [])];
   const help = el('dialog', { 'aria-label': 'Keyboard shortcuts' });
   root.append(help);
   function showKeys() {
     const x = el('button', { className: 'square', 'aria-label': 'Close', innerHTML: icon('M4 4l8 8M12 4l-8 8') });
     x.onclick = () => help.close();
-    help.replaceChildren(el('div', { className: 'head' }, el('h2', { textContent: 'Keyboard shortcuts' }), x), el('dl', {}, ...active().filter((k) => k.show).flatMap((k) => [el('dt', { textContent: k.show }), el('dd', { textContent: k.label })])));
+    help.replaceChildren(el('div', { className: 'head' }, el('h2', { textContent: 'Keyboard shortcuts' }), x), ...[[current.title, parts.get(current).keys ?? []], ...holders().map((id) => [title(id), panes.get(id).keys])].filter(([, list]) => list.length).map(([name, list]) => el('section', {}, el('h3', { textContent: name }), el('dl', {}, ...list.filter((k) => k.show).flatMap((k) => [el('dt', { textContent: k.show }), el('dd', { textContent: k.label })])))));
     help.showModal();
   }
   addEventListener('keydown', (e) => {

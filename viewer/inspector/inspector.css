@@ -4,7 +4,7 @@
 #viewport { position: absolute; inset: 0; overflow: hidden; --over: #E4E4E4; --halo: rgb(0 0 0 / .55); color: var(--over); }
 #stage { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
 /* The camera and shading buttons float over the model. */
-#view-bar { position: absolute; z-index: 2; left: 8px; right: 8px; top: 8px; display: flex; gap: 6px; color: var(--ink); pointer-events: none; }
+#view-bar { position: absolute; z-index: 2; left: 8px; right: 8px; top: 8px; display: flex; flex-wrap: wrap; gap: 6px; color: var(--ink); pointer-events: none; }
 #view-bar .holder { position: relative; display: flex; background: rgb(27 27 27 / .82); border-radius: 4px; pointer-events: auto; }
 #info { position: absolute; right: 12px; bottom: 10px; text-align: right; pointer-events: none; font-size: 12px; text-shadow: 0 0 3px var(--halo); font-variant-numeric: tabular-nums; }
 #viewport.busy #info { right: 8px; bottom: 8px; padding: 4px 8px; border-radius: 3px; background: rgb(24 24 24 / .62); color: #E4E4E4; text-shadow: none; }

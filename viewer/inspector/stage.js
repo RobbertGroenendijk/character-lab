@@ -14,7 +14,7 @@ import { events, html, icon } from '../shell/dom.js';
 const VERSION = new URL(import.meta.url).search;
 // [name, label, shortcut]; null is a line in the menu
 const CAMERAS = [['persp', 'Perspective', '1'], null, ['top', 'Top', '2'], ['front', 'Front', '3'], ['right', 'Right', '4'], ['bottom', 'Bottom'], ['back', 'Back'], ['left', 'Left']];
-const VIEWS = [['shaded', 'Shaded'], ['shadedwire', 'Shaded wire'], ['clay', 'Plain grey'], ['unlit', 'Unlit'], ['wire', 'Wireframe', 'W'], null, ['bones', 'Skeleton'], ['weights', 'Skin weights'], ['attr', 'Attributes']];
+const VIEWS = [['shaded', 'Shaded'], ['shadedwire', 'Shaded wire'], ['clay', 'Plain grey'], ['unlit', 'Unlit'], ['wire', 'Wireframe', 'W'], null, ['bones', 'Skeleton'], ['weights', 'Skin weights'], ['attr', 'Attributes'], ['texture', 'Texture']];
 
 const PAGE = `
 <main id="viewport">
@@ -167,7 +167,7 @@ export function createStage(shell) {
 
     const clips = opened.clips.filter((c) => c.duration > 0.01);
     selected = null;
-    model = { name: row.Name ?? null, title: row.Title, kind, file: (source.main?.name ?? source.url).split('/').pop().split('?')[0], unitless: opened.unitless, group, buffer, meshes, bones, clips, mixer: new THREE.AnimationMixer(group), action: null, overlay: overlayFor(bones) };
+    model = { name: row.Name ?? null, title: row.Title, kind, file: (source.main?.name ?? source.url).split('/').pop().split('?')[0], unitless: opened.unitless, names: opened.names, group, buffer, meshes, bones, clips, mixer: new THREE.AnimationMixer(group), action: null, overlay: overlayFor(bones) };
     scene.add(model.overlay.group);
     group.updateMatrixWorld(true);
     const box = new THREE.Box3().setFromObject(group);
@@ -203,21 +203,26 @@ export function createStage(shell) {
   function standard(m) {
     for (const t of [m.map, m.normalMap]) if (t) t.anisotropy = 8; // keeps fine lines sharp at an angle
     if (m.isMeshStandardMaterial) return Object.assign(m, { polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }); // glTF brings the real thing
-    return new THREE.MeshStandardMaterial({
+    // Images this kind of material has no place for. Kept, so the texture inspector can still show them.
+    const unused = {};
+    for (const k in m) if (m[k]?.isTexture && !['map', 'normalMap', 'emissiveMap'].includes(k)) unused[k] = m[k];
+    return Object.assign(new THREE.MeshStandardMaterial({
       name: m.name, color: m.color, map: m.map, normalMap: m.normalMap, vertexColors: m.vertexColors,
       polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1, // room for wires on top
       emissive: m.emissive, emissiveIntensity: m.emissiveIntensity, emissiveMap: m.emissiveMap,
       transparent: m.transparent, opacity: m.opacity, alphaTest: m.alphaTest, side: m.side, flatShading: m.flatShading,
       metalness: /metal/i.test(m.name) ? 0.85 : 0, // these formats have no field for it, so it goes by the name
       roughness: m.shininess ? THREE.MathUtils.clamp(1 - Math.sqrt(m.shininess) / 10, 0.05, 1) : 0.8,
-    });
+    }), { userData: { unused } });
   }
 
   function clear() {
     if (!model) return;
     model.mixer.stopAllAction();
     scene.remove(model.group, model.overlay.group);
-    const drop = (m) => { for (const v of Object.values(m)) if (v?.isTexture) v.dispose(); m.dispose(); };
+    if (view === 'texture') view = 'shaded'; // its image goes with the model
+    worn = null;
+    const drop = (m) => { for (const v of [...Object.values(m), ...Object.values(m.userData.unused ?? {})]) if (v?.isTexture) v.dispose(); m.dispose(); };
     for (const mesh of model.meshes) { mesh.userData.wire?.geometry.dispose(); mesh.userData.lines?.geometry.dispose(); mesh.geometry.dispose(); mesh.skeleton?.dispose(); each(mesh.userData.shaded, drop); if (mesh.userData.unlit) each(mesh.userData.unlit, (m) => m.dispose()); }
     model.overlay.group.traverse((o) => { o.geometry?.dispose(); o.material?.dispose(); });
     model = null;
@@ -514,7 +519,23 @@ export function createStage(shell) {
   const clay = new THREE.MeshStandardMaterial({ color: '#b5b2ae', roughness: 0.75, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
   const unlit = (m) => new THREE.MeshBasicMaterial({ color: m.color, map: m.map ?? m.emissiveMap, vertexColors: m.vertexColors, transparent: m.transparent, opacity: m.opacity, side: m.side });
 
+  // One image on the model, as the numbers in it, without light. Parts that do not use it are grey.
+  let worn = null, same = []; // same: every copy of that image on the model
+  const wear = new THREE.MeshBasicMaterial({ toneMapped: false, side: THREE.DoubleSide });
+  wear.onBeforeCompile = (s) => { if (worn?.colorSpace !== THREE.SRGBColorSpace) s.fragmentShader = s.fragmentShader.replace('#include <colorspace_fragment>', ''); };
+  wear.customProgramCacheKey = () => (worn?.colorSpace === THREE.SRGBColorSpace ? 'colour' : 'data');
+  /** Shows a texture on the model, or with null the model as it was. One that is not on the model goes on all of it. sources: every copy of it. */
+  function showTexture(texture, sources = texture ? [texture.source] : []) {
+    worn = texture;
+    same = sources;
+    wear.map = texture;
+    wear.needsUpdate = true;
+    setView(texture ? 'texture' : 'shaded');
+  }
+  const uses = (m) => [...Object.values(m), ...Object.values(m.userData.unused ?? {})].some((v) => v?.isTexture && same.includes(v.source));
+
   function setView(next) {
+    if (next === 'texture' && !worn) next = 'shaded';
     if (view === 'attr' && next !== 'attr') attributes.hide();
     view = next;
     $('view').firstElementChild.textContent = VIEWS.find((v) => v?.[0] === view)[1];
@@ -534,6 +555,7 @@ export function createStage(shell) {
     dots.material.opacity = view === 'weights' ? 0.75 : 1;
     $('hint').hidden = view !== 'weights' || !!selected;
     if (view === 'attr') drawAttribute();
+    const onIt = view === 'texture' && model.meshes.some((o) => [o.userData.shaded].flat().some((m) => uses(m)));
     for (const mesh of model.meshes) {
       const g = mesh.geometry;
       if (view === 'weights') g.setAttribute('color', weightColors(mesh));
@@ -544,7 +566,8 @@ export function createStage(shell) {
       const m = { wire: solid, clay, bones: ghost, weights: heat, attr: attributes.lines ? solid : attributes.skin }[view];
       if (wired || mesh.userData.wire) wireOver(mesh).visible = wired;
       // A mesh with several materials needs one entry per material slot.
-      if (view === 'unlit') mesh.material = mesh.userData.unlit;
+      if (view === 'texture') mesh.material = each(mesh.userData.shaded, (one) => (!onIt || uses(one) ? wear : solid));
+      else if (view === 'unlit') mesh.material = mesh.userData.unlit;
       else mesh.material = !m ? mesh.userData.shaded : Array.isArray(mesh.userData.shaded) ? mesh.userData.shaded.map(() => m) : m;
       mesh.castShadow = view !== 'wire';
     }
@@ -690,7 +713,7 @@ export function createStage(shell) {
 
   // ---------------------------------------------------------------- controls
   shell.menu($('cam'), () => CAMERAS.map((c) => c && { label: c[1], key: c[2], radio: true, checked: c[0] === cam, do: () => setCamera(c[0]) }));
-  shell.menu($('view'), () => VIEWS.filter((v) => !v || model?.bones.length || !/bones|weights/.test(v[0])).map((v) => v && { label: v[1], key: v[2], radio: true, checked: v[0] === view, do: () => setView(v[0]) }));
+  shell.menu($('view'), () => VIEWS.filter((v) => !v || model?.bones.length || !/bones|weights/.test(v[0])).filter((v) => v?.[0] !== 'texture' || worn).map((v) => v && { label: v[1], key: v[2], radio: true, checked: v[0] === view, do: () => setView(v[0]) }));
   $('home').onclick = home;
   $('grid-toggle').onclick = () => display.set('grid', !display.opt.grid);
   $('display').onclick = () => shell.toggle('options');
@@ -745,7 +768,7 @@ export function createStage(shell) {
   });
 
   return {
-    el: field, on: bus.on, say, openUrl, openFiles, display, attributes, showAttribute, setView, setCamera, home, playClip, setPlaying, goTo, step, clipName, visualisers,
+    el: field, on: bus.on, say, openUrl, openFiles, display, attributes, showAttribute, showTexture, setView, setCamera, home, playClip, setPlaying, goTo, step, clipName, visualisers,
     get model() { return model; }, get view() { return view; }, get legend() { return legend; },
     get playing() { return playing; }, get frames() { return frames; }, get frame() { return now(); },
     get speed() { return speed; }, set speed(x) { speed = x; },

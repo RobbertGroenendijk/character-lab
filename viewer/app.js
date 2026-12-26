@@ -13,6 +13,7 @@ import { viewport } from './inspector/viewport.js';
 import { attributes } from './inspector/attributes-window.js';
 import { options, loadHdri } from './inspector/options.js';
 import { timeline } from './inspector/timeline.js';
+import * as textures from './textures/index.js';
 
 const SOURCE = 'https://github.com/RobbertGroenendijk/character-lab';
 
@@ -67,9 +68,9 @@ const workspace = { id: 'workspace', title: 'Workspace', main: 'viewport', creat
 export async function createApp(host, { catalog = null, modes = [], modules = [], services = {}, ...rest } = {}) {
   const version = new URL(import.meta.url).search;
   const shell = await createShell(host, {
-    modes: [inspector, workspace, ...modes], modules: [viewport, attributes, options, timeline, ...modules],
-    services: { stage: createStage, library: (s) => (catalog ? createLibrary(s, catalog) : null), ...services },
-    styles: [new URL('inspector/inspector.css' + version, import.meta.url).href], ...rest,
+    modes: [inspector, textures.textureMode(parts), workspace, ...modes], modules: [viewport, attributes, options, timeline, ...textures.modules, ...modules],
+    services: { stage: createStage, library: (s) => (catalog ? createLibrary(s, catalog) : null), ...textures.services, ...services },
+    styles: [new URL('inspector/inspector.css' + version, import.meta.url).href, ...textures.styles], ...rest,
   });
   return Object.defineProperties(shell, { model: { get: () => shell.use('stage') }, library: { get: () => shell.use('library') } });
 }

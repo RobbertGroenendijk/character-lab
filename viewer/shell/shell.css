@@ -72,6 +72,9 @@ dialog { margin: auto; padding: 8px 14px 16px; border: 1px solid #000; border-ra
 dialog::backdrop { background: rgb(0 0 0 / .5); }
 dl { display: grid; grid-template-columns: auto auto; gap: 6px 24px; margin-top: 6px; }
 dt { color: var(--soft); }
+dialog { max-height: 86%; overflow-y: auto; }
+dialog h3 { margin-top: 12px; font-size: inherit; font-weight: 600; }
+dialog dl { grid-template-columns: 90px auto; gap: 4px 12px; margin-top: 4px; }
 
 /* ---- windows */
 .area { grid-area: area; position: relative; display: flex; min-height: 0; background: #000; }
@@ -126,6 +129,7 @@ input[type="color"] { height: calc(var(--h) - 4px); padding: 2px; background: va
 
 /* ---- little room: under 700 pixels wide, whatever the size of the page */
 .narrow h1 { flex: 1; }
+.narrow .modes button { padding: 0 9px; }
 .narrow kbd { display: none; }
 .narrow .area { flex-direction: column; }
 .narrow .area > .sheet { flex: none; }

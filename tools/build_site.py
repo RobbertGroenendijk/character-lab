@@ -34,7 +34,7 @@ for folder, dirs, files in os.walk(SITE):
             digest.update(f.read())
 version = digest.hexdigest()[:10]
 import_of_ours = re.compile(r"(from |import\()'(\.\.?/[^'?]+\.js)'")
-for folder in ('', 'shell', 'inspector'):
+for folder in ('', 'shell', 'inspector', 'textures'):
     for name in os.listdir(os.path.join(SITE, folder)):
         if name.endswith('.js'):
             path = os.path.join(SITE, folder, name)

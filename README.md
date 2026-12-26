@@ -14,6 +14,7 @@ viewer/                   web viewer (Three.js, no build step, no install)
   app.js                  which modes, windows and services there are
   shell/                  modes, menus, docking windows and shortcuts; knows nothing about 3D
   inspector/              the model inspector: stage, viewport, attributes, display options, timeline
+  textures/               the texture inspector: images, texture, list, details
   page.js, index.html     this website; embed.html shows the viewer inside another page
 tools/
   validate_fbx.py         checks skeleton, skin weights and names
@@ -75,13 +76,31 @@ read the stored value. `v.x`, `v.y`, `v.z` written as three attributes are also 
 What ends up in the file depends on the program that exports it. "Test shape" in the menu carries one attribute of every sort,
 made by `tools/attribute_sample.py`. The reader is `viewer/inspector/attributes.js`.
 
+## Texture inspector
+
+Lists every image on the model with its slots and materials, and opens image files by themselves: PNG, JPEG, WebP, AVIF, BMP, GIF, TGA, HDR, EXR and KTX2.
+
+- **Texture**: pan, zoom to single pixels, look at one channel or at transparency, repeat the image, and lay the UVs of the model over it.
+  Point at or tap a pixel to read its value, as stored in the file: 0 to 255, or the real number for HDR and EXR. HDR images get an exposure slider
+- **Texture details**: size, format, colour space, memory, the materials that use it, and the range and spread of every channel
+- **Show on the model** puts the image on the model without light. An image you opened yourself goes on the whole model
+
+| Key | Does | Key | Does |
+|---|---|---|---|
+| R, G, B, A | One channel | C | All colours |
+| U | UVs of the model | T | Repeat |
+| M | Show on the model | F | Fit in the window |
+| I | Open image | | |
+
+When two windows use the same key, the one under the mouse gets it.
+
 ## Modes, modules and services
 
 The program is built like Houdini's desktops and panes.
 
-- A **mode** is a task with a layout to start from, menus and shortcuts. There are two: *Model inspector*, and *Workspace*, which starts empty.
+- A **mode** is a task with a layout to start from, menus and shortcuts. There are three: *Model inspector*, *Texture inspector*, and *Workspace*, which starts empty.
 - A **module** is a kind of window. Every mode can open every module.
-- A **service** is something modules share. The `stage` service holds the model, camera and playback, so all windows follow the same model.
+- A **service** is something modules share. The `stage` service holds the model, camera and playback, so all windows follow the same model. `images` holds the textures.
 
 To add a module, make an object and list it in `viewer/app.js`:
 
